@@ -309,14 +309,20 @@
           const res = await fetch(cfg.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...d, page: location.pathname, submitted_at: new Date().toISOString() }) });
           if (!res.ok) throw new Error(res.status);
           done();
-        } else if (cfg.whatsapp) {
-          window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(message(d))}`, '_blank', 'noopener');
-          track('whatsapp_click', { from: 'form' });
-          done();
         } else {
-          throw new Error('No form endpoint configured');
+          const wa = (window.CORO_WA || {})[d.destination] || cfg.whatsapp;
+          if (!wa) throw new Error(d.destination ? 'No form endpoint configured' : 'choose-location');
+          const box = $('[data-done]', form);
+          $('[data-done-wa-link]', box).href = `https://wa.me/${wa}?text=${encodeURIComponent(message(d))}`;
+          $$('[data-done-wa]', box).forEach((el) => (el.hidden = false));
+          $('[data-done-call]', box).hidden = true;
+          done();
         }
       } catch (err) {
+        if (err.message === 'choose-location') {
+          status.textContent = 'Please go back and choose a preferred location, so we can send this to the right team.';
+          return;
+        }
         status.innerHTML = `We couldn’t send this just now. Please try again, or call <a href="tel:${(cfg.vet24 || '').replace(/[^\d+]/g, '')}">${cfg.vet24}</a>.`;
         track('enquiry_error', { reason: String(err.message || err) });
       } finally {

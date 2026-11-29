@@ -41,9 +41,11 @@ export const SERVICES = [
     lede:
       'Daycare is time to play, sniff, socialise and rest while you are at work. Every daycare guest starts with an assessment, so the team gets to know them before their first day.',
     included: [
-      'An assessment before the first day',
-      'Small-dog daycare at Coro Studio – Business Bay',
-      'Daycare at Coro Campus – Training Center (DIP 2)',
+      'A free assessment and daycare trial before you book',
+      'Training built into play: scent games, tricks and obedience',
+      'Play in matched groups',
+      'Daycare for every size at Coro Campus – Training Center (DIP 2)',
+      'Daycare for mini and small dogs at Coro Studio – Business Bay',
     ],
     booking: 'assessment',
     tone: 'sand',
@@ -59,7 +61,8 @@ export const SERVICES = [
     included: [
       'Private-room boarding at Coro Campus – Flagship',
       'Indoor and outdoor parks and pools at the Flagship',
-      'Boarding at Coro Campus – Training Center (DIP 2)',
+      'Boarding at Coro Campus – Training Center (DIP 2), with camera access so you can check in while you’re away',
+      'Board and train: training on every night of the stay',
       'An assessment before the first stay',
     ],
     booking: 'assessment',
@@ -86,7 +89,13 @@ export const SERVICES = [
     headline: 'Calm hands, warm water and no rush.',
     lede:
       'Grooming at Coro is for dogs and cats, in a studio near you. Choose a quick Bath & Tidy, a Basic groom or a Full Groom, and book the slot directly.',
-    included: ['Bath & Tidy', 'Basic Grooming', 'Full Grooming', 'For dogs and cats', 'Booked directly, no membership needed'],
+    included: [
+      'Full grooming: shower, blow dry, brushing and tidying, ear and eye cleaning, teeth brushing, nail clipping, perfume and a haircut',
+      'Basic grooming: shower or haircut, blow dry, brushing, ear and eye cleaning, nail clipping and perfume',
+      'Bath & Tidy',
+      'For dogs and cats, no assessment needed',
+      'Booked directly, no membership needed',
+    ],
     booking: 'direct',
     tone: 'clay',
     shot: 'Close-up of a groomer drying a small dog, towel in hand, soft daylight',
@@ -98,7 +107,13 @@ export const SERVICES = [
     headline: 'Good habits, learned at their pace.',
     lede:
       'Training starts with an assessment and then follows the format that suits your dog and your week. Puppies begin at Puppy School, which is based at the WOOF campus in Al Quoz.',
-    included: ['Puppy School at Coro Campus – WOOF (Al Quoz)', 'At Home training', 'Daycare & Train', 'Stay & Train', 'An assessment before training starts'],
+    included: [
+      'Puppy School at Coro Campus – WOOF (Al Quoz)',
+      'Board and train: training on every night of a stay',
+      'Daycare and train: 16 or 32 day programmes',
+      'At-home sessions with you and your dog',
+      'An assessment before training starts',
+    ],
     booking: 'assessment',
     tone: 'moss',
     shot: 'Trainer and a young dog practising a sit, eye contact, outdoor training field',
@@ -181,10 +196,13 @@ export const DESTINATIONS = [
     type: 'campus',
     city: 'Dubai',
     area: 'Dubai Investments Park 2',
+    address: 'W3-I1, DIRC Complex, Dubai Investments Park 2',
+    phone: '+971 58 828 3227',
+    whatsapp: '971588283227',
     formerly: 'Petzania',
-    summary: 'Daycare, boarding, training and grooming in one place.',
+    summary: 'Dogs of every size. Training-first daycare, boarding with camera access, board and train, grooming and a pool.',
     services: ['daycare', 'boarding', 'training', 'grooming'],
-    pets: ['dogs'],
+    pets: ['dogs', 'small', 'cats'],
     tone: 'sand',
     shot: 'Training session in progress, trainer and dog crossing the yard',
   },
@@ -206,6 +224,9 @@ export const DESTINATIONS = [
     type: 'studio',
     city: 'Dubai',
     area: 'Business Bay',
+    address: 'DAMAC Executive Bay, Business Bay, Dubai',
+    phone: '+971 58 828 3227',
+    whatsapp: '971588283227',
     formerly: 'Petzania',
     summary: 'A city studio for mini and small dogs, with small-dog daycare, a treadmill, and grooming for dogs and cats.',
     services: ['daycare', 'grooming'],
@@ -322,7 +343,56 @@ export const PET_LABELS = { dogs: 'Dogs of all sizes', small: 'Mini & small dogs
 
 // Team members appear only once real names, roles and portraits are supplied.
 // Shape: { name, role, years, focus, approach, photo }
-export const TEAM = [];
+export const TEAM = [
+  { name: 'Sean', role: 'Chief Animal Officer', photo: 'team-sean', focus: 'Shapes our approach to animal welfare, drawing on experience across wildlife care and everyday life with dogs.' },
+  { name: 'Hrag', role: 'Head of Dog Training & Behaviour', photo: 'team-hrag', focus: 'Helps dogs and their people understand one another, starting with the animal in front of him.' },
+  { name: 'Ismail', role: 'Campus Manager', years: '15 years with animals', photo: 'team-ismail', focus: 'Has worked with animals for 15 years, managing the spaces where they play, rest and stay.' },
+  { name: 'Jean Marie', role: 'Campus Manager', photo: 'team-jean-marie', focus: 'Keeps each Campus day running smoothly, from schedules and rooms to the teams who make them work.' },
+  { name: 'Yahia', role: 'Studio Manager', photo: 'team-yahia', focus: 'Runs the Studio day to day, from bookings and the day’s schedule to the groomers who make every visit work.' },
+  { name: 'Faffa', role: 'Pet Parent Manager', photo: 'team-faffa', focus: 'Looks after the people behind every animal, from registration to every question that follows.' },
+  { name: 'Jessie', role: 'Community Manager', photo: 'team-jessie', focus: 'Brings animals and their people together through community days and shared experiences.' },
+];
+
+// Real photography from petzaniauae.com, by image slot. Slots not listed
+// here fall back to /assets/photos/<slot>.jpg, then to the toned brief.
+const P = {
+  hall: ['tc-hall', 'The Training Center hall with its pool and play areas'],
+  pool: ['tc-pool', 'The pool at Coro Campus – Training Center'],
+  park: ['coro-indoor-park', 'Dogs playing in a Coro indoor park'],
+  play: ['bb-play', 'Small dogs at play at Coro Studio – Business Bay'],
+  beds: ['bb-beds', 'Small dogs resting on their beds at Coro Studio – Business Bay', 'center 75%'],
+  party: ['birthday', 'The team celebrating a birthday with the dogs', 'center 62%'],
+  dobes: ['dobermans-sit', 'Two trainers with two Dobermans sitting calmly at Coro Campus – Training Center', 'center 78%'],
+  lab: ['trainer-lab', 'A trainer with a Labrador and a Boston terrier', 'center 82%'],
+  run: ['rates-daycare', 'Three small dogs running across the grass in daycare', '68% 40%'],
+  cosy: ['svc-boarding', 'A spaniel and a cat curled up together in a round bed'],
+  golden: ['svc-daycare', 'A golden retriever running after a ball'],
+  groom: ['svc-grooming', 'A poodle and a Persian cat being brushed'],
+  agility: ['svc-training', 'A beagle jumping a small training hurdle'],
+};
+const map = {
+  'hero-poster': 'run',
+  'space-01': 'park', 'space-02': 'play', 'space-03': 'beds',
+  'service-daycare': 'play', 'service-boarding': 'cosy', 'service-indoor-park': 'park', 'service-grooming': 'groom',
+  'service-training': 'dobes', 'service-veterinary': 'golden', 'service-mobile-grooming': 'groom', 'service-pet-taxi': 'lab',
+  'service-daycare-hero': 'run', 'service-boarding-hero': 'beds', 'service-indoor-park-hero': 'park', 'service-grooming-hero': 'groom',
+  'service-training-hero': 'agility', 'service-veterinary-hero': 'golden', 'service-mobile-grooming-hero': 'groom', 'service-pet-taxi-hero': 'lab',
+  'dest-hero': 'hall',
+  'dest-campus-flagship': 'park', 'dest-campus-little-gems': 'beds', 'dest-campus-training-center': 'hall', 'dest-campus-woof': 'agility',
+  'dest-studio-business-bay': 'play', 'dest-studio-arjan': 'groom', 'dest-studio-meena': 'groom', 'dest-vet-al-wasl': 'golden',
+  'dest-vet-khalidiyah': 'cosy', 'dest-vet-meena': 'golden', 'dest-mobile-grooming': 'groom', 'dest-pet-taxi': 'lab',
+  'dest-campus-training-center-1': 'pool', 'dest-campus-training-center-2': 'dobes',
+  'dest-studio-business-bay-1': 'beds', 'dest-studio-business-bay-2': 'party',
+  'day-morning': 'hall', 'day-play': 'run', 'day-discovery': 'agility', 'day-rest': 'beds', 'day-home': 'golden',
+  'community-meetup': 'party', 'community-celebration': 'park', 'community-park': 'pool', 'community-portrait': 'lab',
+  vision: 'hall',
+  'services-hero': 'play', 'destinations-hero': 'hall', 'experiences-hero': 'run', 'story-hero': 'party',
+  'story-needs': 'party', 'story-vision': 'pool',
+};
+export const PHOTOS = Object.fromEntries(Object.entries(map).map(([slot, k]) => [slot, { file: P[k][0], alt: P[k][1], pos: P[k][2] }]));
+// destination heroes reuse the card photo
+for (const k of Object.keys(PHOTOS)) if (k.startsWith('dest-') && !/-\d$/.test(k) && k !== 'dest-hero') PHOTOS[k + '-hero'] = PHOTOS[k];
+
 
 // Real, attributed testimonials only. Shape: { quote, name, pet, service }
 export const TESTIMONIALS = [];

@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, CONFIG, SERVICES, DESTINATIONS, TYPE_LABELS, PET_LABELS, TEAM, TESTIMONIALS } from './data.mjs';
+import { SITE, CONFIG, SERVICES, DESTINATIONS, TYPE_LABELS, PET_LABELS, TEAM, TESTIMONIALS, PHOTOS } from './data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const VERSION = Date.now().toString(36);
@@ -31,8 +31,9 @@ const icon = {
 // Art-directed photo slot. The <img> loads /assets/photos/<key>.jpg when it
 // exists; until then the slot shows a toned field with the brief for the shot.
 function photo({ key, tone = 'sand', shot = '', alt = '', cls = '', eager = false, parallax = false }) {
-  return `<figure class="ph ${cls}" data-tone="${tone}"${parallax ? ' data-parallax' : ''}>
-    <img src="/assets/photos/${key}.jpg" alt="${esc(alt || shot)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">
+  const real = PHOTOS[key] || (key.startsWith('team-') && TEAM.some((t) => t.photo === key) && { file: key, alt });
+  return `<figure class="ph ${cls}${real ? ' has-photo' : ''}" data-tone="${tone}"${parallax ? ' data-parallax' : ''}>
+    <img src="/assets/photos/${real ? real.file : key}.jpg"${real && real.pos ? ` style="object-position:${real.pos}"` : ''} alt="${esc(alt || (real && real.alt) || shot)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">
     <figcaption class="ph-brief"><span>Photography</span>${esc(shot)}</figcaption>
   </figure>`;
 }
@@ -134,7 +135,7 @@ function layout({ path, title, description, body, jsonld = [], bodyClass = '' })
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/css/coro.css?v=${VERSION}">
-<script>document.documentElement.classList.add('js');window.CORO=${JSON.stringify({ whatsapp: CONFIG.whatsapp, formEndpoint: CONFIG.formEndpoint, vet24: SITE.vet24 })};window.CORO_DEST=${JSON.stringify(Object.fromEntries(DESTINATIONS.map((d) => [d.slug, d.services])))};window.dataLayer=window.dataLayer||[];</script>
+<script>document.documentElement.classList.add('js');window.CORO=${JSON.stringify({ whatsapp: CONFIG.whatsapp, formEndpoint: CONFIG.formEndpoint, vet24: SITE.vet24 })};window.CORO_WA=${JSON.stringify(Object.fromEntries(DESTINATIONS.filter((d) => d.whatsapp).map((d) => [d.slug, d.whatsapp])))};window.CORO_DEST=${JSON.stringify(Object.fromEntries(DESTINATIONS.map((d) => [d.slug, d.services])))};window.dataLayer=window.dataLayer||[];</script>
 ${gtm}
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 <script src="/assets/js/coro.js?v=${VERSION}" defer></script>
@@ -214,7 +215,9 @@ function enquiry({ service = '', destination = '', heading = 'Find their place i
       </fieldset>
       <div class="form-done" data-done hidden tabindex="-1">
         <p class="display-s">Thank you. We’ll be in touch about <span data-done-pet>their</span> first visit.</p>
-        <p>The team will call you to talk through the next step.</p>
+        <p data-done-call>The team will call you to talk through the next step.</p>
+        <p data-done-wa hidden>Send the message we’ve written for you, and the team will reply on WhatsApp to arrange a time.</p>
+        <p data-done-wa hidden><a class="btn btn-primary" href="#" target="_blank" rel="noopener" data-done-wa-link data-ev="whatsapp_click">${icon.wa}<span>Send on WhatsApp</span></a></p>
       </div>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       <div class="progress" aria-hidden="true"><span data-progress></span></div>
@@ -303,7 +306,7 @@ const ROLES = [
 function people() {
   if (TEAM.length) {
     return `<ul class="people">${TEAM.map(
-      (p) => `<li class="person reveal">${photo({ key: 'team-' + p.photo, tone: 'sand', shot: 'Portrait of ' + p.name, alt: p.name + ', ' + p.role })}<div class="person-copy"><h3>${esc(p.name)}</h3><p class="person-role">${esc(p.role)}${p.years ? ` · ${esc(p.years)}` : ''}</p><p class="person-focus">${esc(p.focus || '')}</p><blockquote>${esc(p.approach || '')}</blockquote></div></li>`
+      (p) => `<li class="person reveal">${photo({ key: p.photo, tone: 'sand', shot: 'Portrait of ' + p.name, alt: p.name + ', ' + p.role })}<div class="person-copy"><h3>${esc(p.name)}</h3><p class="person-role">${esc(p.role)}</p><p class="person-focus">${esc(p.focus || '')}</p>${p.approach ? `<blockquote>${esc(p.approach)}</blockquote>` : ''}</div></li>`
     ).join('')}</ul>`;
   }
   return `<ul class="people">${ROLES.map(
@@ -329,7 +332,7 @@ function home() {
   const body = `
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero-media" data-hero-media>
-    <video class="hero-video" data-hero-video muted playsinline loop preload="none" poster="/assets/photos/hero-poster.jpg" aria-hidden="true">
+    <video class="hero-video" data-hero-video muted playsinline loop preload="none" poster="/assets/photos/${PHOTOS['hero-poster'] ? PHOTOS['hero-poster'].file : 'hero-poster'}.jpg" aria-hidden="true">
       <source src="/assets/video/hero.webm" type="video/webm">
       <source src="/assets/video/hero.mp4" type="video/mp4">
     </video>
@@ -406,7 +409,7 @@ function home() {
   <div class="wrap">
     <div class="sec-head sec-head-split">
       <div>${chapterLabel(6, 'The people')}<h2 id="tm-h" class="display reveal">Care begins with understanding.</h2></div>
-      <p class="lede reveal">The people who look after your pet learn their habits, their friends and the way they like to be handled. You’ll meet them at the first visit.</p>
+      <p class="lede reveal">Familiar faces who learn your pet’s habits, their friends and the way they like to be handled. You’ll meet them at the first visit.</p>
     </div>
     ${people()}
   </div>

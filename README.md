@@ -39,7 +39,9 @@ Any page can deep-link into the form with a preselected service and destination:
 
 ## Where the facts come from
 
-The build environment could not open petzaniauae.com or coro.ae, so every fact in `build/data.mjs` was taken from search results that quote coro.ae (November 2026). The site only states what those sources say. It has no prices, no invented team members and no invented testimonials.
+Facts in `build/data.mjs` come from search results quoting coro.ae and from petzaniauae.com itself (November 2026): the Training Center and Business Bay addresses, the shared phone and WhatsApp line (+971 58 828 3227), grooming inclusions, training formats and the seven team members. The site only states what those sources say. It has no prices and no invented testimonials. petzaniauae.com does publish rates (`/pricing-packaging`), which could be added to the service pages.
+
+Photos in `site/assets/photos/` are the 20 images published on petzaniauae.com. Six of them are cut-outs, placed on the site's sand tone. Which photo fills which slot is set in `PHOTOS` in `data.mjs`; slots not listed there show their photography brief (see `PHOTOGRAPHY.md`).
 
 Items marked `verify: true` in `data.mjs` need a check by the Coro team:
 
@@ -53,10 +55,10 @@ Not yet on the site because no verified value was found: street addresses for ev
 
 ## Before launch
 
-1. **Form delivery.** Set `CONFIG.formEndpoint` (CRM webhook, Formspree or similar; receives JSON) and/or `CONFIG.whatsapp` in `build/data.mjs`, then rebuild. Until one is set, submitting the form shows an error with the 24/7 vet number. The build prints a warning while they are empty.
+1. **Form delivery.** Enquiries for the Training Center and Business Bay already hand off to their WhatsApp line. For everything else, set `CONFIG.formEndpoint` (CRM webhook, Formspree or similar; receives JSON) and/or `CONFIG.whatsapp` in `build/data.mjs`, then rebuild. Until one is set, submitting the form shows an error with the 24/7 vet number. The build prints a warning while they are empty.
 2. **Analytics.** Set `CONFIG.gtmId` to the existing GTM container. The site pushes these `dataLayer` events: `cta_*`, `service_click`, `destination_click`, `destination_filter`, `enquiry_step`, `enquiry_submit`, `enquiry_error`, `whatsapp_click`, `phone_click`, `map_open`, `map_click`.
 3. **Photography and film.** See `PHOTOGRAPHY.md`. Add `site/assets/img/og.jpg` (1200×630) for link previews.
-4. **Team and testimonials.** Fill `TEAM` and `TESTIMONIALS` in `data.mjs` with real people and attributed quotes. While they are empty, the people section shows the four roles and the testimonial block is hidden.
+4. **Testimonials.** Fill `TESTIMONIALS` in `data.mjs` with real, attributed quotes. While it is empty the block is hidden. The team section uses the seven people from petzaniauae.com; confirm they're happy to appear.
 5. **Redirects.** Crawl petzaniauae.com (or export indexed URLs from Search Console), add exact rules to `redirects/petzaniauae.com.htaccess`, and install it on that domain. Also map any existing coro.ae URLs whose paths change.
 6. **Privacy policy.** Replace the placeholder text on `/privacy/`.
 7. **Confirm the `verify: true` items above.**

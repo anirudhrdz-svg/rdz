@@ -191,7 +191,8 @@ body.menu-open .site-header { color: var(--ink) !important; background: transpar
 .hero-video { object-fit: cover; z-index: 3; opacity: 0; transition: opacity 1.2s var(--ease); }
 .hero-video.is-playing { opacity: 1; }
 .hero-media .ph-brief { left: auto; right: var(--gutter); top: calc(var(--header-h) + 24px); bottom: auto; text-align: right; }
-.hero-shade { position: absolute; inset: 0; z-index: 4; background: linear-gradient(180deg, rgba(20, 20, 16, 0.35) 0%, rgba(20, 20, 16, 0) 30%, rgba(20, 20, 16, 0) 45%, rgba(20, 20, 16, 0.62) 100%); pointer-events: none; }
+.hero-shade { position: absolute; inset: 0; z-index: 4; background: linear-gradient(90deg, rgba(18, 17, 13, 0.62) 0%, rgba(18, 17, 13, 0.32) 50%, rgba(18, 17, 13, 0) 78%), linear-gradient(180deg, rgba(18, 17, 13, 0.4) 0%, rgba(18, 17, 13, 0) 22%, rgba(18, 17, 13, 0) 55%, rgba(18, 17, 13, 0.55) 100%); pointer-events: none; }
+.hero-copy, .page-hero-copy, .dest-hero-copy, .vision-copy { text-shadow: 0 1px 24px rgba(0, 0, 0, 0.25); }
 .hero-copy { position: relative; z-index: 5; padding-bottom: clamp(88px, 13vh, 150px); padding-top: calc(var(--header-h) + 40px); }
 .hero-h { max-width: 11ch; }
 .hero-h .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
@@ -268,7 +269,7 @@ body.menu-open .site-header { color: var(--ink) !important; background: transpar
 .destinations { padding-bottom: var(--sec); }
 .dest-hero { position: relative; min-height: min(92vh, 900px); display: flex; align-items: flex-end; color: var(--bone); margin-bottom: clamp(48px, 7vw, 96px); overflow: hidden; }
 .dest-hero > .ph { position: absolute; inset: -8% 0; aspect-ratio: auto; }
-.dest-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(20, 20, 16, 0.6)); }
+.dest-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 17, 13, 0.1) 20%, rgba(18, 17, 13, 0.72)); }
 .dest-hero-copy { position: relative; z-index: 2; padding-block: clamp(64px, 10vw, 128px); }
 .dest-hero-copy .chapter { color: rgba(243, 238, 230, 0.8); }
 .dest-hero-copy .chapter span { color: var(--sand); }
@@ -359,7 +360,7 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--i
 /* ---------- 08 vision ---------- */
 .vision { position: relative; min-height: 100svh; display: flex; align-items: center; color: var(--bone); overflow: hidden; background: #1d1b22; }
 .vision-bg { position: absolute !important; inset: -10% 0; aspect-ratio: auto !important; }
-.vision::after { content: ''; position: absolute; inset: 0; background: rgba(15, 14, 18, 0.35); }
+.vision::after { content: ''; position: absolute; inset: 0; background: rgba(18, 17, 13, 0.6); }
 .vision-copy { position: relative; z-index: 2; padding-block: var(--sec); }
 .vision-copy .chapter { color: rgba(243, 238, 230, 0.75); }
 .vision-copy .chapter span { color: var(--sand); }
@@ -406,7 +407,7 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--i
 .page-hero { position: relative; min-height: 78svh; display: flex; align-items: flex-end; color: var(--bone); overflow: hidden; background: var(--moss-deep); }
 .page-hero-img { position: absolute !important; inset: -6% 0; aspect-ratio: auto !important; }
 .page-hero-img .ph-brief { top: calc(var(--header-h) + 24px); bottom: auto; left: auto; right: var(--gutter); text-align: right; }
-.page-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 20, 16, 0.3), transparent 35%, rgba(20, 20, 16, 0.6)); }
+.page-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18, 17, 13, 0.6) 0%, rgba(18, 17, 13, 0.25) 55%, rgba(18, 17, 13, 0) 85%), linear-gradient(180deg, rgba(18, 17, 13, 0.45) 0%, rgba(18, 17, 13, 0) 30%, rgba(18, 17, 13, 0.55) 100%); }
 .page-hero-copy { position: relative; z-index: 2; padding-block: calc(var(--header-h) + 48px) clamp(56px, 8vw, 104px); }
 .page-hero-copy .display-xl { font-size: clamp(2.6rem, 7vw, 6.5rem); max-width: 14ch; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.8125rem; margin-bottom: 28px; color: rgba(243, 238, 230, 0.75); }
