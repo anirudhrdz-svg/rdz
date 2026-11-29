@@ -568,10 +568,10 @@ ${
 </div></div></section>`
     : ''
 }
-<section class="section gallery-sec"><div class="wrap"><div class="gallery">
+${PHOTOS['dest-' + d.slug + '-1'] || PHOTOS['dest-' + d.slug + '-2'] ? `<section class="section gallery-sec"><div class="wrap"><div class="gallery">
   ${photo({ key: 'dest-' + d.slug + '-1', tone: d.tone, shot: 'Interior detail: materials, light and a resting animal', cls: 'reveal' })}
   ${photo({ key: 'dest-' + d.slug + '-2', tone: 'sand', shot: 'Caregiver at work with an animal in this space', cls: 'reveal' })}
-</div></div></section>
+</div></div></section>` : ''}
 ${nearby.length ? `<section class="section"><div class="wrap"><h2 class="display-m">Also nearby or similar</h2><ul class="dest-grid">${nearby.map(destCard).join('')}</ul></div></section>` : ''}
 ${enquiry({ destination: d.slug, service: services[0]?.slug, n: 0, heading: d.type === 'clinic' ? 'Ask the clinic.' : 'Plan a first visit.' })}`;
   const ld = {
