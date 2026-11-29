@@ -1,0 +1,27 @@
+# Place on the petzaniauae.com host. Sends every old Petzania URL to its Coro
+# equivalent with a 301, so rankings and bookmarks carry over.
+#
+# The old URL list could not be crawled when this was written. Before launch,
+# export every indexed URL (Google Search Console > Pages, or a crawl) and add
+# an exact rule for each one above the keyword fallbacks below.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Exact rules go here, e.g.
+# RewriteRule ^old-page-slug/?$ https://coro.ae/services/daycare/ [L,R=301]
+
+# Keyword fallbacks
+RewriteRule (?i)mobile.?groom https://coro.ae/services/mobile-grooming/ [L,R=301]
+RewriteRule (?i)groom          https://coro.ae/services/grooming/ [L,R=301]
+RewriteRule (?i)day.?care      https://coro.ae/services/daycare/ [L,R=301]
+RewriteRule (?i)board          https://coro.ae/services/boarding/ [L,R=301]
+RewriteRule (?i)train          https://coro.ae/services/training/ [L,R=301]
+RewriteRule (?i)(vet|clinic)   https://coro.ae/services/veterinary/ [L,R=301]
+RewriteRule (?i)taxi           https://coro.ae/services/pet-taxi/ [L,R=301]
+RewriteRule (?i)(contact|book) https://coro.ae/contact/ [L,R=301]
+RewriteRule (?i)about          https://coro.ae/our-story/ [L,R=301]
+RewriteRule (?i)(location|business.?bay) https://coro.ae/destinations/studio-business-bay/ [L,R=301]
+
+# Everything else: the Petzania locations
+RewriteRule ^ https://coro.ae/destinations/?from=petzania [L,R=301]
+</IfModule>
