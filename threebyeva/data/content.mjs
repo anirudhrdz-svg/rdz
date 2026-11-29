@@ -73,7 +73,7 @@ export const founders = [
     id: "eva",
     name: "Eva Halasa",
     role: "The Visionary",
-    image: "portrait-eva",
+    image: "portrait-eva", candid: "candid-eva",
     paragraphs: [
       "Eva Halasa is the heart and soul of Three by Eva. Her roots run deep in Jordanian culture, yet her approach to hospitality is thoroughly modern.",
       "A devoted mother and natural leader, Eva has woven the essence of her family’s culinary legacy into a restaurant that invites all to the table.",
@@ -84,7 +84,7 @@ export const founders = [
     id: "lilian",
     name: "Lilian Rihani",
     role: "The Creative Force",
-    image: "portrait-lilian",
+    image: "portrait-lilian", candid: "candid-lilian",
     paragraphs: [
       "Lilian is the quiet architect behind the scenes, curating every detail that brings the Three by Eva experience to life.",
       "Her innate sense of style and sharp eye for detail turn the restaurant into more than just a dining space; it’s an expression of warmth, energy, and a finely-tuned chaos that somehow feels like home.",
@@ -95,7 +95,7 @@ export const founders = [
     id: "emilie",
     name: "Emilie Rihani",
     role: "The Culinary Innovator",
-    image: "portrait-emilie",
+    image: "portrait-emilie", candid: "candid-emilie",
     paragraphs: [
       "In the kitchen, Emilie carries forward her mother’s foundation, blending time-honored Bedouin recipes with creativity and a bold sense of possibility.",
       "Her love for sourdough—formed from the simplest ingredients—anchors her culinary vision.",
@@ -197,7 +197,7 @@ export const marketMenu = [
     ["Cheese x Za’atar Mix", 30, "Flatbread with a blend of za’atar and cheese."],
     ["Meat Sfeeha", 39, "Mini meat pies with ground beef and pine nuts."],
   ]},
-  { id: "salads", title: "Salads", lede: "Bright, green and generous.", items: [
+  { id: "salads", title: "Salads", lede: "Bright, green and generous.", image: "menu-greens", items: [
     ["Tabbouleh", 32, "A refreshing mix of parsley, tomatoes, bulgur, onions and lemon dressing."],
     ["Fattoush", 36, "A crunchy salad with fresh vegetables, crispy pita chips and sumac dressing."],
     ["Lentil Salad", 54, "Lentils and fresh vegetables with olive oil and lemon dressing."],
@@ -223,7 +223,7 @@ export const masterclass = {
   // Booking stays on the existing pages, where Amelia shows live dates and seats.
   classes: [
     {
-      id: "maqloubeh", title: "Flip it like Eva", subtitle: "Maqloubeh Masterclass", host: "Eva", image: "maqloubeh-hands", gallery: ["maqloubeh-class-1", "maqloubeh-aubergine", "maqloubeh-class-3"],
+      id: "maqloubeh", title: "Flip it like Eva", subtitle: "Maqloubeh Masterclass", host: "Eva", image: "maqloubeh-hands", gallery: ["maqloubeh-lift", "maqloubeh-aubergine", "maqloubeh-class-3"],
       book: "/the-masterclass-edition/maqloubeh/",
       lede: "A hands-on cooking experience that goes beyond the recipe. It’s a shared table, a cultural exchange, and a celebration of the soulful beauty of home cooking. Guided by Eva, you’ll dive into the art of making Maqloubeh, the iconic upside-down rice dish layered with flavor, history, and heart.",
       learn: [
@@ -278,9 +278,9 @@ export const masterclass = {
     intro: "The Kids Classes open the door to a playful and inspiring world of movement, creativity, and discovery. Guided by our experienced coaches, each session is designed to spark curiosity and build confidence in a fun, supportive environment.",
     book: "/the-masterclass-edition/#book-your-kids-class",
     classes: [
-      { title: "Make Your Own Pasta Sauce", ages: "Ages 8–16", image: "kids-pasta", text: "Kids learn how to make their very own pasta sauce from scratch—mixing simple ingredients, learning basic cooking steps, and creating a delicious sauce they can enjoy with pasta." },
-      { title: "Cupcake & Cookie Decorating", ages: "Ages 4–9", image: "kids-cupcakes", text: "Simple techniques, colorful icing and frostings, and playful toppings to create sweet treats they can proudly take home." },
-      { title: "How to Make Pizza", ages: "Ages 6–16", image: "kids-pizza", text: "Kids shape the dough, add sauce and cheese, and choose their favorite toppings to create a pizza they can enjoy." },
+      { title: "Make Your Own Pasta Sauce", ages: "Ages 8–16", text: "Kids learn how to make their very own pasta sauce from scratch—mixing simple ingredients, learning basic cooking steps, and creating a delicious sauce they can enjoy with pasta." },
+      { title: "Cupcake & Cookie Decorating", ages: "Ages 4–9", text: "Simple techniques, colorful icing and frostings, and playful toppings to create sweet treats they can proudly take home." },
+      { title: "How to Make Pizza", ages: "Ages 6–16", text: "Kids shape the dough, add sauce and cheese, and choose their favorite toppings to create a pizza they can enjoy." },
     ],
   },
 };
@@ -315,15 +315,15 @@ export const keanus = {
 
 // Store categories. URLs are kept exactly as they are today.
 export const categories = [
-  { slug: "evas-bakery", title: "Sourdough & Bakery", short: "Bakery", wp: "EVA’S BAKERY", image: "sourdough-loaves-table",
+  { slug: "evas-bakery", title: "Sourdough & Bakery", short: "Bakery", wp: "EVA’S BAKERY", image: "bread-butter-wide",
     lede: "Naturally leavened, with no yeast or preservatives. Flour, water, salt—and time." },
   { slug: "evas-cake-shop", title: "Signature Cakes", short: "Cakes", wp: "EVA’S CAKE SHOP", image: "dish-orange-cake",
     lede: "Our grandmother’s recipes, finished with Eva’s touch." },
   { slug: "homemade-mamoul", title: "Ma’moul & Sweets", short: "Ma’moul", wp: "HOMEMADE MA’MOUL", image: "mamoul-gift-box",
     lede: "Hand-pressed, hand-filled—dates, pistachios and walnuts, the way it has always been done." },
-  { slug: "pantry", title: "The Jordanian Pantry", short: "Pantry", wp: "PANTRY", image: "dish-charcoal-labaneh",
+  { slug: "pantry", title: "The Jordanian Pantry", short: "Pantry", wp: "PANTRY", image: "mamoul-ingredients",
     lede: "Olive oil, za’atar, magdous and preserves from our Jordanian kitchen." },
-  { slug: "dry-pantry", title: "Dry Pantry", short: "Dry pantry", wp: "DRY PANTRY", image: "sourdough-butter",
+  { slug: "dry-pantry", title: "Dry Pantry", short: "Dry pantry", wp: "DRY PANTRY", image: "macro-cinnamon",
     lede: "Granola, dried citrus and date truffles for slow mornings." },
   { slug: "gift-hamper", title: "Gift Hampers", short: "Hampers", wp: "GIFT HAMPER", image: "gift-hamper",
     lede: "Build a basket from our kitchen’s treasures." },

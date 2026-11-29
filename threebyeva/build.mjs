@@ -325,10 +325,10 @@ function enquiryForm({ kind, email, whatsapp, fields }) {
 // Hero art direction: each slide carries a desktop crop, a dedicated mobile
 // portrait image, and a focal point so the subject survives every viewport.
 const HERO = [
-  { key: "villa-dining", mobile: "sourdough-butter", focus: "52% 62%", focusM: "50% 55%", alt: "Sunlight across the dining room of the Three by Eva villa in Jumeirah", caption: "<i>The villa</i> — Jumeirah, Dubai" },
-  { key: "maqloubeh-hands", mobile: "maqloubeh-class-1", focus: "50% 42%", focusM: "50% 60%", alt: "Hands lifting the pot from a freshly flipped maqloubeh", caption: "<i>Maqloubeh</i> — the flip, at the masterclass" },
-  { key: "sourdough-loaves-table", mobile: "sourdough-crumb", focus: "50% 55%", focusM: "50% 50%", alt: "Naturally leavened sourdough loaves on the table", caption: "<i>Sourdough</i> — flour, water, salt" },
-  { key: "vine-leaves-flip", mobile: "vine-leaves-pot", focus: "50% 38%", focusM: "50% 45%", alt: "A pot of stuffed vine leaves turned out onto a platter", caption: "<i>Vine leaves &amp; koosa</i> — Eva’s recipe" },
+  { key: "villa-golden", mobile: "villa-golden", focus: "50% 58%", focusM: "12% 60%", alt: "The golden dining room of the Three by Eva villa, with the neon three sign on the wall", caption: "<i>The villa</i> Jumeirah, Dubai" },
+  { key: "mamoul-ingredients", mobile: "macro-nuts", focus: "50% 62%", focusM: "50% 50%", alt: "A table laid with nuts, dates, spices and wooden ma’moul moulds", caption: "<i>Ma’moul</i> the masterclass table" },
+  { key: "family-kitchen", mobile: "bread-still-life", focus: "50% 45%", focusM: "50% 55%", alt: "Eva with her daughters Emilie and Lilian at the stone kitchen island", caption: "<i>The three</i> in the kitchen" },
+  { key: "knafeh-hero", mobile: "macro-kataifi", focus: "50% 50%", focusM: "50% 50%", alt: "Knafeh in a cast-iron pan beside a bowl of pistachios", caption: "<i>Knafeh</i> from the masterclass" },
 ];
 const heroSlides = HERO.map((s, i) => `
     <div class="hero__slide${i === 0 ? " is-active" : ""}" style="--focus:${s.focus};--focus-m:${s.focusM}" data-caption="${esc(s.caption)}">
@@ -378,7 +378,7 @@ const home = `
         ${revealLines(["Three women.", "One <em>table.</em>", "A lifetime of stories."], "h2", "h1")}
       </div>
       <div class="family__img-a">${media("family-garden", { alt: "Eva with her daughters Emilie and Lilian, laughing together outdoors", sizes: "(max-width: 900px) 72vw, 40vw" }, { ratio: "portrait", parallax: 0.05 })}</div>
-      <div class="family__img-b">${media("family-bw", { alt: "Lilian, Eva and Emilie seated together in a black-and-white portrait", sizes: "(max-width: 900px) 100vw, 58vw" }, { ratio: "land" })}</div>
+      <div class="family__img-b">${media("family-bw-feast", { alt: "Eva, Lilian and Emilie laughing around a table of food, in black and white", sizes: "(max-width: 900px) 100vw, 58vw" }, { ratio: "land" })}</div>
       <div class="family__text stack" data-reveal="text">
         <p class="lede">${C.story.about[0]}</p>
         <p class="muted">${C.story.about[1]}</p>
@@ -402,18 +402,18 @@ const home = `
     <div class="pillars">
       <article class="pillar">
         <span class="pillar__num">i.</span>
-        <div class="pillar__text" data-reveal="text"><h3 class="pillar__word">Heritage</h3><p class="lede">The flavours, recipes and traditions that connect generations.</p><p class="muted">Our Mansaf is crafted with jameed that comes directly from Eva’s cousins back in Jordan—each piece made by hand, following the traditional methods passed down through generations.</p></div>
-        <div class="pillar__media">${media("dish-mansaf", { alt: "Mansaf with jameed, toasted almonds and rice", sizes: "(max-width: 900px) 100vw, 50vw" }, { ratio: "land", parallax: 0.05 })}</div>
+        <div class="pillar__text" data-reveal="text"><h3 class="pillar__word">Heritage</h3><p class="lede">The flavours, recipes and traditions that connect generations.</p><p class="muted">Our ma’moul is a cherished heirloom, passed down through generations from our grandmother’s kitchen. Our Mansaf is made with jameed that comes directly from Eva’s cousins back in Jordan.</p></div>
+        <div class="pillar__media">${media("eva-mamoul", { alt: "Eva smiling, holding out a freshly pressed ma’moul", sizes: "(max-width: 900px) 100vw, 50vw" }, { ratio: "land", parallax: 0.05 })}</div>
       </article>
       <article class="pillar">
         <span class="pillar__num">ii.</span>
         <div class="pillar__text" data-reveal="text"><h3 class="pillar__word">Craft</h3><p class="lede">The care, ingredients and creativity behind every dish.</p><p class="muted">Emilie’s sourdough—made from just flour, water, and salt—anchors the menu. No yeast, no preservatives: only patience, and the magic of wild fermentation.</p></div>
-        <div class="pillar__media">${media("sourdough-dough", { alt: "Rounds of herb-flecked sourdough dough resting", sizes: "(max-width: 900px) 100vw, 42vw" }, { ratio: "land", parallax: 0.05 })}</div>
+        <div class="pillar__media">${media("kaak-tray", { alt: "Sesame ka’ak rings shaped on baking trays", sizes: "(max-width: 900px) 100vw, 42vw" }, { ratio: "land", parallax: 0.05 })}</div>
       </article>
       <article class="pillar">
         <span class="pillar__num">iii.</span>
         <div class="pillar__text" data-reveal="text"><h3 class="pillar__word">Togetherness</h3><p class="lede">The simple pleasure of sharing a meal around one table.</p><p class="muted">With local, seasonal ingredients at the forefront, our dishes are meant for sharing, savoring, and redefining comfort food.</p></div>
-        <div class="pillar__media">${media("tom-spread", { alt: "A table of shared plates: manakeesh, salads, rolls and dips", sizes: "(max-width: 900px) 100vw, 50vw" }, { ratio: "land", parallax: 0.05 })}</div>
+        <div class="pillar__media">${media("trio-laughing-kitchen", { alt: "Eva, Lilian and Emilie laughing together over bowls of ingredients in the kitchen", sizes: "(max-width: 900px) 100vw, 50vw" }, { ratio: "land", parallax: 0.05 })}</div>
       </article>
     </div>
   </div>
@@ -450,6 +450,11 @@ const home = `
       <div><b>Water</b><span>The life</span></div>
       <div><b>Salt</b><span>The character</span></div>
     </div>
+    <div class="macro-band">
+      ${[["macro-cinnamon", "Cinnamon &amp; pistachio", "Cinnamon sticks and shelled pistachios"], ["macro-sesame", "Sesame", "Sesame-crusted ka’ak dough, close up"], ["macro-kataifi", "Kataifi", "Golden shredded kataifi pastry for knafeh"], ["macro-nuts", "Nuts &amp; dates", "Glass jars of nuts and dates on the counter"], ["macro-fruit", "The season’s fruit", "Strawberries, passion fruit and redcurrants"]]
+        .map(([k, label, alt], i) => `<figure class="macro" data-reveal="text" style="--d:${i * .07}s"><div class="media zoom">${img(k, { alt, sizes: "(max-width: 900px) 46vw, 19vw" })}</div><figcaption>${label}</figcaption></figure>`).join("")}
+    </div>
+    <p class="eyebrow eyebrow--rule" style="margin-top:clamp(56px,7vw,104px)" data-reveal="text">Take the pantry home</p>
     <div class="ingredients">
       ${ingredientsList.map((p, i) => `<a class="ingredient" href="${p.path}" data-reveal="text" style="--d:${i * .08}s"><div class="media zoom">${productImg(p.images[0], { alt: p.name, sizes: "(max-width: 900px) 50vw, 24vw" })}</div><h3>${p.name.replace(/^Jordanian /, "")}</h3><p>${esc(p.short.split(/(?<=\.)\s/)[0])}</p></a>`).join("")}
     </div>
@@ -466,7 +471,7 @@ const home = `
     </div>
   </div>
   <div class="hscroll" id="bread" tabindex="0" aria-label="The art of bread, photographs">
-    ${[["sourdough-dough", "I.", "The dough, resting"], ["sourdough-emilie", "II.", "Torn while still warm"], ["sourdough-bakery-class", "III.", "At the bench, Sourdough 101"], ["sourdough-crumb", "IV.", "Crust and crumb"], ["sourdough-loaves-table", "V.", "Loaves for the table"], ["sourdough-butter", "VI.", "Sliced, with butter"]]
+    ${[["sourdough-dough", "i.", "The dough, resting"], ["kaak-tray", "ii.", "Ka’ak, shaped and seeded"], ["sourdough-bakery-class", "iii.", "At the bench, Sourdough 101"], ["focaccia-table", "iv.", "Focaccia, out of the oven"], ["sourdough-emilie", "v.", "Torn while still warm"], ["bread-still-life", "vi.", "Loaves for the table"], ["sourdough-butter", "vii.", "Sliced, with butter"]]
       .map(([k, n, c]) => `<figure><div class="media">${img(k, { alt: c, sizes: "(max-width: 900px) 78vw, 34vw" })}</div><figcaption><b>${n}</b><span class="small">${c}</span></figcaption></figure>`).join("")}
   </div>
   <div class="wrap">
@@ -482,7 +487,7 @@ const home = `
   <div class="wrap">
     ${chapter("07", "Gather around the table")}
     <div class="grid gather">
-      <div class="gather__media">${media("maqloubeh-hands", { alt: "A maqloubeh being turned out at the table", sizes: "(max-width: 900px) 100vw, 58vw" }, { ratio: "portrait", parallax: 0.05 })}</div>
+      <div class="gather__media">${media("pastry-counter", { alt: "A long counter of pastries and breads under a woven pendant light", sizes: "(max-width: 900px) 100vw, 58vw", focus: "50% 80%" }, { ratio: "land" })}</div>
       <div class="gather__text stack">
         ${revealLines(["Good food was", "always meant", "to be <em>shared.</em>"], "h2", "h2")}
         <p class="muted" data-reveal="text">${C.story.catering[1]}</p>
@@ -520,8 +525,8 @@ const home = `
       <div class="place__b stack" data-reveal="text"><p class="lede">${C.story.setting[0].split(". ")[0]}.</p><p class="muted">${C.story.setting[1]}</p></div>
     </div>
     <div class="grid place" style="margin-top:clamp(24px,4vw,56px)">
-      <div class="place__b" style="grid-column:1/span 4">${media("villa-terrace", { alt: "A corner of the villa with the Three neon sign", sizes: "(max-width: 900px) 70vw, 32vw" }, { ratio: "portrait" })}</div>
-      <div style="grid-column:6/span 7" class="place__a">${media("villa-interior", { alt: "The long dining room with arched windows", sizes: "(max-width: 900px) 100vw, 58vw" }, { ratio: "land" })}</div>
+      <div class="place__b" style="grid-column:1/span 4">${media("villa-exterior", { alt: "The white villa on Al Wasl Road with the tall three sign by the entrance", sizes: "(max-width: 900px) 70vw, 32vw" }, { ratio: "portrait" })}<p class="caption"><i>Villa 53</i> Al Wasl Road</p></div>
+      <div style="grid-column:6/span 7" class="place__a">${media("villa-arches", { alt: "Tables beneath tall arched windows in the villa", sizes: "(max-width: 900px) 100vw, 58vw" }, { ratio: "land" })}</div>
     </div>
     <div class="locations">
       ${locations.map((l) => locationBlock(l)).join("")}
@@ -605,7 +610,7 @@ ${pageHero({ eyebrow: "Behind Three", title: ["Three women.", "One <em>table.</e
 ${C.founders.map((f, i) => `
 <section class="section section--tight" id="${f.id}">
   <div class="wrap grid" style="align-items:center;row-gap:40px">
-    <div style="grid-column:${i % 2 ? "8 / span 5" : "1 / span 5"};${i % 2 ? "order:2" : ""}" class="founder-img">${media(f.image, { alt: `Portrait of ${f.name}`, sizes: "(max-width: 900px) 100vw, 40vw" }, { ratio: "tall", parallax: 0.04 })}</div>
+    <div style="grid-column:${i % 2 ? "8 / span 5" : "1 / span 5"};${i % 2 ? "order:2" : ""}" class="founder-img${i % 2 ? " founder-img--flip" : ""}">${media(f.image, { alt: `Portrait of ${f.name}`, sizes: "(max-width: 900px) 100vw, 40vw" }, { ratio: "tall" })}<figure class="founder-candid" data-reveal="media">${img(f.candid, { alt: `${f.name}, candid`, sizes: "(max-width: 900px) 44vw, 17vw" })}</figure></div>
     <div style="grid-column:${i % 2 ? "2 / span 5" : "7 / span 5"}" class="stack">
       <p class="eyebrow eyebrow--rule" data-reveal="text">${f.role}</p>
       ${revealLines([f.name.split(" ")[0], `<em>${f.name.split(" ").slice(1).join(" ")}</em>`], "h2", "h1")}
@@ -625,7 +630,7 @@ ${C.founders.map((f, i) => `
 </section>
 <section class="section">
   <div class="wrap grid" style="row-gap:32px;align-items:center">
-    <div style="grid-column:1/span 7">${media("family-studio", { alt: "Lilian, Eva and Emilie together", sizes: "(max-width: 900px) 100vw, 58vw" }, { ratio: "land" })}</div>
+    <div style="grid-column:1/span 7">${media("family-colour", { alt: "Lilian, Eva and Emilie laughing together on bright green chairs", sizes: "(max-width: 900px) 100vw, 58vw" }, { ratio: "land" })}</div>
     <div style="grid-column:9/span 4" class="stack" data-reveal="text"><h2 class="h2">Take your seat.</h2><p class="muted">Visit the villa in Jumeirah, find us at Time Out Market, or learn a family recipe at our table.</p><div class="actions"><a class="btn" href="/restaurant/#visit">Visit us ${ARROW}</a><a class="link" href="/the-masterclass-edition/">Masterclass</a></div></div>
   </div>
 </section>`,
@@ -638,12 +643,14 @@ ${C.founders.map((f, i) => `
 page("/restaurant/", {
   title: "The Restaurant", description: "A beautifully restored villa in Jumeirah, Dubai, where Jordanian heritage meets a contemporary table. Reserve, find us, and discover our signature dishes.",
   hero: true, jsonld: locations.map(restaurantLd), body: `
-${pageHero({ eyebrow: "The setting · Jumeirah", title: ["A little piece", "of <em>home</em> in Dubai."], image: "villa-dining", focus: "50% 60%" })}
+${pageHero({ eyebrow: "The setting · Jumeirah", title: ["A little piece", "of <em>home</em> in Dubai."], image: "villa-long-room", focus: "50% 55%" })}
 <section class="section">
   <div class="wrap grid" style="row-gap:40px;align-items:start">
     <div style="grid-column:1/span 6" class="stack">${C.story.setting.map((t, i) => `<p class="${i ? "muted" : "lede"}" data-reveal="text">${t}</p>`).join("")}</div>
-    <div style="grid-column:8/span 5">${media("villa-terrace", { alt: "The Three neon sign in the villa", sizes: "(max-width: 900px) 100vw, 40vw" }, { ratio: "portrait", parallax: 0.05 })}</div>
-    <div style="grid-column:1/-1">${media("villa-interior", { alt: "The dining room with arched windows and soft light", sizes: "100vw" }, { ratio: "wide", parallax: 0.04 })}</div>
+    <div style="grid-column:8/span 5">${media("villa-neon-portrait", { alt: "Warm light on the dining tables beneath the neon three sign", sizes: "(max-width: 900px) 100vw, 40vw" }, { ratio: "portrait", parallax: 0.05 })}</div>
+    <div style="grid-column:1/-1">${media("villa-golden", { alt: "The golden dining room with rattan chairs and the neon three sign", sizes: "100vw" }, { ratio: "wide", parallax: 0.04 })}</div>
+    <div style="grid-column:1/span 5">${media("villa-exterior", { alt: "The villa’s white facade with the three sign by the door", sizes: "(max-width: 900px) 100vw, 40vw" }, { ratio: "square" })}<p class="caption"><i>Arriving</i> Villa 53, Al Wasl Road</p></div>
+    <div style="grid-column:7/span 6;align-self:end">${media("pastry-counter", { alt: "The pastry counter, full of breads and sweets", sizes: "(max-width: 900px) 100vw, 50vw" }, { ratio: "land" })}<p class="caption"><i>The counter</i> breads and pastries from our kitchen</p></div>
   </div>
 </section>
 <section class="section on-cream" id="menu">
@@ -717,11 +724,18 @@ ${C.marketMenu.map((s, i) => `
 page("/gatherings/", {
   title: "Catering & Gatherings", description: "Catering, private dining and shared boxes from Three by Eva in Dubai—from intimate gatherings to corporate events.",
   hero: true, catalog: catalogJson(gather), body: `
-${pageHero({ eyebrow: "Catering arm", title: ["Good food was always", "meant to be <em>shared.</em>"], image: "vine-leaves-flip", focus: "50% 40%" })}
+${pageHero({ eyebrow: "Catering arm", title: ["Good food was always", "meant to be <em>shared.</em>"], image: "pastry-counter", focus: "50% 78%" })}
 <section class="section">
   <div class="wrap grid" style="row-gap:40px">
     <div style="grid-column:1/span 6" class="stack">${C.story.catering.map((t, i) => `<p class="${i ? "muted" : "lede"}" data-reveal="text">${t}</p>`).join("")}</div>
     <div style="grid-column:8/span 5">${media("maqloubeh-class-3", { alt: "Preparing maqloubeh in the kitchen", sizes: "(max-width: 900px) 100vw, 40vw" }, { ratio: "tall", parallax: 0.05 })}</div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="wrap grid" style="row-gap:28px;align-items:end">
+    <div style="grid-column:1/span 4" class="stack" data-reveal="text"><p class="eyebrow eyebrow--rule">Seasonal gatherings</p><h2 class="h2">Ramadan iftar, <em>under the trees.</em></h2><p class="muted">Floor cushions on the lawn and a counter of Ramadan sweets: a glimpse of our iftar pop-up.</p></div>
+    <div style="grid-column:6/span 3">${media("iftar-majlis", { alt: "Embroidered floor cushions laid out on the lawn for iftar", sizes: "(max-width: 900px) 60vw, 24vw" }, { ratio: "tall" })}</div>
+    <div style="grid-column:9/span 4">${media("iftar-sweets", { alt: "A display of Ramadan sweets and lanterns", sizes: "(max-width: 900px) 100vw, 32vw" }, { ratio: "portrait" })}</div>
   </div>
 </section>
 <section class="section on-cream" id="boxes">
@@ -760,7 +774,7 @@ ${pageHero({ eyebrow: "Catering arm", title: ["Good food was always", "meant to 
 page("/the-masterclass-edition/", {
   title: "The Masterclass Edition", description: "Intimate, hands-on cooking masterclasses led by Eva and Emilie at Three by Eva in Dubai: maqloubeh, sourdough, vine leaves—and kids classes.",
   hero: true, body: `
-${pageHero({ eyebrow: "The Masterclass Edition", title: ["Some things are", "better when <em>shared.</em>"], image: "maqloubeh-hands", focus: "50% 40%" })}
+${pageHero({ eyebrow: "The Masterclass Edition", title: ["Some things are", "better when <em>shared.</em>"], image: "pavlova-kitchen", focus: "50% 45%" })}
 <section class="section">
   <div class="wrap grid" style="row-gap:32px">
     <p class="lede" style="grid-column:1/span 6" data-reveal="text">${C.masterclass.intro[0]}</p>
@@ -786,6 +800,15 @@ ${C.masterclass.classes.map((c, i) => `
     <div class="grid" style="margin-top:clamp(28px,4vw,56px);row-gap:16px">${c.gallery.map((g, j) => `<div style="grid-column:span 4">${media(g, { alt: `${c.subtitle} masterclass moment`, sizes: "(max-width: 900px) 100vw, 30vw" }, { ratio: "portrait" })}</div>`).join("")}</div>
   </div>
 </section>`).join("")}
+<section class="section section--tight">
+  <div class="wrap">
+    ${chapter("—", "From past editions")}
+    <div class="editions">
+      ${[["knafeh-hero", "The Art of Knafeh", "Kataifi, cheese and syrup, layered in cast iron"], ["eva-pavlova", "Pavlova &amp; Jam", "Eva and a pavlova crowned with summer fruit"], ["mamoul-class-hero", "Homemade Ma’moul", "Nuts, dates, spices and the wooden moulds"], ["trio-laughing-kitchen", "Around the island", "Eva, Lilian and Emilie mid-class"]]
+        .map(([k, t, alt], i) => `<figure class="edition" data-reveal="text" style="--d:${i * .08}s"><div class="media zoom">${img(k, { alt, sizes: "(max-width: 900px) 80vw, 25vw" })}</div><figcaption><b>${t}</b></figcaption></figure>`).join("")}
+    </div>
+  </div>
+</section>
 <section class="section on-dark" id="kids-classes">
   <div class="wrap">
     ${chapter("—", "Kids classes · The Playground")}
@@ -793,7 +816,7 @@ ${C.masterclass.classes.map((c, i) => `
       <div style="grid-column:1/span 7">${revealLines(["Little hands,", "big <em>discoveries.</em>"], "h2", "h1")}</div>
       <p class="muted" style="grid-column:9/span 4" data-reveal="text">${C.masterclass.kids.intro}</p>
     </div>
-    <div class="classes" id="book-your-kids-class">${C.masterclass.kids.classes.map((k, i) => `<a class="class-card" href="${commerce(C.masterclass.kids.book)}" data-track="kids_class_book" data-label="${esc(k.title)}" data-reveal="text"><div class="media zoom">${img(k.image, { alt: k.title, sizes: "(max-width: 900px) 100vw, 32vw" })}</div><div class="class-card__meta"><span>${k.ages}</span><span>Book a seat</span></div><h3>${k.title}</h3><p class="small muted" style="margin-top:10px">${k.text}</p></a>`).join("")}</div>
+    <ol class="kids" id="book-your-kids-class">${C.masterclass.kids.classes.map((k, i) => `<li data-reveal="text" style="--d:${i * .1}s"><a href="${commerce(C.masterclass.kids.book)}" data-track="kids_class_book" data-label="${esc(k.title)}"><span class="kids__ages">${k.ages}</span><h3>${k.title}</h3><p>${k.text}</p><span class="link">Book a seat ${ARROW}</span></a></li>`).join("")}</ol>
   </div>
 </section>`,
   jsonld: C.masterclass.classes.map((c) => ({ "@type": "Course", name: `${c.title}: ${c.subtitle}`, description: c.lede, provider: { "@id": abs("/#org") }, url: abs(`/the-masterclass-edition/#${c.id}`), image: abs(`/assets/img/${c.image}-1280.webp`) })),
@@ -818,6 +841,7 @@ ${pageHero({ eyebrow: "Our affair · Souk Al Bahar", title: ["At Time Out", "<em
 page("/keanus/", {
   title: "Keanu’s Wood-fire Pizza", description: "Keanu’s—Three’s latest family addition. Sourdough, wood-fired, and a little clandestine.", body: `
 ${pageHero({ eyebrow: "Keanu’s", title: ["Meet Three’s latest", "family <em>addition.</em>"] })}
+<div class="wrap" style="margin-bottom:clamp(40px,6vw,80px)">${media("keanus-hero", { alt: "Keanu’s artwork: a hand rising from a manhole, with the words Keanu was here", sizes: "100vw" }, { ratio: "wide" })}</div>
 <section class="section section--tight"><div class="wrap wrap--narrow stack">${C.keanus.text.slice(1).map((t, i) => `<p class="${i === 2 ? "lede" : "lede muted"}" data-reveal="text">${t}</p>`).join("")}<div class="actions"><a class="btn" href="${C.keanus.book}" target="_blank" rel="noopener" data-track="keanus_book">Book your slot ${ARROW}</a></div></div></section>`,
 });
 

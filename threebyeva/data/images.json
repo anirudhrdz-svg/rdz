@@ -348,7 +348,23 @@
     781
    ]
   },
-  "kids-pasta": {
+  "villa-golden": {
+   "w": 1920,
+   "h": 1280,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "villa-neon-portrait": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "villa-neon-wall": {
    "w": 1200,
    "h": 800,
    "sizes": [
@@ -356,7 +372,217 @@
     1200
    ]
   },
-  "kids-pizza": {
+  "villa-arches": {
+   "w": 1920,
+   "h": 1280,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "villa-long-room": {
+   "w": 1728,
+   "h": 1152,
+   "sizes": [
+    640,
+    1280,
+    1728
+   ]
+  },
+  "villa-exterior": {
+   "w": 1200,
+   "h": 1068,
+   "sizes": [
+    640,
+    1200
+   ]
+  },
+  "pastry-counter": {
+   "w": 1920,
+   "h": 1080,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "show-kitchen": {
+   "w": 1920,
+   "h": 1080,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "mamoul-ingredients": {
+   "w": 1920,
+   "h": 1237,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "mamoul-class-hero": {
+   "w": 1920,
+   "h": 1281,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "eva-mamoul": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "macro-cinnamon": {
+   "w": 800,
+   "h": 1000,
+   "sizes": [
+    640,
+    800
+   ]
+  },
+  "macro-nuts": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "macro-sesame": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "macro-fruit": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "macro-kataifi": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "knafeh-hero": {
+   "w": 1920,
+   "h": 1283,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "pavlova-kitchen": {
+   "w": 1920,
+   "h": 1281,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "eva-pavlova": {
+   "w": 800,
+   "h": 1000,
+   "sizes": [
+    640,
+    800
+   ]
+  },
+  "trio-laughing-kitchen": {
+   "w": 1920,
+   "h": 1281,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "maqloubeh-lift": {
+   "w": 563,
+   "h": 1000,
+   "sizes": [
+    563
+   ]
+  },
+  "family-colour": {
+   "w": 1920,
+   "h": 1280,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "family-bw-feast": {
+   "w": 1179,
+   "h": 805,
+   "sizes": [
+    640,
+    1179
+   ]
+  },
+  "family-trio-portrait": {
+   "w": 1200,
+   "h": 900,
+   "sizes": [
+    640,
+    1200
+   ]
+  },
+  "family-doorstep": {
+   "w": 928,
+   "h": 839,
+   "sizes": [
+    640,
+    928
+   ]
+  },
+  "candid-eva": {
+   "w": 750,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "candid-lilian": {
+   "w": 799,
+   "h": 1000,
+   "sizes": [
+    640,
+    799
+   ]
+  },
+  "candid-emilie": {
+   "w": 805,
+   "h": 1000,
+   "sizes": [
+    640,
+    805
+   ]
+  },
+  "bread-still-life": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "bread-butter-wide": {
    "w": 1200,
    "h": 800,
    "sizes": [
@@ -364,12 +590,80 @@
     1200
    ]
   },
-  "kids-cupcakes": {
-   "w": 1200,
+  "kaak-tray": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "emilie-focaccia": {
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    640,
+    781
+   ]
+  },
+  "focaccia-table": {
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    640,
+    781
+   ]
+  },
+  "iftar-majlis": {
+   "w": 563,
+   "h": 1000,
+   "sizes": [
+    563
+   ]
+  },
+  "iftar-sweets": {
+   "w": 1000,
+   "h": 563,
+   "sizes": [
+    640,
+    1000
+   ]
+  },
+  "menu-labaneh": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "menu-plate": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "menu-pomegranate": {
+   "w": 1024,
+   "h": 768,
+   "sizes": [
+    640,
+    1024
+   ]
+  },
+  "menu-greens": {
+   "w": 1024,
+   "h": 768,
+   "sizes": [
+    640,
+    1024
+   ]
+  },
+  "keanus-hero": {
+   "w": 1422,
    "h": 800,
    "sizes": [
     640,
-    1200
+    1280
    ]
   }
  },
