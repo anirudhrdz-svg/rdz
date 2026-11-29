@@ -87,7 +87,7 @@ function footer() {
       <div><h2>Urgent care</h2><p>Canadian Vet Clinic’s 24/7 line covers the whole UAE.</p><p><a class="foot-tel" href="${tel(SITE.vet24)}" data-ev="phone_click">${SITE.vet24}</a></p></div>
     </div>
     <div class="foot-base">
-      <p class="foot-formerly">${SITE.formerly.map((f) => esc(f.name)).join(', ').replace(/, ([^,]*)$/, ' and $1')} are now Coro.</p>
+      <p class="foot-formerly">${SITE.formerly.filter((f) => f.name !== 'Canadian Vet Clinic').map((f) => esc(f.name)).join(', ').replace(/, ([^,]*)$/, ' and $1')} are now Coro. Canadian Vet Clinic is part of Coro.</p>
       <p>© ${new Date().getFullYear()} Coro. ${esc(SITE.tagline)}</p>
     </div>
   </div>
@@ -275,11 +275,11 @@ function destExplorer() {
 /* ---------- home ---------- */
 
 const MOMENTS = [
-  ['Morning', 'Arrival and welcome', 'A familiar face at the door, a sniff of the room, and a few minutes to settle before the day begins.', 'sand', 'Morning arrival: caregiver crouching to greet a dog at reception, owner smiling behind'],
-  ['Play', 'Exploration and company', 'Time in the park with dogs who enjoy the same kind of play. Caregivers keep an eye on who needs a break.', 'moss', 'Group play in the park, three dogs mid-chase, natural light'],
-  ['Discovery', 'Training, scent and enrichment', 'Scent games and short training sessions give their minds as much exercise as their legs.', 'clay', 'Dog nose-down in a scent game, trainer watching from a step away'],
+  ['Morning', 'Arrival and welcome', 'A familiar face at the door and a few minutes to settle in before the day starts.', 'sand', 'Morning arrival: caregiver crouching to greet a dog at reception, owner smiling behind'],
+  ['Play', 'Exploration and company', 'Time in the park in matched play groups, with caregivers watching who needs a break.', 'moss', 'Group play in the park, three dogs mid-chase, natural light'],
+  ['Discovery', 'Training, scent and enrichment', 'Scent games, tricks and obedience, worked into the day’s play.', 'clay', 'Dog nose-down in a scent game, trainer watching from a step away'],
   ['Rest', 'Quiet and recovery', 'Quiet rooms and soft beds for sleeping off the morning’s play.', 'dusk', 'Rest hour: several dogs asleep on beds in a dim, calm room'],
-  ['Home', 'Back to their people', 'The best part of the day, for both of you.', 'stone', 'Reunion at pick-up: dog leaping toward their owner, both blurred with motion'],
+  ['Home', 'Back to their people', 'Pick-up, and back home with their favourite people.', 'stone', 'Reunion at pick-up: dog leaping toward their owner, both blurred with motion'],
 ];
 
 function experienceTrack() {
@@ -353,12 +353,12 @@ function home() {
   <div class="wrap narrow">
     ${chapterLabel(2, 'Our philosophy')}
     <h2 id="ph-h" class="display reveal">Their needs. Our responsibility.</h2>
-    <p class="lede reveal">Dogs and cats bring their instincts with them into city flats and busy weeks: the need to move, to sniff, to be with others and to rest somewhere safe. We design our spaces and our days around those needs, and we take caring for them seriously.</p>
+    <p class="lede reveal">Dogs and cats bring their instincts with them into city flats and busy weeks: the need to move, to sniff, to be with others and to rest somewhere safe. We design our spaces and our days around those needs.</p>
   </div>
   <div class="spaces">
     ${[
       ['01', 'Space to explore', 'Room to move, discover and experience the world. Parks, pools and new smells, at a pace that suits each animal.', 'moss', 'Dog trotting through tall grass toward the camera, campus architecture soft behind'],
-      ['02', 'Space to connect', 'Company that suits them. Time with other animals goes best when it fits their temperament, which is why daycare, boarding and training all start with an assessment.', 'sand', 'Two dogs greeting nose to nose, a caregiver’s hand resting on one'],
+      ['02', 'Space to connect', 'Play in matched groups, so each dog spends the day with company that suits them.', 'sand', 'Two dogs greeting nose to nose, a caregiver’s hand resting on one'],
       ['03', 'Space to rest', 'Quiet rooms, comfortable beds and routines they can count on, so they feel safe enough to switch off.', 'dusk', 'A dog curled up asleep in a sunlit corner, linen and wood textures'],
     ]
       .map(
@@ -409,7 +409,7 @@ function home() {
   <div class="wrap">
     <div class="sec-head sec-head-split">
       <div>${chapterLabel(6, 'The people')}<h2 id="tm-h" class="display reveal">Care begins with understanding.</h2></div>
-      <p class="lede reveal">Familiar faces who learn your pet’s habits, their friends and the way they like to be handled. You’ll meet them at the first visit.</p>
+      <p class="lede reveal">The team learns your pet’s habits and how they like to be handled. You’ll meet them at the first visit.</p>
     </div>
     ${people()}
   </div>
@@ -588,7 +588,7 @@ ${enquiry({ destination: d.slug, service: services[0]?.slug, n: 0, heading: d.ty
 
 function experiencesPage() {
   const body = `
-${pageHero({ n: 0, label: 'Experiences', h: 'More than care. A life well lived.', lede: 'What a day at Coro looks like, and the community that grows around it.', key: 'experiences-hero', tone: 'moss', shot: 'Dogs and caregivers crossing the campus lawn in late afternoon light' })}
+${pageHero({ n: 0, label: 'Experiences', h: 'More than care. A life well lived.', lede: 'What a day at Coro looks like, and the community events around it.', key: 'experiences-hero', tone: 'moss', shot: 'Dogs and caregivers crossing the campus lawn in late afternoon light' })}
 <section class="section experience"><div class="wrap"><div class="sec-head"><h2 class="display-m reveal">An ordinary day, in five moments.</h2></div></div>${experienceTrack()}</section>
 <section class="section community" id="community"><div class="wrap">
   <div class="sec-head sec-head-split"><h2 class="display reveal">Their world. Yours to share.</h2><p class="lede reveal">Alongside daycare, boarding and grooming, Coro hosts community events. Ask the team at your destination, or send us a message, to hear about the next one.</p></div>
@@ -602,9 +602,9 @@ ${enquiry({ n: 0 })}`;
 
 function storyPage() {
   const body = `
-${pageHero({ n: 0, label: 'Our Story', h: 'Where our worlds meet.', lede: 'Several of the UAE’s pet care names have come together as one: Coro.', key: 'story-hero', tone: 'dusk', shot: 'Close portrait: a hand and a paw resting together, warm evening light' })}
+${pageHero({ n: 0, label: 'Our Story', h: 'Where our worlds meet.', lede: 'Pet care names you may already know in Dubai and Abu Dhabi now share one.', key: 'story-hero', tone: 'dusk', shot: 'Close portrait: a hand and a paw resting together, warm evening light' })}
 <section class="section"><div class="wrap narrow">
-  <p class="lede-l reveal">Petzania, My Second Home, Barkoo & Co., The Groomer and Yalla Grooming are now Coro, and Canadian Vet Clinic is part of the family. The campuses, studios and teams you know are the same; only the name has changed.</p>
+  <p class="lede-l reveal">Petzania, My Second Home, Barkoo & Co., The Groomer and Yalla Grooming are now Coro, and Canadian Vet Clinic is part of the family. The campuses, studios and teams you know haven’t changed.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 class="display-m reveal">What each name became</h2>

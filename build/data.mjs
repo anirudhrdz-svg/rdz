@@ -39,9 +39,8 @@ export const SERVICES = [
     kicker: 'Days with friends',
     headline: 'A full day, and a tired, happy dog at pick-up.',
     lede:
-      'Daycare is time to play, sniff, socialise and rest while you are at work. Every daycare guest starts with an assessment, so the team gets to know them before their first day.',
+      'Daycare is time to play, sniff, socialise and rest while you’re at work. It starts with a free assessment and daycare trial: your dog spends a day with the group while the team gets to know them.',
     included: [
-      'A free assessment and daycare trial before you book',
       'Training built into play: scent games, tricks and obedience',
       'Play in matched groups',
       'Daycare for every size at Coro Campus – Training Center (DIP 2)',
@@ -86,7 +85,7 @@ export const SERVICES = [
     slug: 'grooming',
     name: 'Grooming',
     kicker: 'For dogs and cats',
-    headline: 'Calm hands, warm water and no rush.',
+    headline: 'Unhurried grooming, booked when it suits you.',
     lede:
       'Grooming at Coro is for dogs and cats, in a studio near you. Choose a quick Bath & Tidy, a Basic groom or a Full Groom, and book the slot directly.',
     included: [
@@ -122,7 +121,7 @@ export const SERVICES = [
     slug: 'veterinary',
     name: 'Veterinary Care',
     kicker: 'Canadian Vet Clinic',
-    headline: 'Medical care from a clinic that has joined the family.',
+    headline: 'Vets in Dubai and Abu Dhabi, open every day.',
     lede:
       'Canadian Vet Clinic is now part of Coro, with clinics in Al Wasl in Dubai and in Khalidiyah and Meena in Abu Dhabi. Book online through the clinic, on WhatsApp or by phone. For urgent cases, the 24/7 line covers the whole UAE.',
     included: [
