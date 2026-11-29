@@ -1,0 +1,1347 @@
+{
+ "editorial": {
+  "villa-dining": {
+   "w": 1920,
+   "h": 1280,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "villa-interior": {
+   "w": 1920,
+   "h": 1080,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "villa-terrace": {
+   "w": 1920,
+   "h": 1080,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "maqloubeh-hands": {
+   "w": 1920,
+   "h": 1708,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "sourdough-loaves-table": {
+   "w": 1920,
+   "h": 1708,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "vine-leaves-flip": {
+   "w": 1920,
+   "h": 1708,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "family-bw": {
+   "w": 1920,
+   "h": 1280,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "family-studio": {
+   "w": 1920,
+   "h": 1280,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "family-kitchen": {
+   "w": 1920,
+   "h": 1281,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "family-garden": {
+   "w": 1920,
+   "h": 1281,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "family-market": {
+   "w": 1920,
+   "h": 1281,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "portrait-eva": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "portrait-emilie": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "portrait-lilian": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "dish-feta-brulee": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "dish-mamoul": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "dish-orange-cake": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "dish-kakeh-cart": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "dish-charcoal-labaneh": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "dish-mansaf": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "mamoul-gift-box": {
+   "w": 1920,
+   "h": 1280,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "sourdough-bakery-class": {
+   "w": 1920,
+   "h": 1281,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "sourdough-dough": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "sourdough-crumb": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "sourdough-emilie": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "sourdough-butter": {
+   "w": 667,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "maqloubeh-class-1": {
+   "w": 563,
+   "h": 1000,
+   "sizes": [
+    563
+   ]
+  },
+  "maqloubeh-class-3": {
+   "w": 563,
+   "h": 1000,
+   "sizes": [
+    563
+   ]
+  },
+  "maqloubeh-class-5": {
+   "w": 563,
+   "h": 1000,
+   "sizes": [
+    563
+   ]
+  },
+  "maqloubeh-aubergine": {
+   "w": 563,
+   "h": 1000,
+   "sizes": [
+    563
+   ]
+  },
+  "maqloubeh-peeling": {
+   "w": 563,
+   "h": 1000,
+   "sizes": [
+    563
+   ]
+  },
+  "vine-leaves-eva": {
+   "w": 1000,
+   "h": 1778,
+   "sizes": [
+    640
+   ]
+  },
+  "vine-leaves-smile": {
+   "w": 1000,
+   "h": 1776,
+   "sizes": [
+    640
+   ]
+  },
+  "vine-leaves-pot": {
+   "w": 1000,
+   "h": 1781,
+   "sizes": [
+    640
+   ]
+  },
+  "tom-spread": {
+   "w": 1000,
+   "h": 667,
+   "sizes": [
+    640
+   ]
+  },
+  "tom-falafel-bun": {
+   "w": 1000,
+   "h": 667,
+   "sizes": [
+    640
+   ]
+  },
+  "tom-feta-brulee": {
+   "w": 1000,
+   "h": 667,
+   "sizes": [
+    640
+   ]
+  },
+  "tom-knafeh": {
+   "w": 1000,
+   "h": 667,
+   "sizes": [
+    640
+   ]
+  },
+  "tom-manakeesh": {
+   "w": 1000,
+   "h": 667,
+   "sizes": [
+    640
+   ]
+  },
+  "press-cnn": {
+   "w": 1000,
+   "h": 562,
+   "sizes": [
+    640
+   ]
+  },
+  "press-best-chef": {
+   "w": 1000,
+   "h": 938,
+   "sizes": [
+    640
+   ]
+  },
+  "press-masterclass": {
+   "w": 1920,
+   "h": 1281,
+   "sizes": [
+    640,
+    1280,
+    1920
+   ]
+  },
+  "press-spinneys": {
+   "w": 1000,
+   "h": 561,
+   "sizes": [
+    640
+   ]
+  },
+  "gift-hamper": {
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    640
+   ]
+  },
+  "kids-pasta": {
+   "w": 1200,
+   "h": 800,
+   "sizes": [
+    640
+   ]
+  },
+  "kids-pizza": {
+   "w": 1200,
+   "h": 800,
+   "sizes": [
+    640
+   ]
+  },
+  "kids-cupcakes": {
+   "w": 1200,
+   "h": 800,
+   "sizes": [
+    640
+   ]
+  }
+ },
+ "product": {
+  "2019/01/DRIED-LEMON-2.jpg": {
+   "key": "p-dried-lemon-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2019/01/DRIED-LEMON-3.jpg": {
+   "key": "p-dried-lemon-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2019/01/DRIED-LEMON.jpg": {
+   "key": "p-dried-lemon",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2019/01/DRIED-ORANGE-2.jpg": {
+   "key": "p-dried-orange-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2019/01/DRIED-ORANGE-3.jpg": {
+   "key": "p-dried-orange-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2019/01/DRIED-ORANGE.jpg": {
+   "key": "p-dried-orange",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/APPLE-CAKE-FULL-2.jpg": {
+   "key": "p-apple-cake-full-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/APPLE-CAKE-FULL.jpg": {
+   "key": "p-apple-cake-full",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/APRICOT-JAM.jpg": {
+   "key": "p-apricot-jam",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/BANANA-CAKE-FULL-2.jpg": {
+   "key": "p-banana-cake-full-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/BANANA-CAKE-FULL.jpg": {
+   "key": "p-banana-cake-full",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/BANANA-CAKE-SLICE-2.jpg": {
+   "key": "p-banana-cake-slice-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/BANANA-CAKE-SLICE.jpg": {
+   "key": "p-banana-cake-slice",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/BLUEBERRY-JAM.jpg": {
+   "key": "p-blueberry-jam",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/CARROT-CAKE-FULL-2.jpg": {
+   "key": "p-carrot-cake-full-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/CARROT-CAKE-FULL.jpg": {
+   "key": "p-carrot-cake-full",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/CHERRY-TOMATO-JAM.jpg": {
+   "key": "p-cherry-tomato-jam",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/CROQUANT-x-COFFEE-CAKE-FULL-2.jpg": {
+   "key": "p-croquant-x-coffee-cake-full-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/CROQUANT-x-COFFEE-CAKE-FULL.jpg": {
+   "key": "p-croquant-x-coffee-cake-full",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/CROQUANT-x-COFFEE-CAKE-SLICE.jpg": {
+   "key": "p-croquant-x-coffee-cake-slice",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/DATES-KAAK-2.jpg": {
+   "key": "p-dates-kaak-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/DATES-KAAK-3.jpg": {
+   "key": "p-dates-kaak-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/DATES-KAAK.jpg": {
+   "key": "p-dates-kaak",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/DATES-MAMOUL-2.jpg": {
+   "key": "p-dates-mamoul-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/DATES-MAMOUL-3.jpg": {
+   "key": "p-dates-mamoul-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/DATES-MAMOUL.jpg": {
+   "key": "p-dates-mamoul",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/DUKKAH-2.jpg": {
+   "key": "p-dukkah-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/DUKKAH.jpg": {
+   "key": "p-dukkah",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/EID-BREAD-.jpg": {
+   "key": "p-eid-bread",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/EID-BREAD-2.jpg": {
+   "key": "p-eid-bread-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/EID-BREAD-3.jpg": {
+   "key": "p-eid-bread-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/EID-BREAD-4.jpg": {
+   "key": "p-eid-bread-4",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/GOATS-LABANEH-2.jpg": {
+   "key": "p-goats-labaneh-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/GOATS-LABANEH-3.jpg": {
+   "key": "p-goats-labaneh-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/GOATS-LABANEH.jpg": {
+   "key": "p-goats-labaneh",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/Gift-Hampers-1.jpg": {
+   "key": "p-gift-hampers-1",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/Gift-Hampers-2.jpg": {
+   "key": "p-gift-hampers-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/Gift-Hampers-3.jpg": {
+   "key": "p-gift-hampers-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/Gift-Hampers-4.jpg": {
+   "key": "p-gift-hampers-4",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/HOMEMADE-CHILI-2.jpg": {
+   "key": "p-homemade-chili-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/HOMEMADE-CHILI-3.jpg": {
+   "key": "p-homemade-chili-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/HOMEMADE-CHILI.jpg": {
+   "key": "p-homemade-chili",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/HOMEMADE-GRANOLA.jpg": {
+   "key": "p-homemade-granola",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/HOMEMADE-SAUERKRAUT-2.jpg": {
+   "key": "p-homemade-sauerkraut-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/HOMEMADE-SAUERKRAUT-3.jpg": {
+   "key": "p-homemade-sauerkraut-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/HOMEMADE-SAUERKRAUT.jpg": {
+   "key": "p-homemade-sauerkraut",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-MAGDOUS-1.jpg": {
+   "key": "p-jordanian-magdous-1",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-MAGDOUS-2.jpg": {
+   "key": "p-jordanian-magdous-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-MAGDOUS-3.jpg": {
+   "key": "p-jordanian-magdous-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-OLIVE-OIL-2.jpg": {
+   "key": "p-jordanian-olive-oil-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-OLIVE-OIL-3.jpg": {
+   "key": "p-jordanian-olive-oil-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-OLIVE-OIL.jpg": {
+   "key": "p-jordanian-olive-oil",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-ZATAR-2.jpg": {
+   "key": "p-jordanian-zatar-2",
+   "w": 780,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-ZATAR-3.jpg": {
+   "key": "p-jordanian-zatar-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-ZATAR-4.jpg": {
+   "key": "p-jordanian-zatar-4",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/JORDANIAN-ZATAR.jpg": {
+   "key": "p-jordanian-zatar",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/LIMITED-EDITION_DATES-KAAK-3.jpg": {
+   "key": "p-limited-edition-dates-kaak-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/LIMITED-EDITION_DATES-MAMOUL-MIX-MAMOUL-TAMARA-2.jpg": {
+   "key": "p-limited-edition-dates-mamoul-mix-mamoul-tamara-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/LIMITED-EDITION_DATES-MAMOUL-MIX-MAMOUL-TAMARA-650AED.jpg": {
+   "key": "p-limited-edition-dates-mamoul-mix-mamoul-tamara-650aed",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/LIMITED-EDITION_DATES-MAMOUL-MIX-MAMOUL-TAMARA.jpg": {
+   "key": "p-limited-edition-dates-mamoul-mix-mamoul-tamara",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MARBLE-CAKE-FULL-.jpg": {
+   "key": "p-marble-cake-full",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MARBLE-CAKE-FULL-2.jpg": {
+   "key": "p-marble-cake-full-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MARBLE-CAKE-SLICE-2.jpg": {
+   "key": "p-marble-cake-slice-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MARBLE-CAKE-SLICE.jpg": {
+   "key": "p-marble-cake-slice",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MAROUTAH-2-.jpg": {
+   "key": "p-maroutah-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MAROUTAH-3.jpg": {
+   "key": "p-maroutah-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MAROUTAH-4.jpg": {
+   "key": "p-maroutah-4",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MAROUTAH.jpg": {
+   "key": "p-maroutah",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MINI-FATAYER-BOX-50-PIECES-2.jpg": {
+   "key": "p-mini-fatayer-box-50-pieces-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MINI-FATAYER-BOX-50-PIECES-3.jpg": {
+   "key": "p-mini-fatayer-box-50-pieces-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MINI-FATAYER-BOX-50-PIECES-4.jpg": {
+   "key": "p-mini-fatayer-box-50-pieces-4",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MINI-FATAYER-BOX-50-PIECES.jpg": {
+   "key": "p-mini-fatayer-box-50-pieces",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIX-MAMOUL-2.jpg": {
+   "key": "p-mix-mamoul-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIX-MAMOUL-3.jpg": {
+   "key": "p-mix-mamoul-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIX-MAMOUL.jpg": {
+   "key": "p-mix-mamoul",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIXED-MAMOUL-BOAT-2.jpg": {
+   "key": "p-mixed-mamoul-boat-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIXED-MAMOUL-BOAT-3.jpg": {
+   "key": "p-mixed-mamoul-boat-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIXED-MAMOUL-BOAT.jpg": {
+   "key": "p-mixed-mamoul-boat",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIXED-MAMOUL-PLATE-2.jpg": {
+   "key": "p-mixed-mamoul-plate-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIXED-MAMOUL-PLATE-3.jpg": {
+   "key": "p-mixed-mamoul-plate-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIXED-MAMOUL-PLATE-4.jpg": {
+   "key": "p-mixed-mamoul-plate-4",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MIXED-MAMOUL-PLATE.jpg": {
+   "key": "p-mixed-mamoul-plate",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MOIST-CHOCOLATE-CAKE-FULL-.jpg": {
+   "key": "p-moist-chocolate-cake-full",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MOIST-CHOCOLATE-CAKE-FULL-2.jpg": {
+   "key": "p-moist-chocolate-cake-full-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MOIST-CHOCOLATE-CAKE-SLICE-2-.jpg": {
+   "key": "p-moist-chocolate-cake-slice-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/MOIST-CHOCOLATE-CAKE-SLICE.jpg": {
+   "key": "p-moist-chocolate-cake-slice",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/OLIVES-2.jpg": {
+   "key": "p-olives-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/OLIVES.jpg": {
+   "key": "p-olives",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/ORANGE-CAKE-FULL-2.jpg": {
+   "key": "p-orange-cake-full-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/ORANGE-CAKE-FULL.jpg": {
+   "key": "p-orange-cake-full",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/ORANGE-CAKE-SLICE.jpg": {
+   "key": "p-orange-cake-slice",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/RED-APPLE-JAM.jpg": {
+   "key": "p-red-apple-jam",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-BAGEL-.jpg": {
+   "key": "p-sourdough-bagel",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-BAGEL-2.jpg": {
+   "key": "p-sourdough-bagel-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-FOCACCIA-2.jpg": {
+   "key": "p-sourdough-focaccia-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-FOCACCIA-3.jpg": {
+   "key": "p-sourdough-focaccia-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-FOCACCIA-4.jpg": {
+   "key": "p-sourdough-focaccia-4",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-FOCACCIA-5.jpg": {
+   "key": "p-sourdough-focaccia-5",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-LOAF-2.jpg": {
+   "key": "p-sourdough-loaf-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-LOAF-3.jpg": {
+   "key": "p-sourdough-loaf-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-LOAF-5.jpg": {
+   "key": "p-sourdough-loaf-5",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-LOAF-6.jpg": {
+   "key": "p-sourdough-loaf-6",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-MINI-BABKA-2.jpg": {
+   "key": "p-sourdough-mini-babka-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-MINI-BABKA-3.jpg": {
+   "key": "p-sourdough-mini-babka-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-MINI-BABKA-4.jpg": {
+   "key": "p-sourdough-mini-babka-4",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-MINI-BABKA.jpg": {
+   "key": "p-sourdough-mini-babka",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-STICKS-2.jpg": {
+   "key": "p-sourdough-sticks-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-STICKS-3.jpg": {
+   "key": "p-sourdough-sticks-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SOURDOUGH-STICKS.jpg": {
+   "key": "p-sourdough-sticks",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SPICY-MAGDOUS-2.jpg": {
+   "key": "p-spicy-magdous-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SPICY-MAGDOUS.jpg": {
+   "key": "p-spicy-magdous",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SUMMAC-2.jpg": {
+   "key": "p-summac-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/SUMMAC.jpg": {
+   "key": "p-summac",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/TAMARA-2.jpg": {
+   "key": "p-tamara-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/TAMARA-3.jpg": {
+   "key": "p-tamara-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/TAMARA-4.jpg": {
+   "key": "p-tamara-4",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/TURNIP-AND-BEETROOT-2.jpg": {
+   "key": "p-turnip-and-beetroot-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/TURNIP-AND-BEETROOT-3.jpg": {
+   "key": "p-turnip-and-beetroot-3",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/TURNIP-AND-BEETROOT.jpg": {
+   "key": "p-turnip-and-beetroot",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/VEGAN-DATE-BALLS-2.jpg": {
+   "key": "p-vegan-date-balls-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/01/VEGAN-DATE-BALLS.jpg": {
+   "key": "p-vegan-date-balls",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/02/Sourgrapes-2.jpg": {
+   "key": "p-sourgrapes-2",
+   "w": 781,
+   "h": 1000,
+   "sizes": [
+    480
+   ]
+  },
+  "2024/02/Sourgrapes-e1727437675473.jpg": {
+   "key": "p-sourgrapes-e1727437675473",
+   "w": 780,
+   "h": 1001,
+   "sizes": [
+    480
+   ]
+  }
+ }
+}
