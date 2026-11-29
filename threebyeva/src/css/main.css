@@ -476,7 +476,8 @@ body.menu-locked { overflow: hidden; }
 
 /* ---------- Menu page ---------------------------------------------------- */
 
-.menu-tabs { position: sticky; top: var(--header-h); z-index: 20; background: rgba(245, 240, 231, .96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.menu-tabs { position: sticky; top: var(--header-h); z-index: 20; transition: top .6s var(--ease); background: rgba(245, 240, 231, .96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+body:has(.site-header.is-hidden) .menu-tabs { top: 0; }
 .menu-tabs__inner { display: flex; gap: clamp(18px, 3vw, 40px); overflow-x: auto; scrollbar-width: none; padding-block: 16px; }
 .menu-tabs__inner::-webkit-scrollbar { display: none; }
 .menu-tabs a { flex: none; text-decoration: none; font: 400 1.25rem/1 var(--serif); color: var(--ink-soft); padding: 6px 0; border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
@@ -611,7 +612,7 @@ dialog[open] { animation: dlg-in .6s var(--ease); }
 .form__send { display: flex; flex-wrap: wrap; gap: 12px; }
 .form-note { font-size: .8rem; color: var(--ink-soft); }
 .on-dark .form-note { color: rgba(245, 240, 231, .7); }
-.hp { position: absolute; left: -9999px; }
+.hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Footer -------------------------------------------------------- */
 
@@ -727,6 +728,30 @@ dialog[open] { animation: dlg-in .6s var(--ease); }
   .dock a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; text-decoration: none; font: 500 .68rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
   .dock a + a { border-left: 1px solid rgba(245, 240, 231, .2); }
   .site-footer { padding-bottom: 76px; }
+}
+
+/* Phones: comfortable tap targets and nothing wider than the screen. */
+@media (max-width: 900px) {
+  .hero > .wrap, .hero__content, .hero__foot, .hero__foot > * { min-width: 0; }
+  .hero__eyebrow { flex-wrap: wrap; row-gap: 6px; }
+  .hero__bar { padding-block: 6px 10px; }
+  .hero__progress button { height: 44px; width: 36px; }
+  .scroll-cue { min-height: 44px; }
+  .link { min-height: 44px; padding-top: 12px; }
+  .actions { row-gap: 6px; }
+  .location dd a, .footer-col a, .site-footer .small a, .buy-note a, .accordion a, .form-note a, .muted a, .small a:not(.btn) { display: inline-block; padding-block: 10px; }
+  .footer-col ul { gap: 0; }
+  .footer-bottom ul a { display: inline-block; padding-block: 10px; }
+  .swatches span { min-height: 44px; }
+  .chip { min-height: 44px; }
+  .menu-tabs a { padding-block: 12px; }
+  .crumbs a { display: inline-block; padding-block: 10px; }
+  .h1 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
+  .h2 { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .display { font-size: clamp(2.8rem, 13.5vw, 4.4rem); }
+  .lede { font-size: 1.18rem; }
+  .pdp__title { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .signature h3 { font-size: clamp(2rem, 9vw, 2.6rem); }
 }
 
 @media (max-width: 520px) {
