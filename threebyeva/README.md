@@ -72,6 +72,12 @@ The grade is directional, darkening only where type sits. Controls: progress bar
 
 ## To confirm before launch
 
+* **Store is set to `live` — enable WooCommerce cart & checkout first.** “Add to cart” sends shoppers to
+  `/cart/?add-to-cart=…`. Tested 29 Nov 2026: WooCommerce accepts the item (it appears in the session cart), but the
+  current WordPress setup redirects `/cart/` and `/checkout/` to the homepage, so nobody can pay. Remove that redirect
+  (likely the “launching soon” setting / theme option) before deploying, or set `storeStatus` back to `"soon"`
+  (WhatsApp ordering).
+
 * **Villa opening hours** — third-party listings disagree, so none are shown (“Call or WhatsApp us for today’s hours”).
   Fill `locations[0].hours` in `data/content.mjs`.
 * **Reservations** — an OpenTable listing exists (`opentable.com/r/three-by-eva-dubai`) and is used for “Reserve a table”;

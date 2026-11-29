@@ -11,7 +11,7 @@ export const site = {
   // "soon"  -> mirrors the live store today ("Launching soon across MENA"):
   //            purchase buttons become a pre-filled WhatsApp order.
   // "live"  -> buttons add straight to the WooCommerce cart.
-  storeStatus: "soon",
+  storeStatus: "live",
   storeNotice: "Launching soon across MENA",
   tagline: "Let the story unfold.",
   description:
