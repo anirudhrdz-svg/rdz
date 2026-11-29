@@ -38,6 +38,8 @@
   --section: clamp(6rem, 13vw, 12rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius: clamp(12px, 1.4vw, 20px); /* soft corners on framed photos and panels */
+  --radius-lg: clamp(16px, 2.2vw, 32px); /* full-width photos */
+  --frame: clamp(8px, 1.1vw, 16px);     /* gap between full-width photos and the screen edge */
 
   color-scheme: light;
 }
@@ -228,7 +230,7 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
   isolation: isolate;
 }
-.hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.hero__media { position: absolute; inset: var(--frame); z-index: -2; overflow: hidden; border-radius: var(--radius-lg); }
 .hero__img {
   width: 100%; height: 100%; object-fit: cover;
   object-position: 28% 60%; /* applied before the flip: 28% here = the stack */
@@ -388,8 +390,8 @@ button { font: inherit; color: inherit; }
 .price-note a { color: var(--chocolate); font-weight: 600; }
 
 /* ---------- chocolate moment ---------- */
-.choc { margin-top: var(--section); background: var(--espresso); color: var(--on-dark); position: relative; }
-.choc__stage { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
+.choc { margin-top: var(--section); color: var(--on-dark); position: relative; padding-inline: var(--frame); }
+.choc__stage { position: relative; min-height: calc(100vh - 2 * var(--frame)); min-height: calc(100svh - 2 * var(--frame)); display: grid; align-items: end; overflow: hidden; background: var(--espresso); border-radius: var(--radius-lg); }
 .choc__frame { position: absolute; inset: 0; overflow: hidden; }
 .choc__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .choc__frame::after {
@@ -451,7 +453,7 @@ button { font: inherit; color: inherit; }
 /* ---------- signature ---------- */
 .signature { padding-top: var(--section); }
 .sig-feature { position: relative; }
-.sig-feature__img { overflow: hidden; height: min(92vh, 900px); }
+.sig-feature__img { overflow: hidden; height: min(92vh, 900px); margin-inline: var(--frame); border-radius: var(--radius-lg); }
 .sig-feature__img img { width: 100%; height: 115%; object-fit: cover; object-position: 50% 60%; }
 .sig-feature__card {
   position: absolute; left: var(--gutter); bottom: clamp(1.5rem, 5vw, 4.5rem);
@@ -518,7 +520,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- visit ---------- */
 .visit { padding-top: var(--section); }
-.visit__banner { overflow: hidden; height: clamp(220px, 38vw, 560px); }
+.visit__banner { overflow: hidden; height: clamp(220px, 38vw, 560px); margin-inline: var(--frame); border-radius: var(--radius-lg); }
 .visit__banner img { width: 100%; height: 118%; object-fit: cover; }
 .visit__grid {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -546,7 +548,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- finale ---------- */
 .finale { position: relative; margin-top: var(--section); min-height: 100vh; display: grid; align-items: start; overflow: hidden; isolation: isolate; }
-.finale__media { position: absolute; inset: 38% 0 0 0; z-index: -1; overflow: hidden; }
+.finale__media { position: absolute; inset: 38% var(--frame) var(--frame) var(--frame); z-index: -1; overflow: hidden; border-radius: var(--radius-lg); }
 .finale__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .finale__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--vanilla) 0%, rgba(246, 238, 225, 0.6) 18%, rgba(246, 238, 225, 0) 42%); }
 .finale__content { text-align: center; padding-block: clamp(3rem, 6vw, 5rem) 0; display: flex; flex-direction: column; align-items: center; }
