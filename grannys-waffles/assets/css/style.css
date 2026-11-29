@@ -37,7 +37,7 @@
   --gutter-r: max(clamp(20px, 4vw, 56px), env(safe-area-inset-right, 0px));
   --section: clamp(6rem, 13vw, 12rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --radius: 2px;
+  --radius: clamp(12px, 1.4vw, 20px); /* soft corners on framed photos and panels */
 
   color-scheme: light;
 }
