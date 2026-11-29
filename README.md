@@ -11,6 +11,10 @@ An iOS 17+ WidgetKit widget that shows the time, the date and this month's calen
 
 To keep the time and date readable on a busy photo, the widget uses dark gradient scrims behind the text, white text with a soft shadow, and dark translucent panels behind the calendar. It follows the user's 12/24-hour setting and their locale's first day of the week. The clock updates every minute: one timeline holds 60 entries and refreshes once an hour.
 
+## No Mac? Use the free Scriptable version
+
+`scriptable/ClockCalendar.js` has the same design and runs in [Scriptable](https://apps.apple.com/app/scriptable/id1405459188), a free iPhone app with no account or ads. Setup steps are at the top of the file. The script makes no network requests: your photo and calendar stay on the phone. iOS decides how often it refreshes, so the clock can lag by a few minutes.
+
 ## Add your background photo
 
 Save the image as `Widget/Assets.xcassets/WidgetBackground.imageset/background.jpg`.
