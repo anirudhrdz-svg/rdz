@@ -221,8 +221,10 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
   transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease);
 }
 .nav a:hover::after, .nav a[aria-current="page"]::after, .nav__trigger:hover::after, .nav__trigger[aria-expanded="true"]::after { transform: scaleX(1); transform-origin: left; }
-.nav .btn { min-height: 40px; padding: 0 1.3em; font-size: .66rem; }
-.has-hero .site-header:not(.is-solid):not(.menu-open) .nav .btn { --bg: transparent; --fg: var(--parchment); border-color: rgba(245, 240, 231, .6); }
+.nav a.btn { min-height: 40px; padding: 0 1.3em; font-size: .66rem; background: var(--bg); border: 1px solid var(--bg); color: var(--fg); }
+.nav a.btn::after { display: none; }
+.nav a.btn:hover { border-color: var(--terracotta); color: var(--white); }
+.has-hero .site-header:not(.is-solid):not(.menu-open) .nav a.btn { --bg: transparent; --fg: var(--parchment); border-color: rgba(245, 240, 231, .6); }
 
 .menu-toggle { display: none; background: none; border: 0; padding: 10px 0; width: 44px; height: 44px; position: relative; }
 .menu-toggle span { position: absolute; left: 8px; right: 8px; height: 1px; background: currentColor; transition: transform .5s var(--ease), top .5s var(--ease); }
