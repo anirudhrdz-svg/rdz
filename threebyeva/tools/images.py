@@ -73,13 +73,18 @@ def emit(src, key, widths, quality=74):
     made = []
     for tw in widths:
         if tw > w and made:
-            break
+            if w > made[-1] * 1.2:
+                tw = w  # keep the original's full width as the largest size
+            else:
+                break
         tw = min(tw, w)
         th = round(h * tw / w)
         out = os.path.join(OUT, f"{key}-{tw}.webp")
         if not os.path.exists(out):
             im.resize((tw, th), Image.LANCZOS).save(out, "WEBP", quality=quality, method=6)
         made.append(tw)
+        if tw == w:
+            break
     return {"w": w, "h": h, "sizes": made}
 
 

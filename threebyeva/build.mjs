@@ -194,7 +194,7 @@ function layout({ title, description = site.description, path: p, body, hero = f
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Instrument+Sans:wght@400;500;600&family=Homemade+Apple&display=swap">
 ${preload}
 <link rel="stylesheet" href="/assets/css/main.css?v=${ASSET_V}">
 <script>document.documentElement.classList.add('js');window.TBE=${JSON.stringify({ storeStatus: site.storeStatus, commerceOrigin: site.commerceOrigin, whatsapp: contact.general.whatsapp })};</script>
@@ -214,7 +214,7 @@ ${catalog}
 }
 
 function write(p, html) {
-  const file = p.endsWith(".html") || p.endsWith(".xml") || p.endsWith(".txt") || p.includes(".") ? path.join(OUT, p) : path.join(OUT, p, "index.html");
+  const file = p.includes(".") || p.startsWith("/_") ? path.join(OUT, p) : path.join(OUT, p, "index.html");
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
 }
