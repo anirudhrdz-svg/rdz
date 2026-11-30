@@ -8,7 +8,7 @@ lareen/
 ├── build.mjs           static site generator (Node ≥ 18, no dependencies)
 ├── data/
 │   ├── content.mjs     copy, collections, products, occasions, contact — sourced from the current site
-│   ├── cakes.json      59 cake designs from LaReen's own cake pages, by reference number (LS …)
+│   ├── cakes.json      55 cake designs from LaReen's own cake pages, by reference number (LS …)
 │   ├── photos.json     editorial photography: source, licence, alt text, crop/focus
 │   └── images.json     generated index of responsive sizes (written by tools/images.py)
 ├── src/css/main.css    design system
@@ -40,7 +40,7 @@ cd site && python3 -m http.server 8765
 |---|---|
 | Logo: LS script monogram in a scalloped rose ring, plum “LaReen Sweets” wordmark, “Your pastry shop” | Monogram redrawn as SVG; wordmark set in Cormorant Garamond with the original tagline. Palette from the logo: plum `#6F3F52`, rose `#D581AB`, blush `#FAF6F6`, mauve `#A96580` (original panels), extended with cream/sand neutrals and a restrained gold for rules and numerals |
 | About page: “since 1994 … highest quality ingredients … baked fresh and never frozen … made from scratch with real butter, cream, chocolate & fruit”, plus the list of sweets | Used verbatim as the brand voice; the product list drives the catalogue (baklava with nuts / cashew, kol w shkor, esh el bulbul, basbousa, kunafa, basma, petits fours, ghorayeba, ma’amoul, nashader biscuits, date bracelets, kaab ghazal, English cake, croissants & pies) |
-| Cake pages: 3D, Heart, Dessert, Picture, Shape, Toys, Wedding — ~200 photos with LS reference numbers | 59 designs curated into Dessert / Wedding / Celebration / Heart / Sculpted. The logo band and label strip are cropped off and each cake is cut out from its grey ground. Designs with licensed characters, brand logos or customers’ names were left out. Each design can be added to an order by its number |
+| Cake pages: 3D, Heart, Dessert, Picture, Shape, Toys, Wedding — ~200 photos with LS reference numbers | 55 designs curated into Dessert / Wedding / Celebration / Heart / Sculpted. The logo band and label strip are cropped off and each cake is cut out from its grey ground. Designs with licensed characters, brand logos or customers’ names were left out. Each design can be added to an order by its number |
 | “Rabi’ al-Awwal” page: shop photos of Mawlid sweet boxes | Seasonal product *Mawlid Sweets*, with the shop’s own photo |
 | Contact: Jamal Abdul Nasser St., Sharjah · P.O. Box 23241 · Tel 06 559 4812 · Fax 06 555 4257 · info@lareensweets.com; form posting to `contactformprocess.php` | All kept. The new contact form posts the **same field names** (`name`, `email`, `phone`, `message`, `B1`) to the **same handler** |
 | Ordering: “call ahead and pickup”, “most items can be shipped anywhere in Sharjah” | A real order bag → `/order/` (delivery or pickup, date, time, occasion, notes) that sends the order by WhatsApp, email or phone. Nothing is charged online and nothing is stored on a server |
@@ -75,6 +75,11 @@ baklava, kunafa, basbousa or biscuits. So:
   They should be replaced by a LaReen shoot before launch: in `data/photos.json`, change a key to
   `{"source": "lareen", "path": "…"}` (or point it to a local file) and re-run the image tool. Each key's alt text
   says what the shot needs to show — the shot list is effectively `data/photos.json`.
+* **Status on 30 Nov 2026:** Wikimedia rate-limited the build machine after the first few downloads, so only 7 of
+  the 38 stand-in photos are in this build (the pistachio baklava series and ma’amoul). The site is built to cope:
+  every slot without its photo falls back to another available image or to a typographic plate. Run
+  `python3 tools/images.py` again (it resumes from its cache, waits politely and skips what is still blocked), then
+  `node build.mjs` — the missing photos drop in automatically.
 * Where no fitting photograph exists (ghorayeba, petits fours, nashader, date bracelets, kaab ghazal, kol w shkor,
   basma, croissants, English cake) the product shows a typographic plate with its Arabic name rather than a misleading
   photo.

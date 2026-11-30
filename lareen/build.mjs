@@ -322,7 +322,7 @@ function home() {
 <section class="section" id="story" aria-labelledby="story-title">
   <div class="wrap story">
     <div class="story__media">
-      ${media(pick("baklava-mixed", "closing"), { sizes: "(max-width: 1024px) 92vw, 48vw" }, { cls: "media--main", parallax: 0.06 })}
+      ${media(pick("baklava-mixed", "maamoul", "closing"), { sizes: "(max-width: 1024px) 92vw, 48vw" }, { cls: "media--main", parallax: 0.06 })}
       ${media(pick("maamoul-hands", "baklava-single"), { sizes: "(max-width: 760px) 46vw, 22vw" }, { cls: "media--inset", d: 0.3 })}
       <svg class="story__stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56" fill="var(--blush)"/><text font-family="Manrope" font-size="9.2" letter-spacing="3.4" fill="currentColor"><textPath href="#circ">BAKED FRESH · NEVER FROZEN · SINCE 1994 ·</textPath></text><use href="#mark" x="38" y="38" width="44" height="44"/></svg>
     </div>
@@ -445,7 +445,7 @@ function home() {
   <div class="heritage__big" aria-hidden="true">1994</div>
   <div class="wrap heritage__grid">
     <div class="archive" data-reveal="text">
-      <figure class="a1">${media("own-shop", { sizes: "(max-width: 1024px) 80vw, 36vw" }, { reveal: false })}<figcaption>Our counter on Jamal Abdul Nasser Street.</figcaption></figure>
+      <figure class="a1">${media("own-shop", { sizes: "(max-width: 1024px) 80vw, 36vw" }, { reveal: false })}<figcaption>Our counter in Sharjah.</figcaption></figure>
       <figure class="a2"><div class="media"><img src="/assets/img/logo-lareen.png" width="930" height="140" alt="The LaReen Sweets logo: LS monogram, Your pastry shop" loading="lazy"></div><figcaption>Our sign: “Your pastry shop”.</figcaption></figure>
     </div>
     <div>

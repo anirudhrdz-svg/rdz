@@ -812,3 +812,8 @@ figure { margin: 0; }
   .archive .a2 { width: 64%; margin-top: -8%; }
 }
 @media (max-width: 400px) { .brand__tag { display: none; } }
+@media (max-width: 760px) {
+  .btn { white-space: normal; text-align: center; line-height: 1.45; padding-block: 12px; }
+  .occ__cta .btn { width: 100%; }
+}
+.search__field input { min-width: 0; width: 100%; }
