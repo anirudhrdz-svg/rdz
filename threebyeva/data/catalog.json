@@ -1,0 +1,1415 @@
+[
+ {
+  "id": 6656,
+  "name": "Medium Basket",
+  "slug": "gift-hamper-basket-medium",
+  "permalink": "https://threebyeva.com/shop/gift-hamper/gift-hamper-basket-medium/",
+  "type": "simple",
+  "price": 250,
+  "regular": 250,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "GIFT HAMPER",
+  "category_slug": "gift-hamper",
+  "short": "",
+  "description": "",
+  "images": [],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 6654,
+  "name": "Small Basket",
+  "slug": "gift-hamper-basket-small",
+  "permalink": "https://threebyeva.com/shop/gift-hamper/gift-hamper-basket-small/",
+  "type": "simple",
+  "price": 150,
+  "regular": 150,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "GIFT HAMPER",
+  "category_slug": "gift-hamper",
+  "short": "",
+  "description": "",
+  "images": [],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 6648,
+  "name": "Gift Hamper",
+  "slug": "gift-hamper",
+  "permalink": "https://threebyeva.com/shop/gift-hamper/gift-hamper/",
+  "type": "woosb",
+  "price": 250,
+  "regular": 250,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "GIFT HAMPER",
+  "category_slug": "gift-hamper",
+  "short": "Step into a world of culinary craftsmanship with our Artisanal Elegance Gift Hamper, a celebration of homemade, authentic goodness. Craft your bespoke experience by selecting from a curated collection of our own kitchen’s treasures, each item infused with love and attention to detail. Indulge in the warmth of freshly baked bread, the rich aroma of handcrafted preserves, and the sweetness of small-batch desserts that transport you to a home kitchen. Tailor your hamper to perfection by choosing from our pantry’s exclusive offerings, including unique spice blends, artisanal oils, and preserves made from the finest, locally-sourced ingredients.",
+  "description": "",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/Gift-Hampers-4.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/Gift-Hampers-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/Gift-Hampers-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/Gift-Hampers-1.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 6475,
+  "name": "JORDANIAN OLIVE OIL",
+  "slug": "jordanian-olive-oil",
+  "permalink": "https://threebyeva.com/shop/pantry/jordanian-olive-oil/",
+  "type": "simple",
+  "price": 75,
+  "regular": 75,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Introduce your palate to the liquid gold of Jordan with our Jordanian Olive Oil.",
+  "description": "Introduce your palate to the liquid gold of Jordan with our Jordanian Olive Oil. Sourced from the sun-soaked orchards, our olive oil is a testament to the ancient tradition of cultivating olives in the fertile lands of Jordan. Imbued with a rich, fruity aroma and a peppery finish, this liquid elixir adds depth to your culinary creations. Drizzle it over salads, use it for sautéing, or simply dip fresh bread for a true taste of Jordanian excellence. Elevate your dishes with the golden essence of our Jordanian Olive Oil, a culinary journey that encapsulates the spirit of the Mediterranean.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-OLIVE-OIL-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-OLIVE-OIL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-OLIVE-OIL.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 6465,
+  "name": "JORDANIAN SUMMAC",
+  "slug": "jordanian-summac",
+  "permalink": "https://threebyeva.com/shop/pantry/jordanian-summac/",
+  "type": "simple",
+  "price": 75,
+  "regular": 75,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Harvested from the sun-drenched landscapes of Jordan, our summac is the real deal, delivering a citrusy burst that enlivens your dishes.",
+  "description": "Harvested from the sun-drenched landscapes of Jordan, our sumac is the real deal, delivering a citrusy burst that enlivens your dishes. From salads to marinades, this genuine spice adds a distinctive tang, reflecting the rich terroir of the region. Immerse yourself in the genuine taste of Jordan with our premium sumac, where each pinch tells a story of tradition and quality that only real sumac can deliver.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/SUMMAC-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SUMMAC.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 6462,
+  "name": "SPICY MAGDOUS",
+  "slug": "spicy-magdous",
+  "permalink": "https://threebyeva.com/shop/pantry/spicy-magdous/",
+  "type": "simple",
+  "price": 58,
+  "regular": 58,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Infused with the vibrant flavors of the Middle East, our Spicy Magdous is a fiery culinary adventure that will leave your taste buds tingling.",
+  "description": "Infused with the vibrant flavors of the Middle East, our Spicy Magdous is a fiery culinary adventure that will leave your taste buds tingling. Elevate your dining experience with this zesty creation, a perfect harmony of heat and tradition, crafted with care and passion.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/SPICY-MAGDOUS.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SPICY-MAGDOUS-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5957,
+  "name": "BANANA BREAD",
+  "slug": "banana-bread",
+  "permalink": "https://threebyeva.com/shop/evas-cake-shop/banana-bread/",
+  "type": "simple",
+  "price": 150,
+  "regular": 150,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S CAKE SHOP",
+  "category_slug": "evas-cake-shop",
+  "short": "Indulge in the comforting aroma and irresistible taste of our freshly baked homemade banana bread. Made with love and care, this moist and flavorful treat is a perfect blend of ripe bananas, premium ingredients, and a dash of nostalgia.",
+  "description": "Indulge in the comforting aroma and irresistible taste of our freshly baked homemade banana bread. Made with love and care, this moist and flavorful treat is a perfect blend of ripe bananas, premium ingredients, and a dash of nostalgia. Each slice is a delightful harmony of sweet, golden-brown crust and soft, banana-infused interior. Enjoy it as a delightful breakfast, a sweet snack, or a warm dessert paired with a dollop of butter. Our homemade banana bread is a timeless classic that brings the warmth of a home kitchen to your taste buds.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/BANANA-CAKE-FULL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/BANANA-CAKE-SLICE-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/BANANA-CAKE-FULL.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/BANANA-CAKE-SLICE.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5955,
+  "name": "CHOCOLATE CAKE",
+  "slug": "chocolate-cake",
+  "permalink": "https://threebyeva.com/shop/evas-cake-shop/chocolate-cake/",
+  "type": "simple",
+  "price": 340,
+  "regular": 340,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S CAKE SHOP",
+  "category_slug": "evas-cake-shop",
+  "short": "Indulge in the sublime richness of our Moist Chocolate Cake from Eva’s Cake Shop—a luscious creation that seamlessly blends our grandmother’s time-honored recipe with Eva’s artisanal finesse. Each decadent slice is a celebration of velvety chocolate goodness, a symphony of moistness that transcends ordinary indulgence.",
+  "description": "Indulge in the sublime richness of our Moist Chocolate Cake from Eva’s Cake Shop—a luscious creation that seamlessly blends our grandmother’s time-honored recipe with Eva’s artisanal finesse. Each decadent slice is a celebration of velvety chocolate goodness, a symphony of moistness that transcends ordinary indulgence. Crafted with meticulous care, our Moist Chocolate Cake stands as a testament to Eva’s dedication to preserving tradition while elevating the chocolate cake experience. Immerse yourself in the sumptuous texture and deep cocoa flavor, where every bite is a journey into pure chocolate bliss. Perfect for moments of celebration or as a sweet escape for the soul, this cake is a delectable embodiment of the love and culinary mastery that define Eva’s Cake Shop.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/MOIST-CHOCOLATE-CAKE-FULL-.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MOIST-CHOCOLATE-CAKE-SLICE-2-.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MOIST-CHOCOLATE-CAKE-FULL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MOIST-CHOCOLATE-CAKE-SLICE.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5953,
+  "name": "CARROT CAKE",
+  "slug": "carrot-cake",
+  "permalink": "https://threebyeva.com/shop/evas-cake-shop/carrot-cake/",
+  "type": "simple",
+  "price": 250,
+  "regular": 250,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S CAKE SHOP",
+  "category_slug": "evas-cake-shop",
+  "short": "Experience the rustic charm of our Carrot Walnut Cake from Eva’s Cake Shop—an authentic creation that marries our grandmother’s cherished recipe with Eva’s artisanal flair.",
+  "description": "Experience the rustic charm of our Carrot Walnut Cake from Eva’s Cake Shop—an authentic creation that marries our grandmother’s cherished recipe with Eva’s artisanal flair. Each slice unveils a harmonious blend of moist carrot goodness and the crunch of walnuts, creating a delightful symphony of flavors. Crafted with precision and a nod to simplicity, our Carrot Walnut Cake forgoes frosting to let the natural sweetness and texture shine. The result is a cake that captures the essence of homemade comfort, where the earthiness of carrots and the nutty crunch of walnuts take center stage. Perfect for any occasion or as a treat for your everyday moments, this cake stands as a testament to Eva’s dedication to creating timeless, unpretentious delights that warm the heart and satisfy the soul.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/CARROT-CAKE-FULL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/CARROT-CAKE-FULL.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5951,
+  "name": "MARBLE CAKE",
+  "slug": "marble-cake",
+  "permalink": "https://threebyeva.com/shop/evas-cake-shop/marble-cake/",
+  "type": "simple",
+  "price": 200,
+  "regular": 200,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S CAKE SHOP",
+  "category_slug": "evas-cake-shop",
+  "short": "Delight in the classic allure of our Marble Cake from Eva’s Cake Shop — a timeless creation that fuses the cherished recipe of our grandmother with Eva’s artisanal touch.",
+  "description": "Delight in the classic allure of our Marble Cake from Eva’s Cake Shop — a timeless creation that fuses the cherished recipe of our grandmother with Eva’s artisanal touch. Each slice unveils a mesmerizing dance of rich chocolate and velvety vanilla, a testament to the artistry that defines our baking legacy. Crafted with precision and care, our Marble Cake stands as a delectable representation of Eva’s commitment to preserving tradition while infusing a contemporary flair. The marble swirls tell a story of contrast and harmony, delivering a taste that transcends generations. Whether enjoyed with a cup of tea or as a centerpiece for celebrations, this Marble Cake is an embodiment of the love, skill, and culinary finesse that defines Eva’s Cake Shop.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/MARBLE-CAKE-FULL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MARBLE-CAKE-SLICE.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MARBLE-CAKE-FULL-.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MARBLE-CAKE-SLICE-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5949,
+  "name": "ORANGE CAKE",
+  "slug": "orange-cake",
+  "permalink": "https://threebyeva.com/shop/evas-cake-shop/orange-cake/",
+  "type": "simple",
+  "price": 200,
+  "regular": 200,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S CAKE SHOP",
+  "category_slug": "evas-cake-shop",
+  "short": "Experience the unparalleled delight of our Signature Homemade Dry Orange Cake from Eva’s Cake Shop – a cherished creation that marries the time-honored recipe of our grandmother with Eva’s refined artistry.",
+  "description": "Experience the unparalleled delight of our Signature Homemade Dry Orange Cake from Eva’s Cake Shop—a cherished creation that marries the time-honored recipe of our grandmother with Eva’s refined artistry. Each slice is a harmonious blend of moistness and citrus allure, creating an exquisite symphony of flavors that embodies the essence of our heritage. Celebrated as our best seller, this Signature Homemade Orange Cake is a testament to the meticulous craftsmanship and unmatched taste that defines Eva’s baking legacy. Crafted with the finest ingredients and a sprinkle of nostalgia, it stands as a beacon of our commitment to delivering a slice of homemade perfection to every discerning palate. Let every bite be a journey through tradition, love, and the distinctive touch that makes Eva’s cakes truly extraordinary.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/ORANGE-CAKE-FULL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/ORANGE-CAKE-SLICE.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/ORANGE-CAKE-FULL.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5917,
+  "name": "SOURDOUGH STICKS",
+  "slug": "sourdough-sticks",
+  "permalink": "https://threebyeva.com/shop/evas-bakery/sourdough-sticks/",
+  "type": "variable",
+  "price": 25,
+  "regular": 25,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S BAKERY",
+  "category_slug": "evas-bakery",
+  "short": "Elevate your snacking experience with our Sourdough Sticks — a divine fusion of artisanal craftsmanship and bold flavors, tailored for the discerning palate.",
+  "description": "Elevate your snacking experience with our Sourdough Sticks—a divine fusion of artisanal craftsmanship and bold flavors, tailored for the discerning palate. Baked to perfection with our commitment to pure, fresh, and naturally leavened bread, these sticks offer a unique twist to your tea-time or dip indulgence.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-STICKS.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-STICKS-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-STICKS-2.jpg"
+  ],
+  "variations": [
+   {
+    "id": 9239,
+    "label": "SEA SALT",
+    "value": "⁠SEA SALT",
+    "price": 25,
+    "in_stock": true
+   },
+   {
+    "id": 9240,
+    "label": "ANISE",
+    "value": "ANISE",
+    "price": 25,
+    "in_stock": true
+   },
+   {
+    "id": 9241,
+    "label": "SESAME",
+    "value": "SESAME",
+    "price": 25,
+    "in_stock": true
+   },
+   {
+    "id": 9242,
+    "label": "ZA’TAR",
+    "value": "ZA’TAR",
+    "price": 25,
+    "in_stock": true
+   }
+  ],
+  "attribute": {
+   "name": "FLAVOR",
+   "key": "attribute_flavor"
+  }
+ },
+ {
+  "id": 5913,
+  "name": "MINI FATAYER BOX",
+  "slug": "mini-fatayer-box",
+  "permalink": "https://threebyeva.com/shop/evas-bakery/mini-fatayer-box/",
+  "type": "simple",
+  "price": 175,
+  "regular": 175,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S BAKERY",
+  "category_slug": "evas-bakery",
+  "short": "Introducing our Mini Fatayer Box—a delightful assortment that brings a burst of flavor to your gatherings. Crafted with care and passion, these mini bites of heaven showcase a diverse palette of tastes, each one designed to delight your senses.",
+  "description": "Introducing our Mini Fatayer Box—a delightful assortment that brings a burst of flavor to your gatherings. Crafted with care and passion, these mini bites of heaven showcase a diverse palette of tastes, each one designed to delight your senses. Indulge in the aromatic richness of our Za’atar Mini Fatayers, where the traditional blend of herbs and spices creates a Mediterranean symphony on your palate. For those craving a classic, our Pizza Mini Fatayers offer a savory and familiar twist. The richness of Cheese, the savory allure of Meat, the earthiness of Spinach, and the tanginess of Labaneh complete the ensemble, ensuring there’s a mini masterpiece for every preference. Perfect for sharing, our Mini Fatayer Box invites you to experience the joy of variety at your gatherings. Let the flavors mingle and the conversations flow as you savor the richness of our handcrafted mini bites—an exquisite addition to any occasion.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/MINI-FATAYER-BOX-50-PIECES-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MINI-FATAYER-BOX-50-PIECES-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MINI-FATAYER-BOX-50-PIECES.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MINI-FATAYER-BOX-50-PIECES-4.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5872,
+  "name": "SOURDOUGH LOAF",
+  "slug": "sourdough-loaf",
+  "permalink": "https://threebyeva.com/shop/evas-bakery/sourdough-loaf/",
+  "type": "variable",
+  "price": 29,
+  "regular": 29,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S BAKERY",
+  "category_slug": "evas-bakery",
+  "short": "",
+  "description": "Meet the heart and soul of our bakery—the Sourdough Loaf. More than just bread, it symbolizes our journey, passion, and the very reason we embarked on this culinary adventure as a trio. Crafted with care and devotion, this loaf is a testament to our commitment to pure, fresh, and naturally leavened bread. Each bite of our Sourdough Loaf is a celebration of the artistry that unfolds in our bakery every day. With no yeast or preservatives, it encapsulates the essence of our dedication to quality and tradition. The distinct tang, the airy crumb, and the golden crust come together to embody the very spirit that ignited our bakery. Baked fresh each morning, our Sourdough Loaf is more than bread—it’s the manifestation of our shared passion and the embodiment of the authentic flavors we are proud to share with you.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-LOAF-6.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-LOAF-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-LOAF-5.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-LOAF-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-LOAF-4.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-LOAF.jpg"
+  ],
+  "variations": [
+   {
+    "id": 8763,
+    "label": "PLAIN SOURDOUGH",
+    "value": "PLAIN SOURDOUGH",
+    "price": 29,
+    "in_stock": true
+   },
+   {
+    "id": 8764,
+    "label": "MIXED SEEDS SOURDOUGH",
+    "value": "MIXED SEEDS SOURDOUGH",
+    "price": 38,
+    "in_stock": true
+   },
+   {
+    "id": 8765,
+    "label": "OLIVES SOURDOUGH",
+    "value": "OLIVES SOURDOUGH",
+    "price": 38,
+    "in_stock": true
+   },
+   {
+    "id": 8766,
+    "label": "WILD ZA'TAR SOURDOUGH",
+    "value": "WILD ZA'TAR SOURDOUGH",
+    "price": 38,
+    "in_stock": true
+   },
+   {
+    "id": 8767,
+    "label": "ROSEMARY x SUN-DRIED TOMATO SOURDOUGH",
+    "value": "ROSEMARY x SUN-DRIED TOMATO SOURDOUGH",
+    "price": 38,
+    "in_stock": true
+   },
+   {
+    "id": 8768,
+    "label": "ROSEMARY x GARLIC SOURDOUGH",
+    "value": "ROSEMARY x GARLIC SOURDOUGH",
+    "price": 38,
+    "in_stock": true
+   },
+   {
+    "id": 8769,
+    "label": "SESAME x ROSEMARY SOURDOUGH",
+    "value": "SESAME x ROSEMARY SOURDOUGH",
+    "price": 38,
+    "in_stock": true
+   },
+   {
+    "id": 8770,
+    "label": "ACTIVATED CHARCOAL x GOJI BERRIES SOURDOUGH",
+    "value": "ACTIVATED CHARCOAL x GOJI BERRIES SOURDOUGH",
+    "price": 42,
+    "in_stock": true
+   },
+   {
+    "id": 8771,
+    "label": "TURMERIC SOURDOUGH",
+    "value": "TURMERIC SOURDOUGH",
+    "price": 38,
+    "in_stock": true
+   },
+   {
+    "id": 8772,
+    "label": "DATES & WALNUTS SOURDOUGH",
+    "value": "DATES & WALNUTS SOURDOUGH",
+    "price": 38,
+    "in_stock": true
+   },
+   {
+    "id": 8773,
+    "label": "CHOCOLATE x CACAO SOURDOUGH",
+    "value": "CHOCOLATE x CACAO SOURDOUGH",
+    "price": 40,
+    "in_stock": true
+   }
+  ],
+  "attribute": {
+   "name": "FLAVOR",
+   "key": "attribute_flavor"
+  }
+ },
+ {
+  "id": 5870,
+  "name": "SOURDOUGH BAGEL",
+  "slug": "sourdough-bagel",
+  "permalink": "https://threebyeva.com/shop/evas-bakery/sourdough-bagel/",
+  "type": "variable",
+  "price": 8,
+  "regular": 8,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S BAKERY",
+  "category_slug": "evas-bakery",
+  "short": "Elevate your morning ritual with our Sourdough Bagels—an embodiment of our commitment to pure, fresh, and naturally leavened goodness. Crafted without yeast or preservatives, each bagel is a celebration of the sourdough artistry that defines our bakery.",
+  "description": "Elevate your morning ritual with our Sourdough Bagels—an embodiment of our commitment to pure, fresh, and naturally leavened goodness. Crafted without yeast or preservatives, each bagel is a celebration of the sourdough artistry that defines our bakery. Discover a tempting array of Sourdough Bagel flavors, where the distinctive tang of sourdough intertwines with an array of delightful tastes. From the classic simplicity of plain to the savory allure of everything seasoning, or the subtle sweetness of cinnamon raisin, our bagels offer a journey of flavor that awakens the senses. Baked fresh each morning, these handcrafted delights redefine the bagel experience, ensuring you start your day with an authentic taste of quality and tradition.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-BAGEL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-BAGEL-.jpg"
+  ],
+  "variations": [
+   {
+    "id": 9237,
+    "label": "ACTIVATED CHARCOAL",
+    "value": "ACTIVATED CHARCOAL",
+    "price": 8,
+    "in_stock": true
+   },
+   {
+    "id": 9238,
+    "label": "MIXED SEEDS",
+    "value": "MIXED SEEDS",
+    "price": 8,
+    "in_stock": true
+   }
+  ],
+  "attribute": {
+   "name": "FLAVOR",
+   "key": "attribute_flavor"
+  }
+ },
+ {
+  "id": 5868,
+  "name": "MINI SOURDOUGH BABKA",
+  "slug": "mini-sourdough-babka",
+  "permalink": "https://threebyeva.com/shop/evas-bakery/mini-sourdough-babka/",
+  "type": "variable",
+  "price": 45,
+  "regular": 45,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S BAKERY",
+  "category_slug": "evas-bakery",
+  "short": "Indulge in the artistry of our Sourdough Babka, a true testament to our dedication to authentic flavors, freshness, and the magic of sourdough craftsmanship. Each morning, our skilled bakers handcraft these delectable twisted pastries with no yeast or preservatives, ensuring a pure and natural experience.",
+  "description": "Indulge in the artistry of our Sourdough Babka, a true testament to our dedication to authentic flavors, freshness, and the magic of sourdough craftsmanship. Each morning, our skilled bakers handcraft these delectable twisted pastries with no yeast or preservatives, ensuring a pure and natural experience. Explore our diverse Sourdough Babka flavors, where the tangy notes of sourdough perfectly complement the richness of each filling. From classic cinnamon swirls to decadent chocolate layers and delightful fruit-infused twists, our babkas are a symphony of taste and texture. Baked to perfection, these creations redefine the bakery experience, inviting you to savor the freshness and quality of our artisanal sourdough babkas, a genuine morning delight.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-MINI-BABKA.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-MINI-BABKA-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-MINI-BABKA-4.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-MINI-BABKA-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-MINI-BABKA-5.jpg"
+  ],
+  "variations": [
+   {
+    "id": 9243,
+    "label": "CHOCOLATE",
+    "value": "CHOCOLATE",
+    "price": 45,
+    "in_stock": true
+   },
+   {
+    "id": 9244,
+    "label": "LOTUS",
+    "value": "LOTUS",
+    "price": 45,
+    "in_stock": true
+   },
+   {
+    "id": 9245,
+    "label": "CINNAMON X WALNUTS",
+    "value": "CINNAMON X WALNUTS",
+    "price": 45,
+    "in_stock": true
+   },
+   {
+    "id": 9246,
+    "label": "WILD ZAATAR X CHEESE",
+    "value": "WILD ZAATAR X CHEESE",
+    "price": 45,
+    "in_stock": true
+   },
+   {
+    "id": 9247,
+    "label": "ZA’TAR",
+    "value": "ZA’TAR",
+    "price": 45,
+    "in_stock": true
+   },
+   {
+    "id": 9248,
+    "label": "PISTACHIO X ROSE",
+    "value": "PISTACHIO X ROSE",
+    "price": 45,
+    "in_stock": true
+   }
+  ],
+  "attribute": {
+   "name": "FLAVOR",
+   "key": "attribute_flavor"
+  }
+ },
+ {
+  "id": 5863,
+  "name": "MINI TAMARA BOX",
+  "slug": "mini-tamara-box",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/mini-tamara-box/",
+  "type": "simple",
+  "price": 175,
+  "regular": 175,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Experience the essence of tradition in every bite with our Mini Tamara Box—a delightful collection of bite-sized wonders inspired by our cherished family recipe. These miniature Tamara pieces, meticulously crafted, encapsulate the rich blend of premium pistachios, sumptuous dates, and golden semolina.",
+  "description": "Experience the essence of tradition in every bite with our Mini Tamara Box—a delightful collection of bite-sized wonders inspired by our cherished family recipe. These miniature Tamara pieces, meticulously crafted, encapsulate the rich blend of premium pistachios, sumptuous dates, and golden semolina. Perfectly sized for personal indulgence or as a thoughtful gift, this limited edition box is a testament to our commitment to quality and heritage. Immerse yourself in the joy of these mini Tamara delights, where every piece whispers the story of our cultural legacy in a compact and flavorful form. Limited in size, boundless in authenticity—savor the miniature magic of Tamara.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/TAMARA-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/TAMARA-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5861,
+  "name": "MINI DATES MA’MOUL BOX",
+  "slug": "mini-dates-mamoul-box",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/mini-dates-mamoul-box/",
+  "type": "simple",
+  "price": 150,
+  "regular": 150,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Introducing our Mini Dates Ma’moul Box—a petite treasure trove of authentic delights crafted with care. This limited edition box is a symphony of flavors, featuring handcrafted mini ma’moul that encapsulate the pure essence of dates.",
+  "description": "Indulge in a Limited Edition Box of Ma’moul Goodness, a celebration of exquisite flavors and tradition, now available in three sizes to suit every craving. Each box unveils a treasure trove of handcrafted ma’moul, featuring the perfect blend of dates, pistachios, and walnuts. This exclusive collection is a testament to our commitment to quality and authenticity, a culinary journey that captures the essence of our heritage. Whether you choose the petite, standard, or deluxe size, every box is a carefully curated experience of ma’moul goodness, making it an ideal and memorable gift or a personal indulgence. Limited in availability, boundless in flavor—immerse yourself in the joy of this special edition.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/DATES-MAMOUL-3.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5855,
+  "name": "LIMITED EDITION BOX",
+  "slug": "limited-edition-box",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/limited-edition-box/",
+  "type": "variable",
+  "price": 250,
+  "regular": 250,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Indulge in a Limited Edition Box of Ma’moul Goodness, a celebration of exquisite flavors and tradition, now available in three sizes to suit every craving. Each box unveils a treasure trove of handcrafted ma’moul, featuring the perfect blend of dates, pistachios, and walnuts.",
+  "description": "Indulge in a Limited Edition Box of Ma’moul Goodness, a celebration of exquisite flavors and tradition, now available in three sizes to suit every craving. Each box unveils a treasure trove of handcrafted ma’moul, featuring the perfect blend of dates, pistachios, and walnuts. This exclusive collection is a testament to our commitment to quality and authenticity, a culinary journey that captures the essence of our heritage. Whether you choose the petite, standard, or deluxe size, every box is a carefully curated experience of ma’moul goodness, making it an ideal and memorable gift or a personal indulgence. Limited in availability, boundless in flavor—immerse yourself in the joy of this special edition.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/LIMITED-EDITION_DATES-MAMOUL-MIX-MAMOUL-TAMARA.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/LIMITED-EDITION_DATES-KAAK-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/LIMITED-EDITION_DATES-MAMOUL-MIX-MAMOUL-TAMARA-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/LIMITED-EDITION_DATES-MAMOUL-MIX-MAMOUL-TAMARA-650AED.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/LIMITED-EDITION_DATES-KAAK-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/LIMITED-EDITION_DATES-KAAK.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/LIMITED-EDITION_DATES-MAMOUL-MIX-MAMOUL-TAMARA-650AED-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/LIMITED-EDITION_DATES-MAMOUL-MIX-MAMOUL-TAMARA-650AED-3.jpg"
+  ],
+  "variations": [
+   {
+    "id": 5918,
+    "label": "SMALL",
+    "value": "SMALL",
+    "price": 250,
+    "in_stock": true
+   },
+   {
+    "id": 5919,
+    "label": "MEDIUM",
+    "value": "MEDIUM",
+    "price": 450,
+    "in_stock": true
+   },
+   {
+    "id": 5920,
+    "label": "LARGE",
+    "value": " LARGE",
+    "price": 650,
+    "in_stock": true
+   }
+  ],
+  "attribute": {
+   "name": "SIZE",
+   "key": "attribute_size"
+  }
+ },
+ {
+  "id": 5853,
+  "name": "MIXED MA’MOUL BOAT",
+  "slug": "mixed-mamoul-boat",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/mixed-mamoul-boat/",
+  "type": "simple",
+  "price": 650,
+  "regular": 650,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Embark on a voyage of delightful generosity with our Mixed Ma’moul Boat—a captivating collection crafted to be the perfect gift. This elegantly arranged assortment features a medley of handcrafted ma’moul, blending the exquisite flavors of dates, pistachios, and walnuts.",
+  "description": "Embark on a voyage of delightful generosity with our Mixed Ma’moul Boat—a captivating collection crafted to be the perfect gift. This elegantly arranged assortment features a medley of handcrafted ma’moul, blending the exquisite flavors of dates, pistachios, and walnuts. Nestled in a charming boat-shaped arrangement, it is a visual and flavorful delight, expressing the essence of our culinary heritage. Whether shared with loved ones or presented as a token of appreciation, this Mixed Ma’moul Boat is a symbol of authentic taste and thoughtful gifting, creating moments of joy and connection with every carefully crafted bite.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIXED-MAMOUL-BOAT.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIXED-MAMOUL-BOAT-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIXED-MAMOUL-BOAT-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5851,
+  "name": "MIXED MA’MOUL PLATE",
+  "slug": "mixed-mamoul-plate",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/mixed-mamoul-plate/",
+  "type": "simple",
+  "price": 450,
+  "regular": 450,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Presenting our Mixed Ma’moul Plate—an exquisite ensemble designed for the art of gifting, encapsulating the heart and soul of our culinary heritage.",
+  "description": "Presenting our Mixed Ma’moul Plate—an exquisite ensemble designed for the art of gifting, encapsulating the heart and soul of our culinary heritage. This thoughtfully curated selection features an array of handcrafted ma’moul, showcasing the finest flavors from our family recipe book. With a harmonious blend of dates, pistachios, and walnuts, each piece is a testament to our commitment to tradition and quality. Elevate your gifting experience with this plate of indulgence, where every bite is a journey into the rich tapestry of our cultural legacy, a perfect expression of heartfelt generosity and authentic taste.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIXED-MAMOUL-PLATE-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIXED-MAMOUL-PLATE.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIXED-MAMOUL-PLATE-4.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIXED-MAMOUL-PLATE-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5849,
+  "name": "MINI MA’ROUTAH BOX",
+  "slug": "maroutah",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/maroutah/",
+  "type": "simple",
+  "price": 160,
+  "regular": 160,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Introducing Ma’routah, a Sesame Dates-inspired dessert that beckons you to indulge in a moment of pure delight, perfectly complementing your coffee or tea ritual.",
+  "description": "Introducing Ma’routah, a Sesame Dates-inspired dessert that beckons you to indulge in a moment of pure delight, perfectly complementing your coffee or tea ritual. Crafted with meticulous care, Ma’routah embodies the rich heritage of our culinary tradition, featuring a sumptuous blend of dates ensconced in a sesame-infused embrace. Each bite is a harmonious dance of sweetness and nuttiness, creating an exquisite pairing that elevates your coffee or tea experience. Experience the authentic flavors of our culture with Ma’routah, where tradition meets indulgence in a symphony of sesame and dates.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/MAROUTAH-2-.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MAROUTAH.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MAROUTAH-4.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MAROUTAH-3.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5847,
+  "name": "TAMARA BOX",
+  "slug": "tamara",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/tamara/",
+  "type": "simple",
+  "price": 250,
+  "regular": 250,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Embark on a sensory voyage with Tamara—a culinary marvel inspired by the enduring legacy of our heritage. Born from the esteemed recipe of our beloved Eva.",
+  "description": "Embark on a sensory voyage with Tamara—a culinary marvel inspired by the enduring legacy of our heritage. Born from the esteemed recipe of our beloved Eva, meticulously passed down through generations, each handcrafted piece is a tribute to the finest pistachios, sumptuous dates, and golden semolina. Eva’s touch unfolds a symphony of textures, where the crumbly semolina shell gives way to the luscious blend within. This revered creation, rooted in Eva’s culinary wisdom, pays homage to the timeless tradition of crafting indulgent delights, inviting you to experience the spirit and authenticity of our cultural legacy in every delightful bite.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/TAMARA-4.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/TAMARA-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/TAMARA-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5845,
+  "name": "MIXED MA’MOUL",
+  "slug": "mixed-mamoul",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/mixed-mamoul/",
+  "type": "simple",
+  "price": 250,
+  "regular": 250,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Embark on a sensorial journey with our Mixed Ma’moul, a cherished creation that harmonizes the finest dates, pistachios, and walnuts in a symphony of flavors. Rooted in our grandmother’s time-honored recipe, each piece is a handmade masterpiece, a testament to the meticulous artistry that defines our cultural heritage.",
+  "description": "Embark on a sensorial journey with our Mixed Ma’moul, a cherished creation that harmonizes the finest dates, pistachios, and walnuts in a symphony of flavors. Rooted in our grandmother’s time-honored recipe, each piece is a handmade masterpiece, a testament to the meticulous artistry that defines our cultural heritage. The delicate semolina shell cradles a rich filling, offering a blend of the natural sweetness of dates, the crunch of pistachios, and the earthy richness of walnuts. Indulge in the authentic taste of tradition, where every bite unfolds a story of heritage, craftsmanship, and the exquisite fusion of flavors passed down through generations.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIX-MAMOUL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIX-MAMOUL-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/MIX-MAMOUL.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5839,
+  "name": "DATE TRUFFLES JAR",
+  "slug": "date-truffles-jar",
+  "permalink": "https://threebyeva.com/shop/dry-pantry/date-truffles-jar/",
+  "type": "variable",
+  "price": 55,
+  "regular": 55,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "DRY PANTRY",
+  "category_slug": "dry-pantry",
+  "short": "Introducing our Date Truffle Jar—an irresistible treasure trove of vegan delights that redefine indulgence. Immerse yourself in the luscious world of these velvety truffles, where the natural sweetness of premium dates harmonizes with the earthy goodness of nuts.",
+  "description": "Introducing our Date Truffle Jar—an irresistible treasure trove of vegan delights that redefine indulgence. Immerse yourself in the luscious world of these velvety truffles, where the natural sweetness of premium dates harmonizes with the earthy goodness of nuts. Each bite is a decadent journey, perfectly encapsulated in a jar brimming with fudgy satisfaction. Elevate your snacking experience with these guilt-free, plant-based indulgences, proving that a jar of heavenly treats can be both delicious and mindful.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/VEGAN-DATE-BALLS-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/VEGAN-DATE-BALLS.jpg"
+  ],
+  "variations": [
+   {
+    "id": 8784,
+    "label": "CACAO X ROASTED ALMONDS",
+    "value": "CACAO X ROASTED ALMONDS",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 8785,
+    "label": "SESAME X CHILI X PEANUT BUTTER",
+    "value": "SESAME X CHILI X PEANUT BUTTER",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 8786,
+    "label": "COCONUT X WALNUT X CRANBERRY",
+    "value": "COCONUT X WALNUT X CRANBERRY",
+    "price": 55,
+    "in_stock": true
+   }
+  ],
+  "attribute": {
+   "name": "FLAVORS",
+   "key": "attribute_flavors"
+  }
+ },
+ {
+  "id": 5832,
+  "name": "HOMEMADE GRANOLA",
+  "slug": "homemade-granola",
+  "permalink": "https://threebyeva.com/shop/dry-pantry/homemade-granola/",
+  "type": "simple",
+  "price": 50,
+  "regular": 50,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "DRY PANTRY",
+  "category_slug": "dry-pantry",
+  "short": "Elevate your mornings with our irresistible Homemade Granola sweetened with golden honey. Crafted in our kitchen with a touch of sweetness, this granola is a harmonious blend of wholesome oats, nuts, and seeds, generously coated in luscious honey.",
+  "description": "Elevate your mornings with our irresistible Homemade Granola sweetened with golden honey. Crafted in our kitchen with a touch of sweetness, this granola is a harmonious blend of wholesome oats, nuts, and seeds, generously coated in luscious honey. Each crunchy bite is a symphony of flavors, offering a perfect balance of nuttiness and natural sweetness. Indulge in a delightful breakfast or snack that not only satisfies your cravings but also nourishes your body with the goodness of thoughtfully chosen ingredients and the richness of pure honey.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/HOMEMADE-GRANOLA.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5807,
+  "name": "HOMEMADE JAM",
+  "slug": "homemade-jam",
+  "permalink": "https://threebyeva.com/shop/pantry/homemade-jam/",
+  "type": "variable",
+  "price": 55,
+  "regular": 55,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Dive into the luscious world of our Homemade Jam, where each jar is a celebration of vibrant flavors and meticulous craftsmanship. Crafted with care in our Jordanian kitchen, our jams are a symphony of sweet and tart notes, bursting with the essence of handpicked fruits.",
+  "description": "Dive into the luscious world of our Homemade Jam, where each jar is a celebration of vibrant flavors and meticulous craftsmanship. Crafted with care in our Jordanian kitchen, our jams are a symphony of sweet and tart notes, bursting with the essence of handpicked fruits. From the velvety embrace of figs to the sun-kissed sweetness of apricots, each flavor tells a unique story of tradition and quality. Spread the love on your morning sourdough or elevate desserts with the rich, homemade goodness that defines our delectable jam collection.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/RED-APPLE-JAM.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/CHERRY-TOMATO-JAM.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/APRICOT-JAM.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/BLUEBERRY-JAM.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/STRAWBERRY-JAM.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/TOMATO-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/LIME-JAM.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/RED-APPLE-JAM.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/FIG-JAM.jpg"
+  ],
+  "variations": [
+   {
+    "id": 5809,
+    "label": "APRICOT",
+    "value": "APRICOT",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5810,
+    "label": "BLUEBERRY",
+    "value": "BLUEBERRY",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5811,
+    "label": "CHERRY",
+    "value": "CHERRY",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5812,
+    "label": "CHERRY TOMATO",
+    "value": "CHERRY TOMATO",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5813,
+    "label": "CRANBERRY",
+    "value": "CRANBERRY",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5814,
+    "label": "EGGPLANT",
+    "value": "EGGPLANT",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5815,
+    "label": "FIG",
+    "value": "FIG",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5816,
+    "label": "KUMQUAT",
+    "value": "KUMQUAT",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5817,
+    "label": "LIME",
+    "value": "LIME",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5818,
+    "label": "MARMALADE",
+    "value": "MARMALADE",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5819,
+    "label": "MULBERRY",
+    "value": "MULBERRY",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5820,
+    "label": "ORANGE",
+    "value": "ORANGE",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5821,
+    "label": "ORANGE X LAVENDER",
+    "value": "ORANGE X LAVENDER",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5822,
+    "label": "PEACH",
+    "value": "PEACH",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5823,
+    "label": "QUINCE",
+    "value": "QUINCE",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5824,
+    "label": "RASPERRY",
+    "value": "RASPERRY",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5825,
+    "label": "RED APPLE",
+    "value": "RED APPLE",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5826,
+    "label": "RED GRAPES",
+    "value": "RED GRAPES",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5827,
+    "label": "ROSE",
+    "value": "ROSE",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5828,
+    "label": "STRAWBERRY",
+    "value": "STRAWBERRY",
+    "price": 55,
+    "in_stock": true
+   },
+   {
+    "id": 5829,
+    "label": "RASPBERRY",
+    "value": "RASPBERRY",
+    "price": 55,
+    "in_stock": true
+   }
+  ],
+  "attribute": {
+   "name": "TASTE",
+   "key": "attribute_taste"
+  }
+ },
+ {
+  "id": 5803,
+  "name": "SOURGRAPES",
+  "slug": "sourgrapes",
+  "permalink": "https://threebyeva.com/shop/pantry/sourgrapes/",
+  "type": "simple",
+  "price": 79,
+  "regular": 79,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Delight in the unique and tangy burst of flavor with our Homemade Sour Grapes. Handpicked and pickled in the heart of Jordan, these little treasures offer a zesty kick that’s both bold and refreshing.",
+  "description": "Delight in the unique and tangy burst of flavor with our Homemade Sour Grapes. Handpicked and pickled in the heart of Jordan, these little treasures offer a zesty kick that’s both bold and refreshing. A culinary ode to tradition, our sour grapes are a versatile addition to salads, mezze platters, or enjoyed straight from the jar. Experience the genuine taste of Jordanian craftsmanship, where each sour grape carries the authentic essence of our homemade dedication to quality and flavor.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/02/Sourgrapes-e1727437675473.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/02/Sourgrapes-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5798,
+  "name": "OLIVE JAR",
+  "slug": "olives",
+  "permalink": "https://threebyeva.com/shop/pantry/olives/",
+  "type": "simple",
+  "price": 58,
+  "regular": 58,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Savor the simplicity and authenticity of our Homemade Olives, a true labor of love from our kitchen to yours. Grown in the sun-kissed groves of Jordan, these olives are handpicked and lovingly cured to perfection, capturing the essence of traditional craftsmanship.",
+  "description": "Savor the simplicity and authenticity of our Homemade Olives, a true labor of love from our kitchen to yours. Grown in the sun-kissed groves of Jordan, these olives are handpicked and lovingly cured to perfection, capturing the essence of traditional craftsmanship. Immerse yourself in the robust and briny flavor that defines Jordanian olives, a delightful addition to your antipasto platter or a standalone snack. With each bite, experience the genuine taste of homemade goodness, where simplicity meets the rich heritage of Jordanian olive cultivation.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/OLIVES-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/OLIVES.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5796,
+  "name": "JORDANIAN ZA’TAR",
+  "slug": "jordanian-zatar",
+  "permalink": "https://threebyeva.com/shop/pantry/jordanian-zatar/",
+  "type": "simple",
+  "price": 58,
+  "regular": 58,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Transport your senses to the heart of the Middle East with our Jordanian Zatar, a spice blend that mirrors the vibrant tapestry of regional flavors.",
+  "description": "Transport your senses to the heart of the Middle East with our Jordanian Zatar, a spice blend that mirrors the vibrant tapestry of regional flavors. Infused with the earthy richness of wild thyme, the nuttiness of sesame seeds, and the tangy kick of sumac, this Zaatar embodies the essence of Jordanian culinary heritage. A culinary treasure, it invites you to embrace the warmth and authenticity of Middle Eastern kitchens, creating an aromatic and flavorful experience that resonates with the soul of the region. Sprinkle, savor, and let the essence of Jordan linger on your palate.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-ZATAR-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-ZATAR-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-ZATAR.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-ZATAR-4.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5794,
+  "name": "PURPLE SAUERKRAUT",
+  "slug": "sauerkraut",
+  "permalink": "https://threebyeva.com/shop/pantry/sauerkraut/",
+  "type": "simple",
+  "price": 55,
+  "regular": 55,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Embrace the tangy allure of our Homemade Sauerkraut, a crisp and flavorful delight crafted with care. Fermented to perfection, our sauerkraut is a testament to traditional methods and quality ingredients.",
+  "description": "Embrace the tangy allure of our Homemade Sauerkraut, a crisp and flavorful delight crafted with care. Fermented to perfection, our sauerkraut is a testament to traditional methods and quality ingredients. Each crunchy bite is a burst of probiotic goodness, promoting gut health while adding a zesty twist to your dishes. Elevate your culinary creations with this homemade gem, capturing the essence of Jordanian authenticity and a commitment to your well-being.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/HOMEMADE-SAUERKRAUT.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/HOMEMADE-SAUERKRAUT-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/HOMEMADE-SAUERKRAUT-3.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5792,
+  "name": "JORDANIAN MAGDOUS",
+  "slug": "jordanian-magdous",
+  "permalink": "https://threebyeva.com/shop/pantry/jordanian-magdous/",
+  "type": "simple",
+  "price": 75,
+  "regular": 75,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Experience the rich tapestry of Jordanian flavors with our exquisite Jordanian Magdous. These delectable eggplants, stuffed with walnuts, garlic, and chili, are marinated in olive oil for an authentic taste of the Middle East.",
+  "description": "Experience the rich tapestry of Jordanian flavors with our exquisite Jordanian Magdous. These delectable eggplants, stuffed with walnuts, garlic, and chili, are marinated in olive oil for an authentic taste of the Middle East. A savory delight that captures the essence of Jordanian cuisine, our Magdous promises a harmonious blend of textures and spices, creating a culinary journey that tantalizes the senses. Enjoy a taste of tradition with every bite, straight from our pantry to your table.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-MAGDOUS-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-MAGDOUS-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/JORDANIAN-MAGDOUS-1.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5790,
+  "name": "HOMEMADE CHILI",
+  "slug": "homemade-chili",
+  "permalink": "https://threebyeva.com/shop/pantry/homemade-chili/",
+  "type": "simple",
+  "price": 55,
+  "regular": 55,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Ignite your taste buds with our Homemade Chili, a fiery symphony of flavors blended to perfection. Crafted with a medley of fresh ingredients and authentic spices, this spicy sensation adds a bold kick to your culinary creations.",
+  "description": "Ignite your taste buds with our Homemade Chili, a fiery symphony of flavors blended to perfection. Crafted with a medley of fresh ingredients and authentic spices, this spicy sensation adds a bold kick to your culinary creations. Elevate your dishes with the robust warmth of our homemade chili, a testament to Jordanian culinary craftsmanship that guarantees a taste experience like no other.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/HOMEMADE-CHILI-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/HOMEMADE-CHILI-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/HOMEMADE-CHILI.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 5788,
+  "name": "PICKLED TURNIP AND BEETROOT",
+  "slug": "pickled-turnip-and-beetroot",
+  "permalink": "https://threebyeva.com/shop/pantry/pickled-turnip-and-beetroot/",
+  "type": "simple",
+  "price": 75,
+  "regular": 75,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Discover the bold and vibrant flavors of our homemade Pickled Turnip and Beetroot. Handcrafted with care, this tangy medley offers a delightful fusion of crisp turnip and tender beetroot, pickled to perfection. Bursting with natural colors and wholesome goodness, these zesty bites are a delightful addition to any dish or a standalone snack. Elevate your palate with the authentic taste of Jordan, one crunchy and flavorful bite at a time.",
+  "description": "Discover the bold and vibrant flavors of our homemade Pickled Turnip and Beetroot. Handcrafted with care, this tangy medley offers a delightful fusion of crisp turnip and tender beetroot, pickled to perfection.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/TURNIP-AND-BEETROOT.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/TURNIP-AND-BEETROOT-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/TURNIP-AND-BEETROOT-3.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 4687,
+  "name": "Dukkah",
+  "slug": "dukkah",
+  "permalink": "https://threebyeva.com/shop/pantry/dukkah/",
+  "type": "simple",
+  "price": 58,
+  "regular": 58,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Experience the genuine taste of our Authentic Dukkah Spice – a carefully crafted blend that brings the true essence of Jordanian flavors to your table.",
+  "description": "Experience the genuine taste of our Authentic Dukkah Spice – a carefully crafted blend that brings the true essence of Jordanian flavors to your table. With a balanced mix of roasted nuts, seeds, and aromatic spices, this Dukkah Spice is grounded in culinary authenticity. Versatile and robust, it adds a savory punch to your dishes, creating a genuine and down-to-earth culinary experience that stays true to the heart of traditional Jordanian cuisine.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/DUKKAH.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/DUKKAH-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 168,
+  "name": "Goat Labaneh",
+  "slug": "goats-labaneh",
+  "permalink": "https://threebyeva.com/shop/pantry/goats-labaneh/",
+  "type": "simple",
+  "price": 58,
+  "regular": 58,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "PANTRY",
+  "category_slug": "pantry",
+  "short": "Savor the unique taste of our Goat Labaneh Balls, a delightful fusion of creamy goodness and artisanal craftsmanship. These miniature treasures, crafted with the finest goat’s milk, offer a rich and tangy flavor profile.",
+  "description": "Savor the unique taste of our Goat Labaneh Balls, a delightful fusion of creamy goodness and artisanal craftsmanship. These miniature treasures, crafted with the finest goat’s milk, offer a rich and tangy flavor profile. Each bite-sized ball is a burst of authenticity, reflecting the traditional techniques of Jordanian cuisine. Perfect for snacking or as a gourmet addition to salads, our Goat Labaneh Balls bring a touch of the Middle East to your table, providing a luxurious taste experience that embodies the essence of homemade perfection.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/GOATS-LABANEH-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/GOATS-LABANEH-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/GOATS-LABANEH.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 4681,
+  "name": "Croquant x Coffee Cake",
+  "slug": "croquant-coffee-cake",
+  "permalink": "https://threebyeva.com/shop/evas-cake-shop/croquant-coffee-cake/",
+  "type": "simple",
+  "price": 340,
+  "regular": 340,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S CAKE SHOP",
+  "category_slug": "evas-cake-shop",
+  "short": "Elevate your coffee ritual with the delectable indulgence of our Croquant x Coffee Cake from Eva’s Cake Shop—an exquisite fusion that marries the rich tradition of our grandmother’s recipe with Eva’s creative expertise.",
+  "description": "Elevate your coffee ritual with the delectable indulgence of our Croquant x Coffee Cake from Eva’s Cake Shop—an exquisite fusion that marries the rich tradition of our grandmother’s recipe with Eva’s creative expertise. Each bite is a harmonious dance of aromatic coffee notes and the delightful crunch of croquant, creating a symphony of textures and flavors. Crafted with precision and care, our Croquant x Coffee Cake stands as a testament to Eva’s commitment to delivering a truly unique and elevated experience. Whether enjoyed as a morning delight with your coffee or as an elegant treat for special occasions, this cake reflects the perfect balance of tradition and contemporary flair. Immerse yourself in the indulgent layers, where the essence of coffee and the crunch of croquant unite to create a memorable culinary experience.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/CROQUANT-x-COFFEE-CAKE-FULL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/CROQUANT-x-COFFEE-CAKE-SLICE.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/CROQUANT-x-COFFEE-CAKE-FULL.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 170,
+  "name": "Apple Cake",
+  "slug": "apple-cake",
+  "permalink": "https://threebyeva.com/shop/evas-cake-shop/apple-cake/",
+  "type": "simple",
+  "price": 250,
+  "regular": 250,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S CAKE SHOP",
+  "category_slug": "evas-cake-shop",
+  "short": "Indulge in the heartwarming essence of our Apple Cake from Eva’s Cake Shop—a delightful creation that harmonizes our grandmother’s treasured recipe with Eva’s creative touch. Each slice encapsulates the comforting flavors of spiced apples, creating a symphony of warmth and sweetness.",
+  "description": "Indulge in the heartwarming essence of our Apple Cake from Eva’s Cake Shop—a delightful creation that harmonizes our grandmother’s treasured recipe with Eva’s creative touch. Each slice encapsulates the comforting flavors of spiced apples, creating a symphony of warmth and sweetness. Crafted with care and dedication, our Apple Cake is a testament to Eva’s commitment to homemade perfection. Immerse yourself in the tender crumb and subtle spice, where the natural sweetness of apples takes center stage. This cake, rich in tradition and crafted with a contemporary flair, is a testament to the enduring appeal of simple, flavorful desserts. Whether shared during gatherings or enjoyed as a personal treat, Eva’s Apple Cake stands as a symbol of the love and artistry that define our cake shop.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/APPLE-CAKE-FULL.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/APPLE-CAKE-FULL-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 179,
+  "name": "SOURDOUGH FOCACCIA",
+  "slug": "sourdough-focaccia",
+  "permalink": "https://threebyeva.com/shop/evas-bakery/sourdough-focaccia/",
+  "type": "variable",
+  "price": 18,
+  "regular": 18,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S BAKERY",
+  "category_slug": "evas-bakery",
+  "short": "Experience the artisanal mastery of our Sourdough Focaccia—a daily delight baked to perfection in our commitment to pure, fresh, and naturally leavened bread.",
+  "description": "Experience the artisanal mastery of our Sourdough Focaccia—a daily delight baked to perfection in our commitment to pure, fresh, and naturally leavened bread. With no yeast or preservatives, each slice embodies the authentic flavors and craftsmanship that define our bakery. Our Sourdough Focaccia captivates the palate with its robust sourdough tang and a pillowy interior. Topped with a harmonious blend of premium olive oil, aromatic herbs, and artisanal salt, this bread is a sensory journey that reflects our dedication to quality and tradition. Indulge in the simple yet profound pleasure of our Sourdough Focaccia, a testament to the beauty of naturally fermented bread, baked fresh for you every morning.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-FOCACCIA-5.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-FOCACCIA-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-FOCACCIA-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-FOCACCIA-4.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/SOURDOUGH-FOCACCIA.jpg"
+  ],
+  "variations": [
+   {
+    "id": 9250,
+    "label": "DATES X FETA X ROSEMARY",
+    "value": "DATES X FETA X ROSEMARY",
+    "price": 18,
+    "in_stock": true
+   },
+   {
+    "id": 9251,
+    "label": "TOMATO X THYME X SUMMAC",
+    "value": "TOMATO X THYME X SUMMAC",
+    "price": 18,
+    "in_stock": true
+   }
+  ],
+  "attribute": {
+   "name": "FLAVOR",
+   "key": "attribute_flavor"
+  }
+ },
+ {
+  "id": 187,
+  "name": "EID BREAD",
+  "slug": "eid-bread",
+  "permalink": "https://threebyeva.com/shop/evas-bakery/eid-bread/",
+  "type": "simple",
+  "price": 38,
+  "regular": 38,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "EVA'S BAKERY",
+  "category_slug": "evas-bakery",
+  "short": "Step into the heart of our heritage with our Eid Bread—a treasured recipe that has woven its way through the fabric of our family for generations. This aromatic bread, infused with a blend of traditional spices passed down from our ancestors, is a living testament to the flavors that define our cultural identity.",
+  "description": "Step into the heart of our heritage with our Eid Bread—a treasured recipe that has woven its way through the fabric of our family for generations. This aromatic bread, infused with a blend of traditional spices passed down from our ancestors, is a living testament to the flavors that define our cultural identity. A versatile companion to both sweet and savory indulgences, our Eid Bread beckons you to celebrate the rich heritage of our culinary traditions. Whether paired with the sweetness of honey and dried fruits or as a savory side to traditional dishes, each bite is a harmonious blend of spices that evoke the spirit of festivity and togetherness. Immerse yourself in the warmth of our Eid Bread, where heritage and spices come together to create a culinary experience that transcends time—a taste of tradition, shared with love and passed down through the generations.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/EID-BREAD-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/EID-BREAD-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/EID-BREAD-4.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/EID-BREAD-.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 4646,
+  "name": "Dried Lemon",
+  "slug": "dried-lemon",
+  "permalink": "https://threebyeva.com/shop/dry-pantry/dried-lemon/",
+  "type": "simple",
+  "price": 50,
+  "regular": 50,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "DRY PANTRY",
+  "category_slug": "dry-pantry",
+  "short": "Introducing our Dried Lemon, a pantry essential that packs a punch of intense citrus flavor into your culinary repertoire. These zesty, sun-dried lemons are a powerhouse of tanginess, perfect for infusing a burst of Mediterranean brightness into your dishes.",
+  "description": "Introducing our Dried Lemon, a pantry essential that packs a punch of intense citrus flavor into your culinary repertoire. These zesty, sun-dried lemons are a powerhouse of tanginess, perfect for infusing a burst of Mediterranean brightness into your dishes. Grind them for a lively seasoning or steep them for a refreshing citrusy twist to your beverages. Elevate your pantry with the bold versatility of our Dried Lemon, adding a layer of vibrant zest to your culinary creations.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2019/01/DRIED-LEMON-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2019/01/DRIED-LEMON.jpg",
+   "https://threebyeva.com/wp-content/uploads/2019/01/DRIED-LEMON-2.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 4637,
+  "name": "DATES MA’MOUL",
+  "slug": "dates-mamoul",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/dates-mamoul/",
+  "type": "simple",
+  "price": 200,
+  "regular": 200,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Embark on a journey through time with our Dates Ma’moul—a cherished creation that carries the legacy of our grandmother’s treasured recipe. Each piece is a testament to the art of slow, loving craftsmanship, as skilled hands meticulously shape and mold the semolina dough to cradle the luscious filling of hand-pitted dates.",
+  "description": "Embark on a journey through time with our Dates Ma’moul—a cherished creation that carries the legacy of our grandmother’s treasured recipe. Each piece is a testament to the art of slow, loving craftsmanship, as skilled hands meticulously shape and mold the semolina dough to cradle the luscious filling of hand-pitted dates. The absence of added sugar allows the natural sweetness of the dates to shine, creating a guilt-free indulgence that captures the authenticity of our heritage. These handcrafted delights, adorned with intricate imprints, invite you to experience the true essence of our cultural roots—a taste of tradition, made with love and passed down through generations.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/DATES-MAMOUL-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/DATES-MAMOUL-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/DATES-MAMOUL.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 195,
+  "name": "Mini DATES KA’AK",
+  "slug": "dates-kaak",
+  "permalink": "https://threebyeva.com/shop/homemade-mamoul/dates-kaak/",
+  "type": "simple",
+  "price": 160,
+  "regular": 160,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "HOMEMADE MA'MOUL",
+  "category_slug": "homemade-mamoul",
+  "short": "Delight in the timeless allure of Dates Ka’k—a delectable treat that invites you to experience the heart of our culinary heritage. Handcrafted with devotion, these golden pastries encapsulate the natural sweetness of dates, encased in a delicate shell of perfection.",
+  "description": "Delight in the timeless allure of Dates Ka’k—a delectable treat that invites you to experience the heart of our culinary heritage. Handcrafted with devotion, these golden pastries encapsulate the natural sweetness of dates, encased in a delicate shell of perfection. With every bite, savor the rich blend of tradition and indulgence, as the crumbly ka’k unfolds the cherished flavors of our cultural legacy. Whether paired with a cup of tea or savored on its own, Dates Ka’k is a celebration of authenticity, offering a taste of tradition that transcends time.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2024/01/DATES-KAAK.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/DATES-KAAK-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2024/01/DATES-KAAK-3.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ },
+ {
+  "id": 190,
+  "name": "Dried Orange",
+  "slug": "dried-orange",
+  "permalink": "https://threebyeva.com/shop/dry-pantry/dried-orange/",
+  "type": "simple",
+  "price": 50,
+  "regular": 50,
+  "on_sale": false,
+  "in_stock": true,
+  "purchasable": true,
+  "category": "DRY PANTRY",
+  "category_slug": "dry-pantry",
+  "short": "Unveil the sun-soaked essence of our Dried Orange, a tantalizing addition to your pantry that captures the warmth of citrusy radiance. These vibrant slices, carefully dried to preserve their natural sweetness, bring a burst of Mediterranean sunshine to your recipes.",
+  "description": "Unveil the sun-soaked essence of our Dried Orange, a tantalizing addition to your pantry that captures the warmth of citrusy radiance. These vibrant slices, carefully dried to preserve their natural sweetness, bring a burst of Mediterranean sunshine to your recipes. Elevate your cooking with a twist—infuse them into teas, simmer in stews, or adorn desserts with a hint of citrus flair. Let our Dried Orange be your secret ingredient, transforming ordinary dishes into extraordinary culinary delights with a touch of zest and sophistication.",
+  "images": [
+   "https://threebyeva.com/wp-content/uploads/2019/01/DRIED-ORANGE-3.jpg",
+   "https://threebyeva.com/wp-content/uploads/2019/01/DRIED-ORANGE-2.jpg",
+   "https://threebyeva.com/wp-content/uploads/2019/01/DRIED-ORANGE.jpg"
+  ],
+  "variations": [],
+  "attribute": null
+ }
+]
