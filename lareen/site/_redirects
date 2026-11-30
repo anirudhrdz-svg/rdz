@@ -1,0 +1,21 @@
+# Netlify / Cloudflare Pages syntax. The legacy contact handler stays on the origin:
+# /lareensweets/contactformprocess.php must keep working.
+/lareensweets  /  301
+/lareensweets/  /  301
+/lareensweets/index.html  /  301
+/lareensweets/index.htm  /  301
+/lareensweets/About.htm  /our-story/  301
+/lareensweets/Contact.htm  /contact/  301
+/lareensweets/sweets.htm  /collections/oriental-sweets/mawlid-sweets/  301
+/lareensweets/3d-Cakes.htm  /collections/cakes/#sculpted  301
+/lareensweets/Heart-Cakes.htm  /collections/cakes/#heart  301
+/lareensweets/Dessert-Cakes.htm  /collections/cakes/#dessert  301
+/lareensweets/Picture-Cakes.htm  /collections/cakes/#celebration  301
+/lareensweets/Shape-Cakes.htm  /collections/cakes/#celebration  301
+/lareensweets/Toys-Cakes.htm  /collections/cakes/#celebration  301
+/lareensweets/Wedding-Cakes.htm  /collections/cakes/#wedding  301
+/lareensweets/Feedback.htm  /contact/#enquiry  301
+/cakes/  /collections/cakes/  301
+/cakes  /collections/cakes/  301
+/about/  /our-story/  301
+/*  /404.html  404

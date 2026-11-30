@@ -1,0 +1,296 @@
+{
+ "hero": {
+  "source": "commons",
+  "file": "File:2018-12-20-Baklava Pistazie-1272.jpg",
+  "author": "Superbass",
+  "license": "CC BY-SA 4.0",
+  "alt": "Pistachio baklava cut open to show its layers, on dark slate",
+  "extend_left": 0.85,
+  "focus": "78% 55%",
+  "edits": "extended background",
+  "clean": 0.14
+ },
+ "hero-m": {
+  "source": "commons",
+  "file": "File:2018-12-20-Baklava Pistazie-1268.jpg",
+  "author": "Superbass",
+  "license": "CC BY-SA 4.0",
+  "alt": "A square of pistachio baklava on dark slate",
+  "crop": [
+   0.18,
+   0,
+   0.86,
+   1
+  ],
+  "focus": "50% 46%"
+ },
+ "baklava-pistachio": {
+  "source": "commons",
+  "file": "File:2018-12-20-Baklava Pistazie-1266.jpg",
+  "author": "Superbass",
+  "license": "CC BY-SA 4.0",
+  "alt": "Pistachio baklava with crushed pistachio on top",
+  "crop": [
+   0.12,
+   0,
+   0.88,
+   1
+  ]
+ },
+ "baklava-single": {
+  "source": "commons",
+  "file": "File:2018-12-20-Baklava Pistazie-1273.jpg",
+  "author": "Superbass",
+  "license": "CC BY-SA 4.0",
+  "alt": "Two pieces of pistachio baklava",
+  "crop": [
+   0.15,
+   0.05,
+   0.85,
+   0.95
+  ]
+ },
+ "closing": {
+  "source": "commons",
+  "file": "File:2018-12-20-Baklava Selection-1274.jpg",
+  "author": "Superbass",
+  "license": "CC BY-SA 4.0",
+  "alt": "A selection of baklava and pistachio rolls on slate",
+  "focus": "50% 50%"
+ },
+ "baklava-mixed": {
+  "source": "commons",
+  "file": "File:Baklava 1.jpg",
+  "author": "Challiyan",
+  "license": "CC BY-SA 4.0",
+  "alt": "A round tray of mixed baklava with a pistachio centre"
+ },
+ "baklava-tray": {
+  "source": "commons",
+  "file": "File:Baklava 2.jpg",
+  "author": "Challiyan",
+  "license": "CC BY-SA 4.0",
+  "alt": "Baklava rolls arranged ring by ring in a round tray"
+ },
+ "baklava-rows": {
+  "source": "commons",
+  "file": "File:Fıstıklı Baklava.jpg",
+  "author": "Garrett Ziegler",
+  "license": "CC BY-SA 4.0",
+  "alt": "Rows of pistachio baklava"
+ },
+ "baklava-macro": {
+  "source": "commons",
+  "file": "File:Yazdi Baqleva, with pistachio topping (cropped).jpg",
+  "author": "The.shahab",
+  "license": "CC BY-SA 4.0",
+  "alt": "Close-up of baklava layers with pistachio"
+ },
+ "baklava-shop": {
+  "source": "commons",
+  "file": "File:Baklava shop, Damascus, Syria.jpg",
+  "author": "James Gordon from Los Angeles, California, USA",
+  "license": "CC BY 2.0",
+  "alt": "Baklava with nuts on a sweet-shop tray"
+ },
+ "kunafa": {
+  "source": "commons",
+  "file": "File:Künefe 20230904.jpg",
+  "author": "Basak",
+  "license": "CC BY-SA 4.0",
+  "alt": "Kunafa with a crown of ground pistachio"
+ },
+ "kunafa-slice": {
+  "source": "commons",
+  "file": "File:Knafeh khishnah with cheese of sheep milk.jpg",
+  "author": "白と赤茶",
+  "license": "CC BY-SA 4.0",
+  "alt": "A slice of kunafa topped with pistachio"
+ },
+ "kunafa-box": {
+  "source": "commons",
+  "file": "File:Modern Kuwaiti Kunafa 10.jpg",
+  "author": "Di7ane",
+  "license": "CC BY-SA 4.0",
+  "alt": "Individual kunafa in a pink gift box on marble"
+ },
+ "kunafa-box-mixed": {
+  "source": "commons",
+  "file": "File:Modern Kuwaiti sweets (Knafeh).jpg",
+  "author": "Di7ane",
+  "license": "CC BY-SA 4.0",
+  "alt": "A gift box of kunafa and sweets on marble"
+ },
+ "heritage-street": {
+  "source": "commons",
+  "file": "File:Kunafa seller.jpg",
+  "author": "Hbegzee",
+  "license": "CC BY-SA 4.0",
+  "alt": "A kunafa maker at work, in black and white",
+  "grade": "bw"
+ },
+ "kunafa-strands": {
+  "source": "commons",
+  "file": "File:الكنافة المصريه.jpg",
+  "author": "Foua42000",
+  "license": "CC BY-SA 4.0",
+  "alt": "Kunafa strands setting on the hot plate"
+ },
+ "kunafa-pour": {
+  "source": "commons",
+  "file": "File:الكنافة 14.jpg",
+  "author": "Mohamed shokry algarnosy",
+  "license": "CC BY-SA 4.0",
+  "alt": "Kunafa batter pouring from the can"
+ },
+ "bloria": {
+  "source": "commons",
+  "file": "File:Amazing syrian sweet qadifa pistachio.jpg",
+  "author": "Ahmadfahed17",
+  "license": "CC BY-SA 4.0",
+  "alt": "Kunafa strands wrapped around pistachio"
+ },
+ "basbousa": {
+  "source": "commons",
+  "file": "File:بسبوسة.JPG",
+  "author": "Ovva olfa",
+  "license": "CC BY-SA 4.0",
+  "alt": "Basbousa decorated with almonds"
+ },
+ "basbousa-nuts": {
+  "source": "commons",
+  "file": "File:Basboosa.jpg",
+  "author": "stu_spivack",
+  "license": "CC BY-SA 2.0",
+  "alt": "Squares of basbousa with nuts"
+ },
+ "basbousa-macro": {
+  "source": "commons",
+  "file": "File:Basbousa2.JPG",
+  "author": "Aldousari",
+  "license": "CC BY-SA 3.0",
+  "alt": "Close-up of syrup-soaked basbousa"
+ },
+ "maamoul": {
+  "source": "commons",
+  "file": "File:Ma'amoul Filled with Dates and Nuts.jpg",
+  "author": "روتانا",
+  "license": "CC BY 4.0",
+  "alt": "Ma’amoul filled with dates and nuts"
+ },
+ "maamoul-dish": {
+  "source": "commons",
+  "file": "File:كعك ومعمول.jpg",
+  "author": "Fjmustak",
+  "license": "CC BY-SA 4.0",
+  "alt": "Ka’ak and ma’amoul for Eid"
+ },
+ "maamoul-macro": {
+  "source": "commons",
+  "file": "File:معمول.jpg",
+  "author": "Ali Abu Ras",
+  "license": "CC BY-SA 4.0",
+  "alt": "Close-up of ma’amoul dusted with sugar"
+ },
+ "maamoul-hands": {
+  "source": "commons",
+  "file": "File:Traditional eid kahk making.jpg",
+  "author": "Hbegzee",
+  "license": "CC BY-SA 4.0",
+  "alt": "Hands shaping Eid biscuits on a tray"
+ },
+ "nests": {
+  "source": "commons",
+  "file": "File:Birds Nest.jpg",
+  "author": "Hani Arif",
+  "license": "CC BY 2.0",
+  "alt": "Pastry nests filled with pistachio"
+ },
+ "oriental-tray": {
+  "source": "commons",
+  "file": "File:Kadayıf Taksim (2).JPG",
+  "author": "Benreis",
+  "license": "CC BY-SA 4.0",
+  "alt": "A tray of pistachio kunafa rolls and sweets"
+ },
+ "honey-cake": {
+  "source": "commons",
+  "file": "File:Medovnik Pravčická brána.jpg",
+  "author": "Benreis",
+  "license": "CC BY-SA 4.0",
+  "alt": "A slice of layered honey cake"
+ },
+ "chocolates": {
+  "source": "commons",
+  "file": "File:Lauenstein chocolate pralines.jpg",
+  "author": "JIP",
+  "license": "CC BY-SA 4.0",
+  "alt": "A box of assorted chocolates"
+ },
+ "chocolates-rows": {
+  "source": "commons",
+  "file": "File:013 Austrian chocolates in Vienna - assorted fancy chocolate pralines.jpg",
+  "author": "Marek Ślusarczyk (Tupungato) Photo portfolio",
+  "license": "CC BY 3.0",
+  "alt": "Rows of assorted chocolates"
+ },
+ "pistachio-sprinkle": {
+  "source": "commons",
+  "file": "File:Pistachio.jpg",
+  "author": "Kobi Schutz",
+  "license": "CC BY-SA 3.0",
+  "alt": "Pistachios"
+ },
+ "syrup": {
+  "source": "commons",
+  "file": "File:Qatayef with honey JO.jpg",
+  "author": "Freedom's Falcon",
+  "license": "CC BY-SA 4.0",
+  "alt": "Honey syrup poured over pastries"
+ },
+ "story-hero": {
+  "source": "commons",
+  "file": "File:Turkish baklava in a bakery in Taksim, Istanbul.jpg",
+  "author": "Benreis",
+  "license": "CC BY-SA 4.0",
+  "alt": "Trays of baklava in a sweet shop"
+ },
+ "own-mawlid-boxes": {
+  "source": "lareen",
+  "path": "img/sweets/3.jpg",
+  "alt": "Boxes of Mawlid sweets on display at LaReen Sweets"
+ },
+ "own-shop": {
+  "source": "lareen",
+  "path": "img/sweets/4.jpg",
+  "alt": "Sweet boxes at the LaReen Sweets shop in Sharjah"
+ },
+ "croissants": {
+  "source": "commons",
+  "file": "File:Croissants at Candolim, Goa.jpg",
+  "author": "Fredericknoronha",
+  "license": "CC BY-SA 4.0",
+  "alt": "Golden croissants"
+ },
+ "ghorayeba": {
+  "source": "commons",
+  "file": "File:Kurabiye yuvarlak.JPG",
+  "author": "Vikiçizer",
+  "license": "CC BY-SA 4.0",
+  "alt": "Round butter biscuits"
+ },
+ "petits-fours": {
+  "source": "commons",
+  "file": "File:Petits fours B.jpg",
+  "author": "Wouter Hagens",
+  "license": "CC BY-SA 3.0",
+  "alt": "A tray of petits fours"
+ },
+ "crescents": {
+  "source": "commons",
+  "file": "File:Coine di gazele1.jpg",
+  "author": "Lucyin",
+  "license": "CC BY-SA 4.0",
+  "alt": "Crescent pastries filled with nut paste"
+ }
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /order/
+Disallow: /search/
+
+Sitemap: https://lareensweets.com/sitemap.xml
