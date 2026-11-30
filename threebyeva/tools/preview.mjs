@@ -87,6 +87,8 @@ for (const file of files) {
 
   // 5. The root page is published as an Artifact fragment: no document wrapper of its own.
   if (rel === "index.html") {
+    // Gallery and link-preview thumbnail (thumb.jpg sits beside the page).
+    h = h.replace(/<title>[^<]*<\/title>/, "<title>Three by Eva Redesign</title>\n<link rel=\"artifact-thumbnail\" href=\"thumb.jpg\">");
     h = h.replace(/<!doctype html>\s*<html[^>]*>\s*<head>/i, "").replace(/<meta charset="utf-8">\s*/, "").replace(/<meta name="viewport"[^>]*>\s*/, "")
       .replace(/<\/head>\s*<body class="([^"]*)">/, (m, c) => `<script>document.body.className=${JSON.stringify(c)};</script>`)
       .replace(/<\/body>\s*<\/html>\s*$/, "");
