@@ -221,8 +221,9 @@ ${preload}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [BUSINESS, { "@type": "WebSite", "@id": abs("/#site"), url: abs("/"), name: site.name, potentialAction: { "@type": "SearchAction", target: abs("/search/?q={q}"), "query-input": "required name=q" } }, ...jsonld] }).replace(/</g, "\\u003c")}</script>
 ${site.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.ga4}');</script>` : ""}
 <script defer src="/assets/js/main.js?v=${V}"></script>
+<style>:root{--pattern:${PATTERN.replace(/"/g, "'")}}</style>
 </head>
-<body class="${hero ? "has-hero" : ""}" style="--pattern:${PATTERN.replace(/"/g, "'")}">
+<body class="${hero ? "has-hero" : ""}">
 ${MARK_SYMBOL}
 ${header(p)}
 <main id="main">

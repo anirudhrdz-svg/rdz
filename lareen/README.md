@@ -123,3 +123,7 @@ baklava, kunafa, basbousa or biscuits. So:
   per breakpoint. No frameworks; one CSS file and one ~15 KB script.
 * Keyboard: skip link, focus styles, Escape closes bag/search/menu, arrow keys move between occasions, `/` or ⌘K opens
   search. All motion is disabled under `prefers-reduced-motion`.
+
+## Design preview
+
+`node tools/preview.mjs <dir>` writes a shareable copy labelled as a design concept: noindex, real phone/fax/email replaced with placeholders, sending orders and messages switched off, relative links so it can be hosted anywhere.

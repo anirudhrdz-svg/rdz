@@ -2,6 +2,11 @@
 (() => {
   const d = document, root = d.documentElement, body = d.body;
   const CFG = window.LAREEN || {};
+  // Site-root links work both on the live domain ("/") and in a relative preview copy.
+  const BASE = CFG.base || "/", IDX = CFG.idx || "";
+  const link = (u) => { const [p, h] = String(u).split("#"); const q = p.replace(/^\//, ""); return BASE + q + (IDX && (q === "" || q.endsWith("/")) ? IDX : "") + (h ? "#" + h : ""); };
+  const asset = (u) => (u && u.startsWith("/") ? new URL(BASE + u.slice(1), location.href).href : u);
+  const onPage = (name) => location.pathname.includes(`/${name}/`) || location.pathname.endsWith(`/${name}`);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, c = d) => c.querySelector(s);
   const $$ = (s, c = d) => [...c.querySelectorAll(s)];
@@ -231,7 +236,7 @@
     $$("[data-bag-items]").forEach((box) => {
       box.innerHTML = bag.length
         ? bag.map((l, i) => lineHTML(l, i, box.dataset.bagItems !== "readonly")).join("")
-        : `<div class="bag__empty"><p>Your order is waiting for its first sweet.</p><a class="link" href="/collections/">Explore the collection</a></div>`;
+        : `<div class="bag__empty"><p>Your order is waiting for its first sweet.</p><a class="link" href="${link("/collections/")}">Explore the collection</a></div>`;
     });
     $$("[data-bag-has]").forEach((el) => (el.hidden = !bag.length));
     $$("[data-bag-none]").forEach((el) => (el.hidden = !!bag.length));
@@ -261,7 +266,7 @@
     if (open) setTimeout(() => $(".bag__head button", bagEl)?.focus(), 50); else lastFocus && lastFocus.focus && lastFocus.focus();
   };
   if (bagEl) bagEl.setAttribute("inert", "");
-  $$("[data-open-bag]").forEach((b) => b.addEventListener("click", (e) => { if (location.pathname.startsWith("/order")) return; e.preventDefault(); openBag(true); }));
+  $$("[data-open-bag]").forEach((b) => b.addEventListener("click", (e) => { if (onPage("order")) return; e.preventDefault(); openBag(true); }));
   $$("[data-close-bag]").forEach((b) => b.addEventListener("click", () => openBag(false)));
   scrim && scrim.addEventListener("click", () => { openBag(false); });
   d.addEventListener("keydown", (e) => { if (e.key === "Escape") { openBag(false); closeSearch(); if (root.classList.contains("menu-open")) setMenu(false); } });
@@ -276,7 +281,7 @@
     const opt = f.querySelector('[name="option"]:checked')?.value || p.options?.[0]?.label || "";
     const qty = Math.max(1, Math.min(99, parseInt(f.querySelector('[name="quantity"]')?.value, 10) || 1));
     const o = (p.options || []).find((x) => x.label === opt);
-    add({ id: p.id, name: p.name, option: opt, qty, price: o && typeof o.price === "number" ? o.price : null, img: p.img, url: p.url, cutout: p.cutout });
+    add({ id: p.id, name: p.name, option: opt, qty, price: o && typeof o.price === "number" ? o.price : null, img: asset(p.img), url: p.url, cutout: p.cutout });
   });
   d.addEventListener("click", (e) => {
     const b = e.target.closest("[data-quick-add]");
@@ -284,7 +289,7 @@
     const p = CATALOG[b.dataset.quickAdd];
     if (!p) return;
     const o = p.options?.[0];
-    add({ id: p.id, name: p.name, option: b.dataset.option || o?.label || "", price: o && typeof o.price === "number" ? o.price : null, img: p.img, url: p.url, cutout: p.cutout, note: b.dataset.note || "" });
+    add({ id: p.id, name: p.name, option: b.dataset.option || o?.label || "", price: o && typeof o.price === "number" ? o.price : null, img: asset(p.img), url: p.url, cutout: p.cutout, note: b.dataset.note || "" });
   });
   // quantity steppers in product forms
   d.addEventListener("click", (e) => {
@@ -303,7 +308,7 @@
     toastEl.classList.add("is-on");
     clearTimeout(tT); tT = setTimeout(() => toastEl.classList.remove("is-on"), 4200);
   }
-  toastEl && $("button", toastEl).addEventListener("click", () => { toastEl.classList.remove("is-on"); if (location.pathname.startsWith("/order")) return; openBag(true); });
+  toastEl && $("button", toastEl).addEventListener("click", () => { toastEl.classList.remove("is-on"); if (onPage("order")) return; openBag(true); });
 
   /* ---------- order page: send via WhatsApp / email / phone ---------------- */
   const orderForm = $("form[data-order]");
@@ -384,7 +389,7 @@
   /* ---------- search -------------------------------------------------------- */
   const search = $("#search"), sInput = search && $("input", search), sOut = search && $(".search__results", search);
   let INDEX = null;
-  const loadIndex = async () => { if (INDEX) return INDEX; try { INDEX = await (await fetch("/search-index.json")).json(); } catch { INDEX = []; } return INDEX; };
+  const loadIndex = async () => { if (INDEX) return INDEX; try { INDEX = await (await fetch(asset("/search-index.json"))).json(); } catch { INDEX = []; } return INDEX; };
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ’'`]/g, "").replace(/[^a-z0-9؀-ۿ ]+/g, " ");
   function openSearch() {
     if (!search) return;
@@ -405,7 +410,7 @@
       return [s, it];
     }).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, 12);
     sOut.innerHTML = hits.length
-      ? hits.map(([, it]) => `<a href="${it.u}">${it.i ? `<img src="${it.i}" alt="" loading="lazy"${it.c ? ' style="object-fit:contain"' : ""}>` : "<span></span>"}<span><b>${esc(it.t)}</b><small>${esc(it.s || "")}</small></span>${it.ar ? `<span class="ar">${esc(it.ar)}</span>` : "<span></span>"}</a>`).join("")
+      ? hits.map(([, it]) => `<a href="${link(it.u)}">${it.i ? `<img src="${asset(it.i)}" alt="" loading="lazy"${it.c ? ' style="object-fit:contain"' : ""}>` : "<span></span>"}<span><b>${esc(it.t)}</b><small>${esc(it.s || "")}</small></span>${it.ar ? `<span class="ar">${esc(it.ar)}</span>` : "<span></span>"}</a>`).join("")
       : `<p class="muted">Nothing found for “${esc(q)}”. Try “baklava”, “wedding” or a cake number like “LS 600” — or <a class="link" href="/contact/">ask us</a>.</p>`;
     track("search", { search_term: q });
   }
@@ -417,7 +422,7 @@
     $$("[data-suggest]", search).forEach((b) => b.addEventListener("click", () => { sInput.value = b.textContent; runSearch(b.textContent); sInput.focus(); }));
     d.addEventListener("keydown", (e) => { if ((e.key === "/" && !/input|textarea|select/i.test(d.activeElement.tagName)) || ((e.metaKey || e.ctrlKey) && e.key === "k")) { e.preventDefault(); openSearch(); } });
     const q = new URLSearchParams(location.search).get("q");
-    if (location.pathname.startsWith("/search") && q) { openSearch(); sInput.value = q; runSearch(q); }
+    if (onPage("search") && q) { openSearch(); sInput.value = q; runSearch(q); }
   }
 
   /* ---------- CTA tracking --------------------------------------------------- */
