@@ -1,0 +1,58 @@
+# Builds the Three by Eva front end from the WordPress dashboard.
+#
+# Runs when WordPress reports a change (Three Headless plugin → "Start a GitHub
+# Actions build"), when the front-end code changes, or by hand. Content comes
+# from the WP_URL repository variable; without it, the bundled content is used.
+#
+# Deployment is off until you choose a host: set the repository variable
+# DEPLOY_PAGES to "true" to publish to GitHub Pages, or replace the deploy job
+# with your host's action (Netlify, Cloudflare Pages, Hostinger, ...).
+name: Three by Eva — build
+
+on:
+  repository_dispatch:
+    types: [wp-content-updated]
+  workflow_dispatch:
+  push:
+    paths:
+      - "threebyeva/**"
+      - ".github/workflows/threebyeva-build.yml"
+
+concurrency:
+  group: threebyeva-build
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build from WordPress
+        working-directory: threebyeva
+        env:
+          WP_URL: ${{ vars.WP_URL }}
+          STORE_URL: ${{ vars.STORE_URL }}
+        run: node build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: threebyeva/site
+
+  deploy:
+    if: vars.DEPLOY_PAGES == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

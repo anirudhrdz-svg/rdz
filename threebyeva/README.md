@@ -53,6 +53,69 @@ add a key to `EDITORIAL` in `tools/images.py`, run it, and reference the key in 
    `/contact/`, `/shop/`, the six category URLs (`/evas-bakery/` …) and every product permalink (`/shop/<category>/<product>/`).
 4. New URLs: `/menu/`, `/gatherings/`.
 
+## Headless WordPress: the dashboard
+
+WordPress is the dashboard; this folder is the front end. Editors work in **WordPress → Three by Eva**;
+the HTML site is rebuilt from it automatically, and prices and stock refresh live from WooCommerce.
+
+```
+ WordPress (dashboard)                          Front end (static HTML)
+ ┌──────────────────────────────┐   feed       ┌──────────────────────────────┐
+ │ Three Headless plugin        │ ───────────▶ │ build.mjs → site/            │
+ │  dishes · classes · locations│ /wp-json/    │  pages, SEO, images          │
+ │  founders · journal · hero   │ three/v1/site│                              │
+ │  settings & page copy        │              │ main.js (in the browser)     │
+ │ WooCommerce products         │ ───────────▶ │  live prices & stock         │
+ │ Amelia bookings, checkout    │ Store API    │  cart → WooCommerce checkout │
+ └──────────────┬───────────────┘              └──────────────▲───────────────┘
+                │ on save: build hook / GitHub dispatch (debounced 60 s) │
+                └────────────────────────────────────────────────────────┘
+```
+
+### What editors can change
+
+| In WordPress | Shows on |
+|---|---|
+| **Dishes** (Time Out Market items with price and section; villa signature dishes with subtitle and photo) | Menu, homepage menu chapter, restaurant page |
+| **Menu sections** (name, introduction line, order, photo) | Menu tabs and chapters |
+| **Classes** (masterclasses, kids classes, past editions; booking links, “what you’ll learn”, gallery) | Masterclass page, homepage |
+| **Locations** (address, hours, map, reservation link) | Visit blocks, contact, structured data |
+| **Founders** (portrait, candid photo, role, biography) | Our story, homepage |
+| **Journal** (press and moments) | Journal page, homepage |
+| **Site settings** (store mode, contacts and WhatsApp numbers, hero slides with phone crops and focal points, page copy, analytics IDs, front-end address, rebuild hook) | Everywhere |
+| **WooCommerce products** (existing store) | Store, product pages; price and stock also live |
+
+Decorative editorial photos inside a few homepage chapters remain in code (`build.mjs`); everything listed above is editable.
+
+### Set it up
+
+1. **Install the plugin.** Zip `wordpress/three-headless/` and upload it under *Plugins → Add New → Upload*, then activate.
+   It needs no other plugins.
+2. **Fill the dashboard** with today’s content and photos (run once; safe to repeat):
+   create an application password under *Users → Profile*, then
+   ```bash
+   WP_URL=https://threebyeva.com WP_USER=<user> WP_APP_PASSWORD="xxxx xxxx xxxx" node tools/seed-wp.mjs
+   ```
+3. **Point the build at WordPress.** `WP_URL=https://threebyeva.com node build.mjs` (set `STORE_URL` too if WooCommerce
+   lives elsewhere). In GitHub, add the repository variable `WP_URL`; `.github/workflows/threebyeva-build.yml` uses it.
+   If WordPress can’t be reached, the build falls back to the bundled content instead of failing.
+4. **Switch on automatic rebuilds** in *Three by Eva → Site settings → Front end*:
+   - *Call a build hook* — paste the hook URL from Netlify, Cloudflare Pages or Vercel; or
+   - *Start a GitHub Actions build* — enter `owner/repo` and add a fine-grained token with *Contents: read & write* on that
+     repository to `wp-config.php`: `define( 'THREE_HEADLESS_GITHUB_TOKEN', '…' );`
+   Saves within a minute are combined into one rebuild. *Three by Eva → Overview* shows the last rebuild and has a
+   *Rebuild the website now* button.
+5. **Decide where visitors land.** Set *Front-end address*. Ticking *Send visitors to the front end* redirects public
+   WordPress pages there, while cart, checkout, accounts, class booking and legal pages stay on WordPress.
+
+### Tested
+
+Against a local WordPress 6.4 install: plugin activation, seeding (twice, no duplicates), the feed, editing through the
+admin forms, a build from WordPress that picked up an edited price and hero caption, the debounced build hook (two saves →
+one call), live price and stock refresh in the browser (including *Sold out*), and a build reading the live WooCommerce
+Store API (44 products). WooCommerce itself was not installed locally, so the plugin’s product-save trigger was not
+exercised.
+
 ## SEO & performance
 
 * Semantic HTML, one `h1` per page, canonical URLs, Open Graph, `sitemap.xml`, `robots.txt`.

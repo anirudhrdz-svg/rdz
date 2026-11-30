@@ -228,7 +228,7 @@
       const v = selected();
       if (priceEl) priceEl.innerHTML = v ? `${fmt(v.price)}<small>AED</small>` : p.priceHtml;
       const btn = $("button[type='submit']", form);
-      if (btn) btn.disabled = !!(p.variations.length && !v);
+      if (btn) btn.disabled = !!(p.variations.length && !v) || p.inStock === false;
     };
     form.addEventListener("change", refresh);
     $$(".qty button", form).forEach((b) => b.addEventListener("click", () => {
@@ -252,6 +252,48 @@
     refresh();
   };
   $$("form[data-buy]").forEach(wireBuy);
+
+  /* ---------- Live prices & stock from WooCommerce ----------------------- */
+  // Pages are built from WordPress; prices and stock are refreshed from the
+  // Store API as the page loads, so dashboard changes show without a rebuild.
+  const ids = Object.keys(catalog);
+  if (config.liveStore && ids.length && "fetch" in window) {
+    const unitPrice = (pr) => (pr && pr.price ? Number(pr.price) / 10 ** (pr.currency_minor_unit || 0) : null);
+    fetch(`${config.liveStore}/wp-json/wc/store/v1/products?include=${ids.join(",")}&per_page=100`, { credentials: "omit" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((list) => {
+        list.forEach((x) => {
+          const p = catalog[x.id];
+          if (!p) return;
+          const range = x.prices && x.prices.price_range;
+          const min = range ? Number(range.min_amount) / 10 ** (x.prices.currency_minor_unit || 0) : unitPrice(x.prices);
+          if (min != null && !Number.isNaN(min)) {
+            p.price = min;
+            p.priceHtml = (p.variesInPrice ? '<span class="muted small">From </span>' : "") + `${fmt(min)}<small>AED</small>`;
+          }
+          p.inStock = !!x.is_in_stock;
+          $$(`.product-card [data-product="${x.id}"]`).forEach((b) => {
+            const card = b.closest(".product-card");
+            const price = $(".price", card);
+            if (price) price.innerHTML = p.priceHtml;
+            card.dataset.price = p.price;
+            card.classList.toggle("is-sold-out", !p.inStock);
+            if (!p.inStock && !$(".badge", card)) $(".product-card__media", card)?.insertAdjacentHTML("beforeend", '<span class="badge">Sold out</span>');
+          });
+          $$(`form[data-buy][data-product="${x.id}"]`).forEach((form) => {
+            if (!$("input[name='variation']:checked", form)) {
+              const priceEl = $("[data-price]", form.closest("[data-buy-scope]") || form);
+              if (priceEl) priceEl.innerHTML = p.priceHtml;
+            }
+            if (!p.inStock) {
+              const btn = $("button[type='submit']", form);
+              if (btn) { btn.disabled = true; btn.textContent = "Sold out"; }
+            }
+          });
+        });
+      })
+      .catch(() => { /* Keep the built prices if the store can't be reached. */ });
+  }
 
   /* ---------- Quick view ------------------------------------------------- */
   const qv = $("#quick-view");
