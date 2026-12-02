@@ -41,17 +41,127 @@ add a key to `EDITORIAL` in `tools/images.py`, run it, and reference the key in 
 | Tracking | GA4 `G-DD0W159674`, Meta Pixel `1321015656049803` (PixelYourSite) | Hooks built in (`dataLayer`, `gtag`, `fbq` events for CTAs, add-to-cart, leads). IDs are left empty in `data/content.mjs` so previews don’t pollute production data — **set both before launch** |
 | Forms | Contact details only | Catering and contact enquiry forms compose a WhatsApp or email message to the correct team; nothing is stored, no backend needed |
 
-## Deployment
+## Deployment: everything on Hostinger
 
-1. Serve `site/` at the domain root (Netlify, Cloudflare Pages, Vercel, or nginx).
-2. Route these paths to the existing WordPress origin (they must keep working exactly as today):
-   `/cart/*`, `/checkout/*`, `/my-account/*`, `/customer-dashboard/*`, `/wp-*`, `/the-masterclass-edition/*/` (class booking sub-pages),
-   `/cookie-policy/`, `/legal-notices/`.
-   If WordPress moves to a sub-domain, change `site.commerceOrigin` in `data/content.mjs` and rebuild.
-3. `site/_redirects` (Netlify syntax) handles retired URLs (`/blog/`, `/coming-soon/`, past masterclass pages).
-   All other existing URLs are preserved one-for-one: `/our-story/`, `/restaurant/`, `/time-out-market/`, `/keanus/`, `/press/`,
-   `/contact/`, `/shop/`, the six category URLs (`/evas-bakery/` …) and every product permalink (`/shop/<category>/<product>/`).
-4. New URLs: `/menu/`, `/gatherings/`.
+```
+GitHub ──(Actions build)──▶ branch hostinger-deploy ──(Hostinger Git auto-deploy)──▶ threebyeva.com       static front end
+                                                                                     shop.threebyeva.com  WordPress: dashboard,
+WordPress “save” ──(GitHub dispatch)──▶ GitHub Actions rebuild ──▶ …                                      checkout, bookings
+```
+
+| Address | What it is | Hostinger website |
+|---|---|---|
+| `threebyeva.com` | This static front end (the built `site/` folder, with its `.htaccess`) | Website 1: plain website, Git auto-deploy |
+| `shop.threebyeva.com` | WordPress + WooCommerce + Amelia, with the Three Headless plugin | Website 2: WordPress |
+
+The generated `.htaccess` (tested on Apache, which LiteSpeed follows) forces HTTPS without `www`, sends `/cart`, `/checkout`,
+`/my-account`, `/wp-admin`, `/wp-login.php`, `/wp-json`, the class-booking pages and the legal pages to `shop.threebyeva.com`,
+redirects retired URLs, serves the branded 404, and sets caching (HTML always fresh, CSS/JS one year with a version tag,
+images 30 days), compression and security headers. Every other existing URL is preserved one-for-one, including all product
+permalinks (`/shop/<category>/<product>/`). `_redirects` is also generated for Netlify/Cloudflare-style hosts.
+
+### Step by step (about an hour, plus DNS time)
+
+**A. Move WordPress to `shop.threebyeva.com`**
+1. In hPanel, add a website for `shop.threebyeva.com` and use **Migrate website** to copy the current WordPress (SiteGround)
+   into it, or install fresh and import. Do this at a quiet hour: orders placed during the move can be lost.
+2. In WordPress → *Settings → General*, both addresses must read `https://shop.threebyeva.com` (the migration tool usually does
+   this). Then *Settings → Permalinks → Save* once.
+3. In **LiteSpeed Cache**, keep *Cache REST API* **off** (the default), so builds and live prices always get fresh data.
+4. Replace WordPress's visitor-triggered cron with a real one, so rebuilds fire even when nobody browses WordPress:
+   - `wp-config.php`: `define( 'DISABLE_WP_CRON', true );`
+   - hPanel → *Advanced → Cron Jobs*, every minute: `wget -q -O - https://shop.threebyeva.com/wp-cron.php >/dev/null 2>&1`
+5. Check from your phone on mobile data that `https://shop.threebyeva.com/wp-json/three/v1/site` opens (no firewall or bot check).
+
+**B. Install the dashboard plugin** (see *Set it up* below): install Three Headless, run the seed script against
+`https://shop.threebyeva.com`, then in *Three by Eva → Site settings*:
+- *WooCommerce address*: `https://shop.threebyeva.com`
+- *Front-end address*: `https://threebyeva.com`
+- *Rebuild the front end*: **Start a GitHub Actions build**, repository `anirudhrdz-svg/rdz`, and in `wp-config.php`
+  `define( 'THREE_HEADLESS_GITHUB_TOKEN', '…' );` (a fine-grained token with *Contents: read & write* on that repository).
+- Tick *Send visitors to the front end* once the front end is live.
+
+**C. GitHub**
+1. *Settings → Secrets and variables → Actions → Variables*: add `WP_URL` = `https://shop.threebyeva.com`.
+2. Merge to the default branch (or run the workflow by hand). The *Three by Eva — build & deploy* workflow builds the site
+   and pushes it to the `hostinger-deploy` branch.
+
+**D. Front end on Hostinger**
+1. hPanel → add a website for `threebyeva.com` as a plain (non-WordPress) site, then *Advanced → Git*.
+2. Repository `https://github.com/anirudhrdz-svg/rdz.git`, branch **`hostinger-deploy`**, install path empty (`public_html`).
+   For a private repository, add the SSH key Hostinger shows under *GitHub → Settings → Deploy keys* and use the SSH address.
+3. Turn on **Auto deployment** and add the webhook URL Hostinger gives you under *GitHub → Settings → Webhooks*
+   (content type `application/json`, just the push event). Each publish to `hostinger-deploy` now goes live automatically.
+
+**E. DNS** (in Hostinger's DNS zone): point `threebyeva.com` and `www` at website 1 and `shop` at website 2; Hostinger issues
+free SSL for both. Keep the old SiteGround site running until both addresses show the new setup.
+
+**After that:** editors change content in WordPress → about a minute later GitHub rebuilds → Hostinger deploys. Prices and stock
+also refresh live in the browser. A rollback is a re-run of an earlier workflow, or redeploying an earlier commit of
+`hostinger-deploy` in hPanel.
+
+## Headless WordPress: the dashboard
+
+WordPress is the dashboard; this folder is the front end. Editors work in **WordPress → Three by Eva**;
+the HTML site is rebuilt from it automatically, and prices and stock refresh live from WooCommerce.
+
+```
+ WordPress (dashboard)                          Front end (static HTML)
+ ┌──────────────────────────────┐   feed       ┌──────────────────────────────┐
+ │ Three Headless plugin        │ ───────────▶ │ build.mjs → site/            │
+ │  dishes · classes · locations│ /wp-json/    │  pages, SEO, images          │
+ │  founders · journal · hero   │ three/v1/site│                              │
+ │  settings & page copy        │              │ main.js (in the browser)     │
+ │ WooCommerce products         │ ───────────▶ │  live prices & stock         │
+ │ Amelia bookings, checkout    │ Store API    │  cart → WooCommerce checkout │
+ └──────────────┬───────────────┘              └──────────────▲───────────────┘
+                │ on save: build hook / GitHub dispatch (debounced 60 s) │
+                └────────────────────────────────────────────────────────┘
+```
+
+### What editors can change
+
+| In WordPress | Shows on |
+|---|---|
+| **Dishes** (Time Out Market items with price and section; villa signature dishes with subtitle and photo) | Menu, homepage menu chapter, restaurant page |
+| **Menu sections** (name, introduction line, order, photo) | Menu tabs and chapters |
+| **Classes** (masterclasses, kids classes, past editions; booking links, “what you’ll learn”, gallery) | Masterclass page, homepage |
+| **Locations** (address, hours, map, reservation link) | Visit blocks, contact, structured data |
+| **Founders** (portrait, candid photo, role, biography) | Our story, homepage |
+| **Journal** (press and moments) | Journal page, homepage |
+| **Site settings** (store mode, contacts and WhatsApp numbers, hero slides with phone crops and focal points, page copy, analytics IDs, front-end address, rebuild hook) | Everywhere |
+| **WooCommerce products** (existing store) | Store, product pages; price and stock also live |
+
+Decorative editorial photos inside a few homepage chapters remain in code (`build.mjs`); everything listed above is editable.
+
+### Set it up
+
+1. **Install the plugin.** Zip `wordpress/three-headless/` and upload it under *Plugins → Add New → Upload*, then activate.
+   It needs no other plugins.
+2. **Fill the dashboard** with today’s content and photos (run once; safe to repeat):
+   create an application password under *Users → Profile*, then
+   ```bash
+   WP_URL=https://shop.threebyeva.com WP_USER=<user> WP_APP_PASSWORD="xxxx xxxx xxxx" node tools/seed-wp.mjs
+   ```
+3. **Point the build at WordPress.** `WP_URL=https://shop.threebyeva.com node build.mjs` (set `STORE_URL` too if WooCommerce
+   lives elsewhere). In GitHub, add the repository variable `WP_URL`; `.github/workflows/threebyeva-build.yml` uses it.
+   If WordPress can’t be reached, the build falls back to the bundled content instead of failing.
+4. **Switch on automatic rebuilds** in *Three by Eva → Site settings → Front end*:
+   - *Call a build hook* — paste the hook URL from Netlify, Cloudflare Pages or Vercel; or
+   - *Start a GitHub Actions build* — enter `owner/repo` and add a fine-grained token with *Contents: read & write* on that
+     repository to `wp-config.php`: `define( 'THREE_HEADLESS_GITHUB_TOKEN', '…' );`
+   Saves within a minute are combined into one rebuild. *Three by Eva → Overview* shows the last rebuild and has a
+   *Rebuild the website now* button.
+5. **Decide where visitors land.** Set *Front-end address*. Ticking *Send visitors to the front end* redirects public
+   WordPress pages there, while cart, checkout, accounts, class booking and legal pages stay on WordPress.
+
+### Tested
+
+Against a local WordPress 6.4 install: plugin activation, seeding (twice, no duplicates), the feed, editing through the
+admin forms, a build from WordPress that picked up an edited price and hero caption, the debounced build hook (two saves →
+one call), live price and stock refresh in the browser (including *Sold out*), and a build reading the live WooCommerce
+Store API (44 products). WooCommerce itself was not installed locally, so the plugin’s product-save trigger was not
+exercised.
 
 ## SEO & performance
 

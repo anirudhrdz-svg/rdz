@@ -545,6 +545,7 @@ body:has(.site-header.is-hidden) .menu-tabs { top: 0; }
 .product-card__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .88rem; }
 .product-card__opts { font-size: .75rem; color: var(--ink-soft); }
 .badge { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 6px 10px; background: var(--parchment); font: 500 .6rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
+.product-card.is-sold-out .product-card__media img { opacity: .55; filter: grayscale(.4); }
 .price small { font-size: .68em; letter-spacing: .14em; margin-left: 3px; color: var(--ink-soft); }
 
 /* Product page */
