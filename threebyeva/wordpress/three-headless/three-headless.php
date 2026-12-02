@@ -993,9 +993,10 @@ final class Three_Headless {
 			return;
 		}
 		$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/', PHP_URL_PATH );
-		$keep = array( '/cart', '/checkout', '/my-account', '/customer-dashboard', '/wc-api', '/the-masterclass-edition/', '/wp-', '/cookie-policy', '/legal-notices' );
+		// Paths that must stay on WordPress. Filter 'three_headless_keep_paths' to add more.
+		$keep = apply_filters( 'three_headless_keep_paths', array( '/cart', '/checkout', '/my-account', '/customer-dashboard', '/wc-api', '/the-masterclass-edition/', '/wp-', '/cookie-policy', '/legal-notices', '/shop/gift-hamper/gift-hamper' ) );
 		foreach ( $keep as $prefix ) {
-			if ( 0 === strpos( $path, $prefix ) && '/the-masterclass-edition/' !== $path ) {
+			if ( 0 === strpos( $path, $prefix ) ) {
 				return;
 			}
 		}

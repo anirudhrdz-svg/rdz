@@ -55,11 +55,11 @@ for (const file of files) {
     .replace(/<link rel="(canonical|manifest|icon|apple-touch-icon|preload)"[^>]*>/g, "")
     .replace(/<meta property="og:[^>]*>|<meta name="twitter:[^>]*>/g, "")
     .replace(/<meta name="description"/, '<meta name="robots" content="noindex, nofollow"><meta name="description"');
-  h = h.replace(/href="(https:\/\/wa\.me\/[^"]*|tel:[^"]*|mailto:[^"]*|https:\/\/www\.opentable\.com[^"]*|https:\/\/buy\.stripe\.com[^"]*|https:\/\/threebyeva\.com[^"]*)"/g, 'href="#preview-only"');
+  h = h.replace(/href="(https:\/\/wa\.me\/[^"]*|tel:[^"]*|mailto:[^"]*|https:\/\/www\.opentable\.com[^"]*|https:\/\/buy\.stripe\.com[^"]*|https:\/\/(?:[a-z]+\.)?threebyeva\.com[^"]*)"/g, 'href="#preview-only"');
   h = h.replace(/\+971 \d{1,2} \d{3} \d{4}/g, DUMMY_PHONE).replace(/[a-z]+@threebyeva\.com/g, DUMMY_EMAIL);
   h = h.replace(/data-(email|whatsapp)="[^"]*"/g, 'data-$1=""');
   h = h.replace(/window\.TBE=\{[^}]*\}/, 'window.TBE={"storeStatus":"preview","commerceOrigin":"","whatsapp":""}');
-  h = h.replace(/"url":"https:\/\/threebyeva\.com[^"]*"/g, '"url":"#preview-only"');
+  h = h.replace(/"url":"https:\/\/(?:[a-z]+\.)?threebyeva\.com[^"]*"/g, '"url":"#preview-only"');
 
   // 2. One image file per picture (largest ≤1280px, ≤1920px for full-bleed).
   h = h.replace(/<(img|source)\b[^>]*>/g, (tag, name) => {

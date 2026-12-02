@@ -1,13 +1,14 @@
-# Builds the Three by Eva front end from the WordPress dashboard.
+# Builds the Three by Eva front end and publishes it for Hostinger.
 #
 # Runs when WordPress reports a change (Three Headless plugin → "Start a GitHub
 # Actions build"), when the front-end code changes, or by hand. Content comes
-# from the WP_URL repository variable; without it, the bundled content is used.
+# from the WP_URL repository variable (e.g. https://shop.threebyeva.com);
+# without it, the bundled content is used.
 #
-# Deployment is off until you choose a host: set the repository variable
-# DEPLOY_PAGES to "true" to publish to GitHub Pages, or replace the deploy job
-# with your host's action (Netlify, Cloudflare Pages, Hostinger, ...).
-name: Three by Eva — build
+# On the default branch, the finished site (including .htaccess) is pushed to
+# the `hostinger-deploy` branch. Hostinger's Git auto-deployment pulls that
+# branch into public_html for threebyeva.com.
+name: Three by Eva — build & deploy
 
 on:
   repository_dispatch:
@@ -23,7 +24,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -39,20 +40,23 @@ jobs:
           WP_URL: ${{ vars.WP_URL }}
           STORE_URL: ${{ vars.STORE_URL }}
         run: node build.mjs
-      - uses: actions/upload-pages-artifact@v3
+      - name: Keep the build as a downloadable artifact
+        uses: actions/upload-artifact@v4
         with:
+          name: threebyeva-site
           path: threebyeva/site
-
-  deploy:
-    if: vars.DEPLOY_PAGES == 'true'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          include-hidden-files: true
+          retention-days: 14
+      - name: Publish to the hostinger-deploy branch
+        if: github.ref_name == github.event.repository.default_branch
+        working-directory: threebyeva/site
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b hostinger-deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7} (${GITHUB_EVENT_NAME})"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" hostinger-deploy
+          echo "Published $(git ls-files | wc -l) files to hostinger-deploy." >> "$GITHUB_STEP_SUMMARY"

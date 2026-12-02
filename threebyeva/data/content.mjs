@@ -7,7 +7,10 @@ export const site = {
   name: "Three by Eva",
   origin: "https://threebyeva.com",
   // Where WooCommerce (cart, checkout, my-account) and Amelia booking live.
-  commerceOrigin: "https://threebyeva.com",
+  // WordPress (WooCommerce checkout, accounts, Amelia bookings) lives on its own subdomain;
+  // the static front end is served from the main domain. With WP_URL set, the dashboard's
+  // "WooCommerce address" setting overrides this.
+  commerceOrigin: "https://shop.threebyeva.com",
   // "soon"  -> mirrors the live store today ("Launching soon across MENA"):
   //            purchase buttons become a pre-filled WhatsApp order.
   // "live"  -> buttons add straight to the WooCommerce cart.
