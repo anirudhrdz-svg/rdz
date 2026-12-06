@@ -1,0 +1,22 @@
+[
+ {
+  "id": 1,
+  "name": "Blog",
+  "slug": "blog"
+ },
+ {
+  "id": 3,
+  "name": "Craft &amp; materials",
+  "slug": "craft-materials"
+ },
+ {
+  "id": 4,
+  "name": "Life together",
+  "slug": "life-together"
+ },
+ {
+  "id": 2,
+  "name": "Our world",
+  "slug": "our-world"
+ }
+]
