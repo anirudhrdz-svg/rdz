@@ -35,7 +35,7 @@ Helen & Sons package pricing, in AED. Read from the published price list on 6 De
  | First-year total | AED 4,888 | AED 11,999 | AED 24,800 | On request 
  | Renewal | AED 4,888 per year | AED 9,500 per year | AED 18,000 per year, varies by activity | AED 4,500 per year (as shown in the live comparison table)⚑confirm 
  | Visas in package | None | 1 investor visa | 1 investor visa | None 
- | Visa processing | No visa in package | Investor visa, medical and Emirates ID processing included | To confirm: the homepage lists an investor visa with medical and Emirates ID; the pricing page lists “investor visa quota eligibility” ⚑confirm | Offshore companies can’t sponsor UAE residence visas 
+ | Visa processing | No visa in package | Investor visa, medical and Emirates ID processing included | Quota eligibility. Your consultant confirms which visa steps are included. ⚑confirm | Offshore companies can’t sponsor UAE residence visas 
  | Covered | 
 - Free zone trade licence
 - Lease agreement
@@ -49,7 +49,7 @@ Helen & Sons package pricing, in AED. Read from the published price list on 6 De
 - Mainland trade licence
 - Memorandum of Association
 - Virtual office / Ejari-compliant setup
-- Investor visa (see note) | 
+- Investor visa quota eligibility | 
 - International business company registration
 - Registered agent and address 
  | Costs extra | 
@@ -130,7 +130,7 @@ _(placeholder: What will you sell, and who to? Do you need a visa?)_
 
  Send to a consultant 
 
-We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo: nothing is sent 
+We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo form: nothing is sent. 
 
 Received 
 

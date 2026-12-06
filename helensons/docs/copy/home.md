@@ -10,9 +10,9 @@ _Generated from the built page by tools/copydeck.py. ⚑ marks items to confirm.
 
 > **Annotation** 
 
-Home · 1 Hero 
+Home · Hero 
 
-Source | Brief headline and sub-copy. Image: helen-sons-dtec-session.webp from the live site (interim) 
+Source | Brief headline and sub-copy. Image: helen-sons-dtec-session.webp from the live site, cinematic crop (interim) 
 
 Canonical | / 
 
@@ -20,7 +20,7 @@ Test | Existing owner reaches renewal support from the first screen via “I alr
 
 Status | Image interim → replace with Shot A (adviser listening across a desk) 
 
-UAE business setup consultancy · since 2007 
+UAE business setup and corporate services consultancy, since 2007 
 
 “Can you send the proposal from your UAE company?” 
 
@@ -28,17 +28,15 @@ UAE business setup consultancy · since 2007
 
 Tell us what you’ll sell, who you’ll sell to and whether you need a visa. We’ll walk you through your setup options, first-year costs and what to expect at renewal. [Talk to a consultant](#talk) [I already have a UAE company → ](/services/#run) 
 
-Helen & Sons consultants, Al Qasimia office, Sharjah 
-
 Where are you starting from? 
-- [I’m starting my first company Setup options, first-year and renewal costs → ](/services/#start)
-- [I’m expanding into the UAE Market entry, local operations and staffing → ](/services/#expand)
-- [I already run a UAE business Renewals, accounting, tax, visas and PRO → ](/services/#run)
+- [I’m starting my first company → Setup options, first-year and renewal costs ](/services/#start)
+- [I’m expanding into the UAE → Market entry, local operations and staffing ](/services/#expand)
+- [I already run a UAE business → Renewals, accounting, tax, visas and PRO ](/services/#run)
 - [See all services](/services/) 
 
 > **Annotation** 
 
-Home · 3 First decision 
+Home · First decision 
 
 Source | Comparison factors from live /company-formation-in-uae/ and homepage jurisdiction copy. Founder examples are illustrative. 
 
@@ -48,37 +46,43 @@ Test | First-time founder can tell which questions apply to them and open the ma
 
 Status | Consultant explanation: review by a named setup consultant before launch 
 
-So you know what you’ll sell. The first real decision is where the company should live. 
+## 
 
-## Where will your customers be? 
+Customers in the UAE, whether shoppers, local companies or government buyers, usually point to a mainland licence. Customers abroad or online usually point to a free zone, which costs less to start. 
 
-That one answer narrows everything else. If your customers are in the UAE, buying from a shop, a website or a sales team on the ground, you’ll usually need a mainland licence. If they’re abroad, or you sell online and invoice from here, a free zone often costs less to start and keeps 100% ownership simple. 
+Three details settle it: the activity on the licence, the premises the authority expects, and how many visas you need in year one. Bring those to the first meeting. Your consultant confirms what your activity allows before you pay anything. 
 
-Then come three more questions: which activity goes on the licence, what kind of premises the authority expects, and how many visas you’ll need in the first year. Bring your answers to the first meeting. Your consultant confirms what your activity allows before you pay anything. 
+Ayesha Sana Business Setup Consultant Leads first meetings with founders 
 
-Ayesha Sana Business Setup Consultant Runs first meetings with founders choosing between mainland and free zone 
-
-Two founders, same first meeting Illustrative 
+Two founders, one first meeting · illustrative 
 
 ### A solo adviser 
 
-Advises companies in Europe. Works from a laptop. Needs to live in the UAE. 
-- Customers Outside the UAE 
-- Activity Management consultancy 
-- Premises A flexi-desk is enough 
-- Visas One, for themselves 
+Advises companies in Europe from a laptop, and wants to live in the UAE. 
 
-They’ll ask: “Can I invoice overseas clients from a free zone company, and what does the visa add to year one?” 
+Customers | Outside the UAE
+
+Activity | Management consultancy
+
+Premises | A flexi-desk is enough
+
+Visas | One, for themselves 
+
+“Can I invoice overseas clients from a free zone company, and what does the visa add to year one?” 
 
 ### A retailer 
 
 Plans a homeware shop in Sharjah with two staff. 
-- Customers Walk-in shoppers in the UAE 
-- Activity Retail trading 
-- Premises A shop with an Ejari lease 
-- Visas Three: owner and two staff 
 
-They’ll ask: “Which approvals does the shop need before the licence, and how does the lease affect the visa quota?” 
+Customers | Walk-in shoppers in the UAE
+
+Activity | Retail trading
+
+Premises | A shop with an Ejari lease
+
+Visas | Three: owner and two staff 
+
+“Which approvals does the shop need before the licence, and how does the lease affect the visa quota?” 
 
 How the three setup routes answer the same four questions. General guidance, not eligibility advice for your activity. 
  | Question | Mainland | Free zone | Offshore 
@@ -88,11 +92,11 @@ How the three setup routes answer the same four questions. General guidance, not
  | Residence visas | Linked to office size and activity | Linked to the package and office type | None 
  | Read the guide | [Mainland company formation](/company-formation-in-uae/mainland-company-formation-dubai/) | [Free zone company formation](/company-formation-in-uae/free-zone-company-formation-dubai/) | [Offshore company setup](/company-formation-in-uae/offshore-business-setup-dubai/) 
 
-These are general rules. Final eligibility depends on your activity and the authority, and your consultant confirms it in the consultation. [Compare the three setups in detail → ](/company-formation-in-uae/) 
+General rules. Final eligibility depends on your activity and the authority, and your consultant confirms it in the consultation. [Compare the three setups in detail → ](/company-formation-in-uae/) 
 
 > **Annotation** 
 
-Home · 4 Costs 
+Home · Costs 
 
 Source | Pricing record HS-PRICE-2026-12 (data/content.mjs), read from helensons.ae/pricing/ on 6 December 2026 
 
@@ -102,74 +106,68 @@ Test | First-time founder compares first-year and renewal costs side by side, th
 
 Status | Published figures · validity date and mainland visa processing to confirm 
 
-Once you know where, the next question is how much: this year, and every year after. 
+## 
 
-## What will it cost to open, and what will it cost to renew? 
+Free zone 
 
-Your total depends on the authority, your activity and how many visas you need. Here are three common starting points, with the renewal for the same package beside each first-year price. 
+### Zero Visa 
 
-### 
+Consultants and online sellers who don’t need UAE residence yet 
 
 First year | AED 4,888 
 
-Renewal | AED 4,888per year 
+Renewal | AED 4,888 per year 
 
-No visas · No visa in package 
-
-Covered
+No visa. No visa in package 
 - Free zone trade licence
 - Lease agreement
 - 100% foreign ownership
 - Up to 10 business activities 
 
-Costs extra
-- Residence visa
-- Bank account support
-- Physical office [Request an itemised quote → ](/contact/?need=start&topic=quote&package=zero-visa) 
+Costs extra: Residence visa, Bank account support, Physical office. [Request an itemised quote → ](/contact/?need=start&topic=quote&package=zero-visa) 
 
-### 
+Free zone 
+
+### One Visa 
+
+Founders who will live in the UAE and run the company from here 
 
 First year | AED 11,999 
 
-Renewal | AED 9,500per year 
+Renewal | AED 9,500 per year 
 
-1 visa · Investor visa, medical and Emirates ID processing included 
-
-Covered
+1 investor visa. Investor visa, medical and Emirates ID processing included 
 - Free zone trade licence and lease agreement
 - Memorandum of Association and establishment card
 - 1 investor visa with medical and Emirates ID
 - Digital business bank account assistance
 - Up to 10 business activities 
 
-Costs extra
-- Dependent and employee visas
-- Office upgrade [Request an itemised quote → ](/contact/?need=start&topic=quote&package=one-visa) 
+Costs extra: Dependent and employee visas, Office upgrade. [Request an itemised quote → ](/contact/?need=start&topic=quote&package=one-visa) 
 
-### 
+Mainland (Department of Economy) 
+
+### Mainland 
+
+Businesses selling to customers and companies inside the UAE 
 
 First year | AED 24,800 
 
-Renewal | AED 18,000per year, varies by activity 
+Renewal | AED 18,000 per year, varies by activity 
 
-1 visa · To confirm: the homepage lists an investor visa with medical and Emirates ID; the pricing page lists “investor visa quota eligibility” ⚑confirm 
-
-Covered
+1 investor visa. Quota eligibility. Your consultant confirms which visa steps are included. ⚑confirm 
 - Mainland trade licence
 - Memorandum of Association
 - Virtual office / Ejari-compliant setup
-- Investor visa (see note) 
+- Investor visa quota eligibility 
 
-Costs extra
-- Physical commercial office rent
-- Employee visas
-- Activity-specific approvals [Request an itemised quote → ](/contact/?need=start&topic=quote&package=mainland) 
+Costs extra: Physical commercial office rent, Employee visas, Activity-specific approvals. [Request an itemised quote → ](/contact/?need=start&topic=quote&package=mainland) 
 
-Helen & Sons package pricing · prices in AED · from the published price list on helensons.ae/pricing, read 6 December 2026 · ⚑Validity date pending confirmation [Request an itemised quote](/contact/?need=start&topic=quote) [Compare setup and renewal costs for every package → ](/pricing/) 
+Helen & Sons package pricing, in AED. From the published price list on helensons.ae/pricing, read 6 December 2026. ⚑Validity date pending confirmation [Request an itemised quote](/contact/?need=start&topic=quote) [Compare setup and renewal costs for every package → ](/pricing/) 
 
 > **Annotation** 
 
-Home · 5 Life after the licence 
+Home · Life after the licence 
 
 Source | Services and steps from live banking, accounting, visa and renewal pages. People and titles from /about/. 
 
@@ -179,65 +177,80 @@ Test | Each moment links to the matching service. Bank wording states the bank d
 
 Status | Which named person fronts banking and hiring: to confirm 
 
-## The licence is issued. Now a customer wants an invoice. 
+## 
 
-Four moments come next in most companies’ first year. Here’s what each one asks of you, and what we bring. 
 - 
 
-Week 1–2 
+Weeks 1–2 
 
-### Prepare your bank application 
+### Prepare the bank application 
 
-Your decision: which bank to approach, and how you’ll explain your activity, customers and where your money comes from. 
+Banks look for one consistent story about your activity, your customers and where your money comes from. 
 
-What we do: put together a consistent file: licence, MOA, activity description, sample contracts or invoices and source-of-funds documents, so nothing contradicts anything else. 
+You decide | Which bank to approach, and how you describe the business.
 
-You take away: a complete application file. The bank runs its own checks and makes its own decision; no consultant can promise an account. 
+We prepare | Licence, MOA, activity description, sample contracts and source-of-funds documents, checked against each other.
 
-Banking support team [Corporate bank account support → ](/bank-account-opening-assistance-uae/corporate-bank-account-opening/) 
+You leave with | A complete application. The bank makes its own decision, and no consultant can promise an account. 
+
+Banking support team
+
+[Corporate bank account support → ](/bank-account-opening-assistance-uae/corporate-bank-account-opening/) 
 - 
 
-First invoice 
+The first invoice 
 
 ### Set up the books 
 
-Your decision: who records your invoices and expenses, and when you’ll need to register for VAT and corporate tax. 
+Your first invoice is also your first accounting record. 
 
-What we do: set up Zoho Books, an invoice template with the details your customers will ask for, and a monthly routine for bank reconciliation. 
+You decide | Who records invoices and expenses, and when to register for VAT and corporate tax.
 
-You take away: books that are current from invoice one, and your tax registration dates in writing. 
+We set up | Zoho Books, an invoice template with the details customers ask for, and a monthly bank reconciliation.
 
-Renju Mohan Raj Senior Accountant [Accounting and bookkeeping → ](/accounting-tax-services-dubai/accounting-bookkeeping-services-dubai/) 
+You leave with | Books that are current from invoice one, and your tax dates in writing. 
+
+Renju Mohan Raj Senior Accountant 
+
+[Accounting and bookkeeping → ](/accounting-tax-services-dubai/accounting-bookkeeping-services-dubai/) 
 - 
 
-Month 3–6 
+Months 3–6 
 
-### Hire your first employee 
+### Hire the first employee 
 
-Your decision: the role, salary and start date, and whether your premises allow another visa. 
+Before the offer letter goes out, check that your premises and licence allow another visa. 
 
-What we do: work permit, entry permit, medical, Emirates ID and labour contract, then payroll through WPS. 
+You decide | The role, the salary and the start date.
 
-You take away: a hiring timeline you can share with your new starter. 
+We handle | Work permit, entry permit, medical, Emirates ID, labour contract and WPS payroll.
 
-Visa and PRO team [Employment visas → ](/uae-residence-visa/investor-partner-employment-visa-uae/) [PRO services → ](/pro-services-uae/) 
+You leave with | A hiring timeline you can share with your new starter. 
+
+Visa and PRO team
+
+[Employment visas → ](/uae-residence-visa/investor-partner-employment-visa-uae/)[PRO services → ](/pro-services-uae/) 
 - 
 
-Month 10–11 
+Months 10–11 
 
 ### Renew the licence 
 
-Your decision: renew as it is, or add an activity, a partner or a new trade name at the same time. 
+Sixty days before expiry is the time to check the lease, the approvals and any fines. 
 
-What we do: check your expiry date, lease or Ejari, approvals and fines about 60 days ahead, then file the renewal and any changes together. 
+You decide | Renew as it is, or add an activity, a partner or a trade name at the same time.
 
-You take away: a renewal quote before you commit, and a licence that stays valid. 
+We file | The renewal and any changes, in one application.
 
-Mohamed Abbas Head of Renewals & Client Retention [Licence renewals and amendments → ](/company-formation-in-uae/trade-license-renewal-dubai/) 
+You leave with | A renewal quote before you commit, and a licence that stays valid. 
+
+Mohamed Abbas Head of Renewals & Client Retention 
+
+[Licence renewals and amendments → ](/company-formation-in-uae/trade-license-renewal-dubai/) 
 
 > **Annotation** 
 
-Home · 6 Client story 
+Home · Client story 
 
 Source | [https://helensons.ae/case-studies/ertaqy-fz-llc/](https://helensons.ae/case-studies/ertaqy-fz-llc/) (published with the client’s permission) 
 
@@ -247,9 +260,13 @@ Test | Every statement traces to the published case study. Quote is verbatim.
 
 Status | Client logo/photo: placeholder until an authorised file is supplied 
 
-Client story · Ertaqy FZ-LLC · RAKEZ free zone, Ras Al Khaimah 
+Client story · Ertaqy FZ-LLC, RAKEZ free zone, Ras Al Khaimah 
 
-## Setting up from abroad, and the one record that stopped the bank account 
+> 
+
+“I know it is a business, and what you did is your work, but I really appreciate your efforts, your cooperation, and your patience … I can recommend you to my friends.” 
+
+## Setting up from abroad, and the identity record that held up the bank account 
 
 The question | He wanted to register a software-as-a-service company in the UAE and open a corporate bank account, while living outside the country and running the process mostly over WhatsApp. 
 
@@ -263,15 +280,15 @@ What the team did |
 - Coordinated his visits to the Emirates ID centre and Dubai immigration, then to the EID office in Ras Al Khaimah for biometrics.
 - Confirmed in writing that he would not be charged for the correction. 
 
-The outcome | A corrected Emirates ID was issued on 31 August 2023, 15 days after he reported the error, without repeating the licence, visa or medical steps. He has renewed his RAKEZ licence with Helen & Sons since. [Read the full case study → ](/case-studies/ertaqy-fz-llc/) [More reviews and milestones → ](/about/#reviews) Editorial placeholder Ertaqy FZ-LLC logo or authorised photograph Request an approved logo file or a photo of the founder, with written consent for web use. 
+The outcome | A corrected Emirates ID was issued on 31 August 2023, 15 days after he reported the error, without repeating the licence, visa or medical steps. He has renewed his RAKEZ licence with Helen & Sons since. Editorial placeholder Ertaqy FZ-LLC logo or authorised photograph Approved logo file or a photograph of the founder, with written consent for web use. 
 
-> 
+[Read the full case study → ](/case-studies/ertaqy-fz-llc/) 
 
-I know it is a business, and what you did is your work, but I really appreciate your efforts, your cooperation, and your patience … I can recommend you to my friends. 
+[More reviews and milestones → ](/about/#reviews) 
 
 > **Annotation** 
 
-Home · 7 People and place 
+Home · People and place 
 
 Source | Founding year and founder from /about/; office details from /contact/ and site footer. Photo: helen-sons-team-office.webp (live site). 
 
@@ -283,9 +300,8 @@ Status | Addresses published; match each to its Google Business Profile before l
 
 The team at the Al Qasimia office, Sharjah 
 
-## Since 2007, the same promise: someone you can sit down with. 
+## 
 
-Anna Magritha Duplessis opened Helen and Sons Consultancy in 2007 to help founders get started in the UAE. The firm now works from four offices, with its head office inside SAIF Zone in Sharjah. You can book a meeting there today, bring your passport copy and activity list, and leave knowing which setup fits and what it will cost. [Our story and the team → ](/about/) 
 - 
 
 ### SAIF Zone head office 
@@ -294,7 +310,7 @@ SAIF Suite, Office No. 30, Y BuildingSharjah Airport International Free ZoneShar
 
 Mon–Sat 9:00–18:00 · closed Sunday 
 
-[Directions on Google Maps](https://www.google.com/maps/search/?api=1&query=Helen%20and%20Sons%20SAIF%20Suite%2C%20Office%20No.%2030%2C%20Y%20Building%2C%20Sharjah%20Airport%20International%20Free%20Zone) · [+971 6 522 3555](tel:+97165223555) [What this office handles → ](/contact/#saif-zone) 
+[Directions](https://www.google.com/maps/search/?api=1&query=Helen%20and%20Sons%20SAIF%20Suite%2C%20Office%20No.%2030%2C%20Y%20Building%2C%20Sharjah%20Airport%20International%20Free%20Zone)[+971 6 522 3555](tel:+97165223555) [What this office handles → ](/contact/#saif-zone) 
 - 
 
 ### Business Bay, Dubai 
@@ -303,7 +319,7 @@ Office 2101–2107, 21st Floor, The Citadel TowerMarasi Drive Street, Business B
 
 Mon–Sat 9:00–18:00 · closed Sunday 
 
-[Directions on Google Maps](https://www.google.com/maps/search/?api=1&query=Helen%20and%20Sons%20Office%202101%E2%80%932107%2C%2021st%20Floor%2C%20The%20Citadel%20Tower%2C%20Marasi%20Drive%2C%20Business%20Bay) · [+971 50 633 5059](tel:+971506335059) [What this office handles → ](/contact/#dubai) 
+[Directions](https://www.google.com/maps/search/?api=1&query=Helen%20and%20Sons%20Office%202101%E2%80%932107%2C%2021st%20Floor%2C%20The%20Citadel%20Tower%2C%20Marasi%20Drive%2C%20Business%20Bay)[+971 50 633 5059](tel:+971506335059) [What this office handles → ](/contact/#dubai) 
 - 
 
 ### Al Qasimia, Sharjah 
@@ -312,7 +328,7 @@ Office No. 204, 2nd Floor, C BlockDubai Islamic Bank Building, Al Qasimia, Al Na
 
 Mon–Sat 9:00–18:00 · closed Sunday 
 
-[Directions on Google Maps](https://www.google.com/maps/search/?api=1&query=Helen%20and%20Sons%20Office%20No.%20204%2C%202nd%20Floor%2C%20C%20Block%2C%20Dubai%20Islamic%20Bank%20Building%2C%20Al%20Qasimia%2C%20Al%20Nad) · [+971 6 522 3555](tel:+97165223555) [What this office handles → ](/contact/#al-qasimia) 
+[Directions](https://www.google.com/maps/search/?api=1&query=Helen%20and%20Sons%20Office%20No.%20204%2C%202nd%20Floor%2C%20C%20Block%2C%20Dubai%20Islamic%20Bank%20Building%2C%20Al%20Qasimia%2C%20Al%20Nad)[+971 6 522 3555](tel:+97165223555) [What this office handles → ](/contact/#al-qasimia) 
 - 
 
 ### Amber Gem Tower, Ajman 
@@ -321,7 +337,7 @@ Mon–Sat 9:00–18:00 · closed Sunday
 
 Mon–Sat 9:00–18:00 · closed Sunday 
 
-[Directions on Google Maps](https://www.google.com/maps/search/?api=1&query=Helen%20and%20Sons%2026th%20Floor%2C%20Amber%20Gem%20Tower%2C%20Ajman) · [+971 50 633 5059](tel:+971506335059) [What this office handles → ](/contact/#ajman) 
+[Directions](https://www.google.com/maps/search/?api=1&query=Helen%20and%20Sons%2026th%20Floor%2C%20Amber%20Gem%20Tower%2C%20Ajman)[+971 50 633 5059](tel:+971506335059) [What this office handles → ](/contact/#ajman) 
 
 ## What are you trying to get done? 
 
@@ -355,7 +371,7 @@ _(placeholder: What will you sell, and who to? Do you need a visa?)_
 
  Send to a consultant 
 
-We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo: nothing is sent 
+We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo form: nothing is sent. 
 
 Received 
 
@@ -372,7 +388,7 @@ Staging: payload that would go to TeleCRM
 
 > **Annotation** 
 
-Home · 8 Enquiry 
+Home · Enquiry 
 
 Source | Fields reduced from live /contact/ and homepage forms 
 

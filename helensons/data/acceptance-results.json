@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-06T17:22:31.588Z",
+ "ranAt": "2026-12-06T17:37:27.819Z",
  "results": [
   {
    "task": "T1 founder costs",
@@ -59,7 +59,7 @@
    "task": "T3 renewal",
    "name": "Owner shortcut is in the first screen on mobile",
    "ok": true,
-   "detail": "bottom at 619px of 664px"
+   "detail": "bottom at 638px of 664px"
   },
   {
    "task": "T3 renewal",

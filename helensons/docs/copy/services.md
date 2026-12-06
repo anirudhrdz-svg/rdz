@@ -11,9 +11,9 @@ _Generated from the built page by tools/copydeck.py. ⚑ marks items to confirm.
 # Every service, grouped by where you are 
 
 Choose the line that sounds like you. Each group lists the services people in your position ask about first. 
-- [I’m starting my first company Setup options, first-year and renewal costs → ](/services/#start)
-- [I’m expanding into the UAE Market entry, local operations and staffing → ](/services/#expand)
-- [I already run a UAE business Renewals, accounting, tax, visas and PRO → ](/services/#run)
+- [I’m starting my first company → Setup options, first-year and renewal costs ](/services/#start)
+- [I’m expanding into the UAE → Market entry, local operations and staffing ](/services/#expand)
+- [I already run a UAE business → Renewals, accounting, tax, visas and PRO ](/services/#run)
 - [See all services](/services/) 
 
 ## Starting your first company 

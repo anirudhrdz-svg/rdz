@@ -126,7 +126,7 @@ _(placeholder: What will you sell, and who to? Do you need a visa?)_
 
  Send to a consultant 
 
-We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo: nothing is sent 
+We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo form: nothing is sent. 
 
 Received 
 

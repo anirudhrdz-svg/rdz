@@ -85,39 +85,55 @@ Most setups take one to three weeks from complete documents to licence. Visas an
 
 ## What will it cost in year one, and at renewal? 
 
-### 
+Free zone 
+
+### Zero Visa 
+
+Consultants and online sellers who don’t need UAE residence yet 
 
 First year | AED 4,888 
 
-Renewal | AED 4,888per year 
+Renewal | AED 4,888 per year 
 
-No visas · No visa in package [Request an itemised quote → ](/contact/?need=start&topic=quote&package=zero-visa) 
+No visa. No visa in package [Request an itemised quote → ](/contact/?need=start&topic=quote&package=zero-visa) 
 
-### 
+Free zone 
+
+### One Visa 
+
+Founders who will live in the UAE and run the company from here 
 
 First year | AED 11,999 
 
-Renewal | AED 9,500per year 
+Renewal | AED 9,500 per year 
 
-1 visa · Investor visa, medical and Emirates ID processing included [Request an itemised quote → ](/contact/?need=start&topic=quote&package=one-visa) 
+1 investor visa. Investor visa, medical and Emirates ID processing included [Request an itemised quote → ](/contact/?need=start&topic=quote&package=one-visa) 
 
-### 
+Mainland (Department of Economy) 
+
+### Mainland 
+
+Businesses selling to customers and companies inside the UAE 
 
 First year | AED 24,800 
 
-Renewal | AED 18,000per year, varies by activity 
+Renewal | AED 18,000 per year, varies by activity 
 
-1 visa · To confirm: the homepage lists an investor visa with medical and Emirates ID; the pricing page lists “investor visa quota eligibility” ⚑confirm [Request an itemised quote → ](/contact/?need=start&topic=quote&package=mainland) 
+1 investor visa. Quota eligibility. Your consultant confirms which visa steps are included. ⚑confirm [Request an itemised quote → ](/contact/?need=start&topic=quote&package=mainland) 
 
-### 
+Offshore 
+
+### Offshore 
+
+Holding assets and trading internationally, outside the UAE market 
 
 First year | On request 
 
-Renewal | AED 4,500⚑confirm per year (as shown in the live comparison table) 
+Renewal | AED 4,500 per year (as shown in the live comparison table)⚑confirm 
 
-No visas · Offshore companies can’t sponsor UAE residence visas [Request an itemised quote → ](/contact/?need=start&topic=quote&package=offshore) 
+No visa. Offshore companies can’t sponsor UAE residence visas [Request an itemised quote → ](/contact/?need=start&topic=quote&package=offshore) 
 
-Helen & Sons package pricing · prices in AED · from the published price list on helensons.ae/pricing, read 6 December 2026 · ⚑Validity date pending confirmation 
+Helen & Sons package pricing, in AED. From the published price list on helensons.ae/pricing, read 6 December 2026. ⚑Validity date pending confirmation 
 
 [See what each package covers and what costs extra → ](/pricing/) 
 
@@ -174,7 +190,7 @@ _(placeholder: What will you sell, and who to? Do you need a visa?)_
 
  Send to a consultant 
 
-We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo: nothing is sent 
+We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo form: nothing is sent. 
 
 Received 
 

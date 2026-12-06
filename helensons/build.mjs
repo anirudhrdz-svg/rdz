@@ -59,7 +59,7 @@ function header(path) {
     </details>`;
   const cur = (u) => (path === u ? ' aria-current="page"' : "");
   return `<div class="stagebar" role="note">
-  <p><strong>Private concept preview.</strong> <span class="stagebar__long">Forms are demos, WhatsApp and CRM are disabled, nothing is indexed.</span></p>
+  <p><strong>Concept preview</strong><span class="stagebar__long"> · Forms are demos. WhatsApp and CRM are disabled. Not indexed.</span></p>
   <div class="stagebar__tools"><button type="button" class="stagebar__btn" data-toggle-notes aria-pressed="false">Show annotations</button><a href="/preview/">Preview index</a></div>
 </div>
 <header class="masthead">
@@ -191,7 +191,7 @@ const routes = [
 ];
 const routeLinks = (cls = "") =>
   `<ul class="routes ${cls}">${routes
-    .map((r) => `<li><a href="${r.href}" data-route="${r.key}"><span class="routes__label">${r.label}</span><span class="routes__sub">${r.sub}</span>${arrow}</a></li>`)
+    .map((r) => `<li><a href="${r.href}" data-route="${r.key}"><span class="routes__label">${r.label}&nbsp;${arrow}</span><span class="routes__sub">${r.sub}</span></a></li>`)
     .join("")}<li class="routes__all"><a href="/services/">See all services</a></li></ul>`;
 
 function personCard(p, line) {
@@ -202,27 +202,30 @@ function personCard(p, line) {
 }
 
 function priceMeta() {
-  return `<p class="price-meta"><strong>${esc(pricing.label)}</strong> · prices in ${pricing.currency} · from the published price list on helensons.ae/pricing, read ${dateLong(pricing.capturedOn)} · <span class="flag">Validity date pending confirmation</span></p>`;
+  return `<p class="price-meta">${esc(pricing.label)}, in ${pricing.currency}. From the published price list on helensons.ae/pricing, read ${dateLong(pricing.capturedOn)}. <span class="flag">Validity date pending confirmation</span></p>`;
 }
 
 function packageCards(keys, { compact = false } = {}) {
-  return `<div class="pkgs">${keys
+  return `<div class="plans${compact ? " plans--compact" : ""}">${keys
     .map((k) => {
       const p = pkg(k);
-      return `<article class="pkg" id="pkg-${p.key}">
-      <header><p class="pkg__jur">${esc(p.jurisdiction)}</p><h3>${esc(p.name)}</h3><p class="pkg__for">${esc(p.bestFor)}</p></header>
-      <dl class="pkg__money">
-        <div><dt>First year</dt><dd>${aed(p.firstYear)}</dd></div>
-        <div><dt>Renewal</dt><dd>${aed(p.renewal)}${p.renewalStatus === "confirm" ? '<span class="flag">confirm</span>' : ""}<small>${esc(p.renewalNote)}</small></dd></div>
+      const num = (n) => (n == null ? `<span class="plan__num plan__num--text">On request</span>` : `<span class="plan__cur">AED</span><span class="plan__num">${n.toLocaleString("en-US")}</span>`);
+      return `<article class="plan" id="pkg-${p.key}">
+      <p class="plan__jur">${esc(p.jurisdiction)}</p>
+      <h3 class="plan__name">${esc(p.name)}</h3>
+      <p class="plan__for">${esc(p.bestFor)}</p>
+      <dl class="plan__money">
+        <div><dt>First year</dt><dd>${num(p.firstYear)}</dd></div>
+        <div><dt>Renewal</dt><dd>${num(p.renewal)}<small>${esc(p.renewalNote)}</small>${p.renewalStatus === "confirm" ? '<span class="flag">confirm</span>' : ""}</dd></div>
       </dl>
-      <p class="pkg__visa"><strong>${p.visas === 0 ? "No visas" : p.visas + " visa"}</strong> · ${esc(p.visaProcessing)}${p.visaStatus === "confirm" ? ' <span class="flag">confirm</span>' : ""}</p>
+      <p class="plan__visa"><strong>${p.visas === 0 ? "No visa" : p.visas + " investor visa"}.</strong> ${esc(p.visaProcessing)}${p.visaStatus === "confirm" ? ' <span class="flag">confirm</span>' : ""}</p>
       ${
         compact
           ? ""
-          : `<div class="pkg__lists"><div><p class="pkg__h">Covered</p><ul class="ticks">${p.covers.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
-      <div><p class="pkg__h">Costs extra</p><ul class="extras">${p.extra.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div></div>`
+          : `<ul class="plan__list">${p.covers.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+      <p class="plan__extra"><span>Costs extra:</span> ${p.extra.map(esc).join(", ")}.</p>`
       }
-      <a class="link" href="/contact/?need=start&amp;topic=quote&amp;package=${p.key}">Request an itemised quote ${arrow}</a>
+      <a class="textlink" href="/contact/?need=start&amp;topic=quote&amp;package=${p.key}">Request an itemised quote ${arrow}</a>
     </article>`;
     })
     .join("")}</div>`;
@@ -285,7 +288,7 @@ function enquiry({ id = "talk", heading = "What are you trying to get done?", in
       <div class="field"><label for="${id}-msg">What do you need?</label><textarea id="${id}-msg" name="message" rows="4" required data-msg placeholder="${esc((needs.find((n) => n.v === need) || needs[0]).hint)}"></textarea></div>
       <p class="form__error" role="alert" hidden data-error></p>
       <button class="btn btn--primary btn--block" type="submit">Send to a consultant</button>
-      <p class="small">We use these details only to reply to this enquiry. <a href="/privacy-policy/">Privacy policy</a>. <span class="tag tag--stage">Demo: nothing is sent</span></p>
+      <p class="small">We use these details only to reply to this enquiry. <a href="/privacy-policy/">Privacy policy</a>. <span class="demo">Demo form: nothing is sent.</span></p>
     </form>
     <div class="success" hidden data-success tabindex="-1">
       <p class="tag">Received</p>
@@ -310,145 +313,140 @@ function enquiry({ id = "talk", heading = "What are you trying to get done?", in
 // ---------- HOME ----------
 function home() {
   const ayesha = people.ayesha, renju = people.renju, abbas = people.abbas;
+  const moments = [
+    {
+      when: "Weeks 1–2", title: "Prepare the bank application",
+      lead: "Banks look for one consistent story about your activity, your customers and where your money comes from.",
+      spec: [["You decide", "Which bank to approach, and how you describe the business."], ["We prepare", "Licence, MOA, activity description, sample contracts and source-of-funds documents, checked against each other."], ["You leave with", "A complete application. The bank makes its own decision, and no consultant can promise an account."]],
+      who: `<p class="moment__team">Banking support team</p>`,
+      links: [["Corporate bank account support", "/bank-account-opening-assistance-uae/corporate-bank-account-opening/"]],
+    },
+    {
+      when: "The first invoice", title: "Set up the books",
+      lead: "Your first invoice is also your first accounting record.",
+      spec: [["You decide", "Who records invoices and expenses, and when to register for VAT and corporate tax."], ["We set up", "Zoho Books, an invoice template with the details customers ask for, and a monthly bank reconciliation."], ["You leave with", "Books that are current from invoice one, and your tax dates in writing."]],
+      who: personCard(renju),
+      links: [["Accounting and bookkeeping", "/accounting-tax-services-dubai/accounting-bookkeeping-services-dubai/"]],
+    },
+    {
+      when: "Months 3–6", title: "Hire the first employee",
+      lead: "Before the offer letter goes out, check that your premises and licence allow another visa.",
+      spec: [["You decide", "The role, the salary and the start date."], ["We handle", "Work permit, entry permit, medical, Emirates ID, labour contract and WPS payroll."], ["You leave with", "A hiring timeline you can share with your new starter."]],
+      who: `<p class="moment__team">Visa and PRO team</p>`,
+      links: [["Employment visas", "/uae-residence-visa/investor-partner-employment-visa-uae/"], ["PRO services", "/pro-services-uae/"]],
+    },
+    {
+      when: "Months 10–11", title: "Renew the licence",
+      lead: "Sixty days before expiry is the time to check the lease, the approvals and any fines.",
+      spec: [["You decide", "Renew as it is, or add an activity, a partner or a trade name at the same time."], ["We file", "The renewal and any changes, in one application."], ["You leave with", "A renewal quote before you commit, and a licence that stays valid."]],
+      who: personCard(abbas),
+      links: [["Licence renewals and amendments", "/company-formation-in-uae/trade-license-renewal-dubai/"]],
+    },
+  ];
+  const founders = [
+    { name: "A solo adviser", who: "Advises companies in Europe from a laptop, and wants to live in the UAE.", rows: [["Customers", "Outside the UAE"], ["Activity", "Management consultancy"], ["Premises", "A flexi-desk is enough"], ["Visas", "One, for themselves"]], ask: "Can I invoice overseas clients from a free zone company, and what does the visa add to year one?" },
+    { name: "A retailer", who: "Plans a homeware shop in Sharjah with two staff.", rows: [["Customers", "Walk-in shoppers in the UAE"], ["Activity", "Retail trading"], ["Premises", "A shop with an Ejari lease"], ["Visas", "Three: owner and two staff"]], ask: "Which approvals does the shop need before the licence, and how does the lease affect the visa quota?" },
+  ];
   const body = `
 <section class="hero">
-  ${note({ frame: "Home · 1 Hero", source: "Brief headline and sub-copy. Image: helen-sons-dtec-session.webp from the live site (interim)", canonical: "/", test: "Existing owner reaches renewal support from the first screen via “I already have a UAE company”.", status: "Image interim → replace with Shot A (adviser listening across a desk)" })}
-  <div class="hero__in wrap">
-    <div class="hero__copy">
-      <p class="eyebrow">UAE business setup consultancy · since 2007</p>
-      <p class="scene">“Can you send the proposal from your UAE company?”</p>
-      <h1 class="display display--xl">Your first UAE client is waiting. Let’s get your company ready.</h1>
-      <p class="lede">Tell us what you’ll sell, who you’ll sell to and whether you need a visa. We’ll walk you through your setup options, first-year costs and what to expect at renewal.</p>
+  ${note({ frame: "Home · Hero", source: "Brief headline and sub-copy. Image: helen-sons-dtec-session.webp from the live site, cinematic crop (interim)", canonical: "/", test: "Existing owner reaches renewal support from the first screen via “I already have a UAE company”.", status: "Image interim → replace with Shot A (adviser listening across a desk)" })}
+  <div class="wrap hero__in">
+    <p class="hero__descriptor">UAE business setup and corporate services consultancy, since 2007</p>
+    <p class="hero__scene">“Can you send the proposal from your UAE company?”</p>
+    <h1 class="display display--xl">Your first UAE client is waiting. Let’s get your company ready.</h1>
+    <div class="hero__foot">
+      <p class="hero__lede">Tell us what you’ll sell, who you’ll sell to and whether you need a visa. We’ll walk you through your setup options, first-year costs and what to expect at renewal.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" href="#talk" data-preset-need="start">Talk to a consultant</a>
-        <a class="btn btn--owner" href="/services/#run">I already have a UAE company ${arrow}</a>
+        <a class="btn btn--light btn--lg" href="#talk" data-preset-need="start">Talk to a consultant</a>
+        <a class="textlink textlink--light" href="/services/#run">I already have a UAE company ${arrow}</a>
       </div>
     </div>
-    <figure class="hero__media">
-      <picture>
-        <source media="(max-width: 760px)" srcset="${IMG["hero-conversation-tall"].map((s) => `/assets/img/${s.file} ${s.w}w`).join(", ")}" sizes="100vw" width="${IMG["hero-conversation-tall"][1].w}" height="${IMG["hero-conversation-tall"][1].h}">
-        ${img("hero-conversation", { alt: "Two Helen & Sons consultants listening to a client at the Al Qasimia office counter", sizes: "(max-width: 760px) 100vw, 55vw", eager: true })}
-      </picture>
-      <figcaption>Helen &amp; Sons consultants, Al Qasimia office, Sharjah</figcaption>
-    </figure>
   </div>
-  <div class="wrap hero__routes">
-    <p class="routes__q">Where are you starting from?</p>
+  <figure class="hero__media">
+    ${img("hero-cinema", { alt: "Two Helen & Sons consultants listening to a client at the Al Qasimia office", sizes: "100vw", eager: true })}
+  </figure>
+  <nav class="wrap hero__routes" aria-label="Where are you starting from?">
+    <p class="label label--light">Where are you starting from?</p>
     ${routeLinks()}
-  </div>
+  </nav>
 </section>
 
-<section class="chapter chapter--decide" id="where">
-  ${note({ frame: "Home · 3 First decision", source: "Comparison factors from live /company-formation-in-uae/ and homepage jurisdiction copy. Founder examples are illustrative.", canonical: "/company-formation-in-uae/", test: "First-time founder can tell which questions apply to them and open the matching jurisdiction guide.", status: "Consultant explanation: review by a named setup consultant before launch" })}
+<section class="band band--paper" id="where">
+  ${note({ frame: "Home · First decision", source: "Comparison factors from live /company-formation-in-uae/ and homepage jurisdiction copy. Founder examples are illustrative.", canonical: "/company-formation-in-uae/", test: "First-time founder can tell which questions apply to them and open the matching jurisdiction guide.", status: "Consultant explanation: review by a named setup consultant before launch" })}
   <div class="wrap">
-    <p class="bridge">So you know what you’ll sell. The first real decision is where the company should live.</p>
-    <div class="split">
-      <div class="split__text">
-        <h2 class="display display--lg">Where will your customers be?</h2>
-        <p>That one answer narrows everything else. If your customers are in the UAE, buying from a shop, a website or a sales team on the ground, you’ll usually need a mainland licence. If they’re abroad, or you sell online and invoice from here, a free zone often costs less to start and keeps 100% ownership simple.</p>
-        <p>Then come three more questions: which <strong>activity</strong> goes on the licence, what kind of <strong>premises</strong> the authority expects, and how many <strong>visas</strong> you’ll need in the first year. Bring your answers to the first meeting. Your consultant confirms what your activity allows before you pay anything.</p>
-        ${personCard(ayesha, "Runs first meetings with founders choosing between mainland and free zone")}
+    <header class="head">
+      <h2 class="display display--lg">Where will your customers be?</h2>
+      <p class="head__lede">It’s the first thing a consultant asks, because the answer decides the licence, the premises and the visas you can hold.</p>
+    </header>
+    <div class="spread">
+      <div class="spread__text">
+        <p>Customers in the UAE, whether shoppers, local companies or government buyers, usually point to a mainland licence. Customers abroad or online usually point to a free zone, which costs less to start.</p>
+        <p>Three details settle it: the activity on the licence, the premises the authority expects, and how many visas you need in year one. Bring those to the first meeting. Your consultant confirms what your activity allows before you pay anything.</p>
+        ${personCard(ayesha, "Leads first meetings with founders")}
       </div>
-      <div class="split__aside">
-        <p class="kicker">Two founders, same first meeting <span class="tag">Illustrative</span></p>
-        <div class="duo">
-          <article class="case">
-            <h3>A solo adviser</h3>
-            <p class="case__who">Advises companies in Europe. Works from a laptop. Needs to live in the UAE.</p>
-            <ul class="qa">
-              <li><span>Customers</span>Outside the UAE</li>
-              <li><span>Activity</span>Management consultancy</li>
-              <li><span>Premises</span>A flexi-desk is enough</li>
-              <li><span>Visas</span>One, for themselves</li>
-            </ul>
-            <p class="case__ask"><strong>They’ll ask:</strong> “Can I invoice overseas clients from a free zone company, and what does the visa add to year one?”</p>
-          </article>
-          <article class="case">
-            <h3>A retailer</h3>
-            <p class="case__who">Plans a homeware shop in Sharjah with two staff.</p>
-            <ul class="qa">
-              <li><span>Customers</span>Walk-in shoppers in the UAE</li>
-              <li><span>Activity</span>Retail trading</li>
-              <li><span>Premises</span>A shop with an Ejari lease</li>
-              <li><span>Visas</span>Three: owner and two staff</li>
-            </ul>
-            <p class="case__ask"><strong>They’ll ask:</strong> “Which approvals does the shop need before the licence, and how does the lease affect the visa quota?”</p>
-          </article>
-        </div>
+      <div class="founders">
+        <p class="label">Two founders, one first meeting <span class="muted">· illustrative</span></p>
+        <div class="founders__grid">${founders
+          .map(
+            (f) => `<article class="founder">
+          <h3>${f.name}</h3>
+          <p class="founder__who">${f.who}</p>
+          <dl class="spec">${f.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+          <p class="founder__ask">“${f.ask}”</p>
+        </article>`
+          )
+          .join("")}</div>
       </div>
     </div>
     ${comparisonTable()}
-    <p class="aside-note">These are general rules. Final eligibility depends on your activity and the authority, and your consultant confirms it in the consultation. <a class="link" href="/company-formation-in-uae/">Compare the three setups in detail ${arrow}</a></p>
+    <p class="fineprint">General rules. Final eligibility depends on your activity and the authority, and your consultant confirms it in the consultation. <a class="textlink" href="/company-formation-in-uae/">Compare the three setups in detail ${arrow}</a></p>
   </div>
 </section>
 
-<section class="chapter chapter--cost" id="cost">
-  ${note({ frame: "Home · 4 Costs", source: `Pricing record ${pricing.id} (data/content.mjs), read from helensons.ae/pricing/ on ${dateLong(CAPTURED)}`, canonical: "/pricing/", test: "First-time founder compares first-year and renewal costs side by side, then opens the pricing page.", status: "Published figures · validity date and mainland visa processing to confirm" })}
+<section class="band band--white" id="cost">
+  ${note({ frame: "Home · Costs", source: `Pricing record ${pricing.id} (data/content.mjs), read from helensons.ae/pricing/ on ${dateLong(CAPTURED)}`, canonical: "/pricing/", test: "First-time founder compares first-year and renewal costs side by side, then opens the pricing page.", status: "Published figures · validity date and mainland visa processing to confirm" })}
   <div class="wrap">
-    <p class="bridge">Once you know where, the next question is how much: this year, and every year after.</p>
-    <h2 class="display display--lg">What will it cost to open, and what will it cost to renew?</h2>
-    <p class="lede lede--narrow">Your total depends on the authority, your activity and how many visas you need. Here are three common starting points, with the renewal for the same package beside each first-year price.</p>
+    <header class="head head--center">
+      <h2 class="display display--lg">What will it cost to open, and what will it cost to renew?</h2>
+      <p class="head__lede">Three common starting points, each with the renewal for the same package beside the first-year price.</p>
+    </header>
     ${packageCards(["zero-visa", "one-visa", "mainland"])}
     ${priceMeta()}
-    <div class="row row--links">
+    <div class="center-actions">
       <a class="btn btn--primary" href="/contact/?need=start&amp;topic=quote">Request an itemised quote</a>
-      <a class="link" href="/pricing/">Compare setup and renewal costs for every package ${arrow}</a>
+      <a class="textlink" href="/pricing/">Compare setup and renewal costs for every package ${arrow}</a>
     </div>
   </div>
 </section>
 
-<section class="chapter chapter--after" id="after">
-  ${note({ frame: "Home · 5 Life after the licence", source: "Services and steps from live banking, accounting, visa and renewal pages. People and titles from /about/.", canonical: "/services/#run", test: "Each moment links to the matching service. Bank wording states the bank decides independently.", status: "Which named person fronts banking and hiring: to confirm" })}
-  <div class="wrap">
-    <h2 class="display display--lg">The licence is issued. Now a customer wants an invoice.</h2>
-    <p class="lede lede--narrow">Four moments come next in most companies’ first year. Here’s what each one asks of you, and what we bring.</p>
-    <ol class="moments">
-      <li class="moment">
-        <p class="moment__when">Week 1–2</p>
-        <h3>Prepare your bank application</h3>
-        <p><strong>Your decision:</strong> which bank to approach, and how you’ll explain your activity, customers and where your money comes from.</p>
-        <p><strong>What we do:</strong> put together a consistent file: licence, MOA, activity description, sample contracts or invoices and source-of-funds documents, so nothing contradicts anything else.</p>
-        <p><strong>You take away:</strong> a complete application file. The bank runs its own checks and makes its own decision; no consultant can promise an account.</p>
-        <p class="moment__who">Banking support team</p>
-        <a class="link" href="/bank-account-opening-assistance-uae/corporate-bank-account-opening/">Corporate bank account support ${arrow}</a>
-      </li>
-      <li class="moment">
-        <p class="moment__when">First invoice</p>
-        <h3>Set up the books</h3>
-        <p><strong>Your decision:</strong> who records your invoices and expenses, and when you’ll need to register for VAT and corporate tax.</p>
-        <p><strong>What we do:</strong> set up Zoho Books, an invoice template with the details your customers will ask for, and a monthly routine for bank reconciliation.</p>
-        <p><strong>You take away:</strong> books that are current from invoice one, and your tax registration dates in writing.</p>
-        ${personCard(renju)}
-        <a class="link" href="/accounting-tax-services-dubai/accounting-bookkeeping-services-dubai/">Accounting and bookkeeping ${arrow}</a>
-      </li>
-      <li class="moment">
-        <p class="moment__when">Month 3–6</p>
-        <h3>Hire your first employee</h3>
-        <p><strong>Your decision:</strong> the role, salary and start date, and whether your premises allow another visa.</p>
-        <p><strong>What we do:</strong> work permit, entry permit, medical, Emirates ID and labour contract, then payroll through WPS.</p>
-        <p><strong>You take away:</strong> a hiring timeline you can share with your new starter.</p>
-        <p class="moment__who">Visa and PRO team</p>
-        <a class="link" href="/uae-residence-visa/investor-partner-employment-visa-uae/">Employment visas ${arrow}</a> <a class="link" href="/pro-services-uae/">PRO services ${arrow}</a>
-      </li>
-      <li class="moment">
-        <p class="moment__when">Month 10–11</p>
-        <h3>Renew the licence</h3>
-        <p><strong>Your decision:</strong> renew as it is, or add an activity, a partner or a new trade name at the same time.</p>
-        <p><strong>What we do:</strong> check your expiry date, lease or Ejari, approvals and fines about 60 days ahead, then file the renewal and any changes together.</p>
-        <p><strong>You take away:</strong> a renewal quote before you commit, and a licence that stays valid.</p>
-        ${personCard(abbas)}
-        <a class="link" href="/company-formation-in-uae/trade-license-renewal-dubai/">Licence renewals and amendments ${arrow}</a>
-      </li>
-    </ol>
+<section class="band band--navy" id="after">
+  ${note({ frame: "Home · Life after the licence", source: "Services and steps from live banking, accounting, visa and renewal pages. People and titles from /about/.", canonical: "/services/#run", test: "Each moment links to the matching service. Bank wording states the bank decides independently.", status: "Which named person fronts banking and hiring: to confirm" })}
+  <div class="wrap after">
+    <header class="after__head">
+      <h2 class="display display--lg">The licence is issued. Now a customer wants an invoice.</h2>
+      <p class="head__lede">Four moments come next in most companies’ first year, and each has someone who handles it.</p>
+    </header>
+    <ol class="moments">${moments
+      .map(
+        (m) => `<li class="moment">
+        <p class="moment__when">${m.when}</p>
+        <h3>${m.title}</h3>
+        <p class="moment__lead">${m.lead}</p>
+        <dl class="spec spec--dark">${m.spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+        <div class="moment__foot">${m.who}<p class="moment__links">${m.links.map(([t, u]) => `<a class="textlink textlink--light" href="${u}">${t} ${arrow}</a>`).join("")}</p></div>
+      </li>`
+      )
+      .join("")}</ol>
   </div>
 </section>
 
-<section class="chapter chapter--story" id="story">
-  ${note({ frame: "Home · 6 Client story", source: `<a href="${story.src}">${story.src}</a> (published with the client’s permission)`, canonical: "/case-studies/ertaqy-fz-llc/", test: "Every statement traces to the published case study. Quote is verbatim.", status: "Client logo/photo: placeholder until an authorised file is supplied" })}
+<section class="band band--paper" id="story">
+  ${note({ frame: "Home · Client story", source: `<a href="${story.src}">${story.src}</a> (published with the client’s permission)`, canonical: "/case-studies/ertaqy-fz-llc/", test: "Every statement traces to the published case study. Quote is verbatim.", status: "Client logo/photo: placeholder until an authorised file is supplied" })}
   <div class="wrap story">
-    <div class="story__text">
-      <p class="kicker">Client story · ${esc(story.client)} · ${esc(story.where)}</p>
-      <h2 class="display display--lg">Setting up from abroad, and the one record that stopped the bank account</h2>
+    <p class="label">Client story · ${esc(story.client)}, ${esc(story.where)}</p>
+    <blockquote class="bigquote"><p>“${esc(story.quote)}”</p><footer>${esc(story.founder)}, ${esc(story.founderRole)}</footer></blockquote>
+    <div class="story__body">
+      <h2 class="display display--md">Setting up from abroad, and the identity record that held up the bank account</h2>
       <dl class="story__steps">
         <div><dt>The question</dt><dd>${esc(story.question)}</dd></div>
         <div><dt>The decision</dt><dd>${esc(story.decision)}</dd></div>
@@ -456,48 +454,40 @@ function home() {
         <div><dt>What the team did</dt><dd><ul>${story.did.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></dd></div>
         <div><dt>The outcome</dt><dd>${esc(story.outcome)}</dd></div>
       </dl>
-      <a class="link" href="/case-studies/ertaqy-fz-llc/">Read the full case study ${arrow}</a> <a class="link" href="/about/#reviews">More reviews and milestones ${arrow}</a>
+      <aside class="story__aside">
+        ${placeholder("Ertaqy FZ-LLC logo or authorised photograph", "Approved logo file or a photograph of the founder, with written consent for web use.")}
+        <p><a class="textlink" href="/case-studies/ertaqy-fz-llc/">Read the full case study ${arrow}</a></p>
+        <p><a class="textlink" href="/about/#reviews">More reviews and milestones ${arrow}</a></p>
+      </aside>
     </div>
-    <aside class="story__side">
-      ${placeholder("Ertaqy FZ-LLC logo or authorised photograph", "Request an approved logo file or a photo of the founder, with written consent for web use.")}
-      <blockquote class="quote"><p>${esc(story.quote)}</p><footer>${esc(story.founder)}, ${esc(story.founderRole)}</footer></blockquote>
-    </aside>
   </div>
 </section>
 
-<section class="chapter chapter--place" id="people">
-  ${note({ frame: "Home · 7 People and place", source: "Founding year and founder from /about/; office details from /contact/ and site footer. Photo: helen-sons-team-office.webp (live site).", canonical: "/contact/", test: "A visitor who wants to meet someone finds the right office, its hours and a map link.", status: "Addresses published; match each to its Google Business Profile before launch" })}
-  <div class="place">
-    <figure class="place__img">
-      <picture>
-        <source media="(max-width: 760px)" srcset="${IMG["team-office-tall"].map((s) => `/assets/img/${s.file} ${s.w}w`).join(", ")}" sizes="100vw">
-        ${img("team-office", { alt: "The Helen & Sons team at the Al Qasimia office in Sharjah", sizes: "100vw" })}
-      </picture>
-      <figcaption>The team at the Al Qasimia office, Sharjah</figcaption>
-    </figure>
-    <div class="wrap place__text">
-      <h2 class="display display--lg">Since 2007, the same promise: someone you can sit down with.</h2>
-      <p>Anna Magritha Duplessis opened Helen and Sons Consultancy in 2007 to help founders get started in the UAE. The firm now works from four offices, with its head office inside SAIF Zone in Sharjah. You can book a meeting there today, bring your passport copy and activity list, and leave knowing which setup fits and what it will cost.</p>
-      <a class="link" href="/about/">Our story and the team ${arrow}</a>
-    </div>
-    <div class="wrap">
-      <ul class="offices">${offices
-        .map(
-          (o) => `<li class="office">
-        <h3>${esc(o.name)}</h3>
-        <p class="office__addr">${o.lines.map(esc).join("<br>")}</p>
-        <p class="office__hours">${esc(o.hours)}</p>
-        <p class="office__links"><a href="${o.map}" rel="noopener">Directions on Google Maps</a> · <a href="tel:${o.phone.tel}">${o.phone.display}</a></p>
-        <a class="link" href="/contact/#${o.key}">What this office handles ${arrow}</a>
-      </li>`
-        )
-        .join("")}</ul>
-    </div>
+<section class="band band--white band--flush" id="people">
+  ${note({ frame: "Home · People and place", source: "Founding year and founder from /about/; office details from /contact/ and site footer. Photo: helen-sons-team-office.webp (live site).", canonical: "/contact/", test: "A visitor who wants to meet someone finds the right office, its hours and a map link.", status: "Addresses published; match each to its Google Business Profile before launch" })}
+  <figure class="cinema">${img("team-cinema", { alt: "The Helen & Sons team at the Al Qasimia office in Sharjah", sizes: "100vw" })}<figcaption class="wrap">The team at the Al Qasimia office, Sharjah</figcaption></figure>
+  <div class="wrap">
+    <header class="head place__head">
+      <h2 class="display display--lg">Since 2007, someone you can sit down with.</h2>
+      <p class="head__lede">Anna Magritha Duplessis opened Helen and Sons Consultancy in 2007 to help founders get started in the UAE. Today you can book a meeting at the SAIF Zone head office, bring your passport copy and activity list, and leave knowing which setup fits and what it will cost.</p>
+      <p><a class="textlink" href="/about/">Our story and the team ${arrow}</a></p>
+    </header>
+    <ul class="offices">${offices
+      .map(
+        (o) => `<li class="office">
+      <h3>${esc(o.name)}</h3>
+      <p class="office__addr">${o.lines.map(esc).join("<br>")}</p>
+      <p class="office__hours">${esc(o.hours)}</p>
+      <p class="office__links"><a href="${o.map}" rel="noopener">Directions</a><a href="tel:${o.phone.tel}">${o.phone.display}</a></p>
+      <a class="textlink" href="/contact/#${o.key}">What this office handles ${arrow}</a>
+    </li>`
+      )
+      .join("")}</ul>
   </div>
 </section>
 
 ${enquiry({})}
-${note({ frame: "Home · 8 Enquiry", source: "Fields reduced from live /contact/ and homepage forms", canonical: "/contact/", test: "Chosen route and topic travel into the payload, the success state and the WhatsApp text. Dock hides while the form is on screen.", status: "Demo submission · TeleCRM and WhatsApp disabled in preview" })}
+${note({ frame: "Home · Enquiry", source: "Fields reduced from live /contact/ and homepage forms", canonical: "/contact/", test: "Chosen route and topic travel into the payload, the success state and the WhatsApp text. Dock hides while the form is on screen.", status: "Demo submission · TeleCRM and WhatsApp disabled in preview" })}
 `;
   page({
     path: "/",

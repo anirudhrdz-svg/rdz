@@ -28,6 +28,40 @@
    "h": 847
   }
  ],
+ "hero-cinema": [
+  {
+   "file": "hero-cinema-800.webp",
+   "w": 800,
+   "h": 298
+  },
+  {
+   "file": "hero-cinema-1400.webp",
+   "w": 1400,
+   "h": 522
+  },
+  {
+   "file": "hero-cinema-1920.webp",
+   "w": 1920,
+   "h": 716
+  }
+ ],
+ "team-cinema": [
+  {
+   "file": "team-cinema-800.webp",
+   "w": 800,
+   "h": 318
+  },
+  {
+   "file": "team-cinema-1400.webp",
+   "w": 1400,
+   "h": 556
+  },
+  {
+   "file": "team-cinema-1920.webp",
+   "w": 1920,
+   "h": 762
+  }
+ ],
  "team-office": [
   {
    "file": "team-office-720.webp",

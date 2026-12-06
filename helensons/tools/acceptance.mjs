@@ -29,8 +29,8 @@ async function fillAndSubmit(page, { name = "Test Founder", contact = "+97150123
   await page.getByRole("link", { name: "I’m starting my first company" }).first().isVisible();
   const card = page.locator("#pkg-one-visa");
   const txt = await card.textContent();
-  check("T1 founder costs", "Home shows first-year and renewal side by side for the same package", /First year\s*AED 11,999/.test(txt) && /Renewal\s*AED 9,500/.test(txt));
-  check("T1 founder costs", "Card states visa allocation and processing", /1 visa/.test(txt) && /processing included/.test(txt));
+  check("T1 founder costs", "Home shows first-year and renewal side by side for the same package", /First year\s*AED\s*11,999/.test(txt) && /Renewal\s*AED\s*9,500/.test(txt));
+  check("T1 founder costs", "Card states visa allocation and processing", /1 investor visa/.test(txt) && /processing included/.test(txt));
   await page.getByRole("link", { name: /Compare setup and renewal costs for every package/ }).click();
   await page.waitForURL("**/pricing/");
   const rows = await page.locator("table.compare--price tbody th").allTextContents();

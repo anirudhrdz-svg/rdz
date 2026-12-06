@@ -21,6 +21,9 @@ JOBS = {
     "hero-conversation": ("helen-sons-dtec-session.webp", (0.0, 0.0, 1.0, 1.0), [720, 1200, 1920]),
     "hero-conversation-tall": ("helen-sons-dtec-session.webp", (0.30, 0.0, 0.92, 1.0), [600, 900]),
     # Team in an identifiable UAE office (Al Qasimia, Sharjah branch signage visible)
+    # Premium pass: cinematic crops that keep the conversation and cut the certificate
+    "hero-cinema": ("helen-sons-dtec-session.webp", (0.0, 0.0, 1.0, 0.64), [800, 1400, 1920]),
+    "team-cinema": ("helen-sons-team-office.webp", (0.0, 0.04, 1.0, 0.72), [800, 1400, 1920]),
     "team-office": ("helen-sons-team-office.webp", None, [720, 1200, 1920]),
     "team-office-tall": ("helen-sons-team-office.webp", (0.18, 0.0, 0.82, 1.0), [600, 900]),
     "founder": ("founder-anna-magritha-duplessis.webp", None, [428]),
@@ -36,7 +39,13 @@ JOBS = {
 
 index = {}
 for key, (name, crop, widths) in JOBS.items():
-    im = Image.open(SRC / name).convert("RGB")
+    im = Image.open(SRC / name)
+    if im.mode in ("RGBA", "LA", "P"):
+        # cutouts: flatten onto the page's paper tone, not black
+        bg = Image.new("RGB", im.size, (246, 243, 238))
+        bg.paste(im.convert("RGBA"), mask=im.convert("RGBA").split()[3])
+        im = bg
+    im = im.convert("RGB")
     if crop:
         w, h = im.size
         im = im.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))

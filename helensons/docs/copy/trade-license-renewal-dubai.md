@@ -129,7 +129,7 @@ _(placeholder: Which authority issued your licence, and what needs doing?)_
 
  Send to a consultant 
 
-We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo: nothing is sent 
+We use these details only to reply to this enquiry. [Privacy policy](/privacy-policy/). Demo form: nothing is sent. 
 
 Received 
 
