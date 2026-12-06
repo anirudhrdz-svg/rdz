@@ -1,0 +1,170 @@
+{
+ "hero-conversation": [
+  {
+   "file": "hero-conversation-720.webp",
+   "w": 720,
+   "h": 420
+  },
+  {
+   "file": "hero-conversation-1200.webp",
+   "w": 1200,
+   "h": 700
+  },
+  {
+   "file": "hero-conversation-1920.webp",
+   "w": 1920,
+   "h": 1120
+  }
+ ],
+ "hero-conversation-tall": [
+  {
+   "file": "hero-conversation-tall-600.webp",
+   "w": 600,
+   "h": 565
+  },
+  {
+   "file": "hero-conversation-tall-900.webp",
+   "w": 900,
+   "h": 847
+  }
+ ],
+ "team-office": [
+  {
+   "file": "team-office-720.webp",
+   "w": 720,
+   "h": 420
+  },
+  {
+   "file": "team-office-1200.webp",
+   "w": 1200,
+   "h": 700
+  },
+  {
+   "file": "team-office-1920.webp",
+   "w": 1920,
+   "h": 1120
+  }
+ ],
+ "team-office-tall": [
+  {
+   "file": "team-office-tall-600.webp",
+   "w": 600,
+   "h": 547
+  },
+  {
+   "file": "team-office-tall-900.webp",
+   "w": 900,
+   "h": 820
+  }
+ ],
+ "founder": [
+  {
+   "file": "founder-428.webp",
+   "w": 428,
+   "h": 583
+  }
+ ],
+ "p-ayesha-sana": [
+  {
+   "file": "p-ayesha-sana-240.webp",
+   "w": 240,
+   "h": 289
+  },
+  {
+   "file": "p-ayesha-sana-480.webp",
+   "w": 480,
+   "h": 578
+  }
+ ],
+ "p-ishfak-faizer": [
+  {
+   "file": "p-ishfak-faizer-240.webp",
+   "w": 240,
+   "h": 289
+  },
+  {
+   "file": "p-ishfak-faizer-480.webp",
+   "w": 480,
+   "h": 578
+  }
+ ],
+ "p-renju-mohan-raj": [
+  {
+   "file": "p-renju-mohan-raj-240.webp",
+   "w": 240,
+   "h": 289
+  },
+  {
+   "file": "p-renju-mohan-raj-480.webp",
+   "w": 480,
+   "h": 578
+  }
+ ],
+ "p-mohamed-rizwan": [
+  {
+   "file": "p-mohamed-rizwan-240.webp",
+   "w": 240,
+   "h": 289
+  },
+  {
+   "file": "p-mohamed-rizwan-480.webp",
+   "w": 480,
+   "h": 578
+  }
+ ],
+ "p-mohamed-abbas": [
+  {
+   "file": "p-mohamed-abbas-240.webp",
+   "w": 240,
+   "h": 289
+  },
+  {
+   "file": "p-mohamed-abbas-480.webp",
+   "w": 480,
+   "h": 578
+  }
+ ],
+ "p-leroy-theo-pereira": [
+  {
+   "file": "p-leroy-theo-pereira-240.webp",
+   "w": 240,
+   "h": 289
+  },
+  {
+   "file": "p-leroy-theo-pereira-480.webp",
+   "w": 480,
+   "h": 578
+  }
+ ],
+ "p-kumaran-kamaraj": [
+  {
+   "file": "p-kumaran-kamaraj-240.webp",
+   "w": 240,
+   "h": 289
+  },
+  {
+   "file": "p-kumaran-kamaraj-480.webp",
+   "w": 480,
+   "h": 578
+  }
+ ],
+ "p-mohamed-najath": [
+  {
+   "file": "p-mohamed-najath-240.webp",
+   "w": 240,
+   "h": 289
+  },
+  {
+   "file": "p-mohamed-najath-480.webp",
+   "w": 480,
+   "h": 578
+  }
+ ],
+ "logo-seal": [
+  {
+   "file": "logo-seal.webp",
+   "w": 165,
+   "h": 163
+  }
+ ]
+}

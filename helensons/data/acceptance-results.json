@@ -1,0 +1,383 @@
+{
+ "ranAt": "2026-12-06T17:07:20.031Z",
+ "results": [
+  {
+   "task": "T1 founder costs",
+   "name": "Home shows first-year and renewal side by side for the same package",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T1 founder costs",
+   "name": "Card states visa allocation and processing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T1 founder costs",
+   "name": "Pricing table has First-year total and Renewal rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T1 founder costs",
+   "name": "Itemised quote action sits beside the comparison",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T1 founder costs",
+   "name": "Answer to the priority question is visible HTML",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T2 market entry",
+   "name": "Form arrives with ‘Expand into the UAE’ selected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T2 market entry",
+   "name": "Payload carries need=expand and topic=market-entry",
+   "ok": true,
+   "detail": "{\"need\":\"expand\",\"topic\":\"market-entry\"}"
+  },
+  {
+   "task": "T2 market entry",
+   "name": "WhatsApp text reflects market entry and is editable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T2 market entry",
+   "name": "Success state explains the next step",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T3 renewal",
+   "name": "Owner shortcut is in the first screen on mobile",
+   "ok": true,
+   "detail": "bottom at 619px of 664px"
+  },
+  {
+   "task": "T3 renewal",
+   "name": "Owner shortcut is first item in the mobile menu",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T3 renewal",
+   "name": "Renewal page opens on ‘When does your trade licence expire?’",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T3 renewal",
+   "name": "Expiry check shows the renewal window and a checklist",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T3 renewal",
+   "name": "Payload carries need=support, topic=renewal and the authority",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "T3 renewal",
+   "name": "WhatsApp opens with the renewal message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /",
+   "name": "No horizontal overflow",
+   "ok": true,
+   "detail": "0px"
+  },
+  {
+   "task": "Mobile /",
+   "name": "Tap targets ≥ 44px (block-level controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /",
+   "name": "No body text under 13px",
+   "ok": true,
+   "detail": "0 elements"
+  },
+  {
+   "task": "Mobile /",
+   "name": "Reduced motion: no reveal animation applied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /",
+   "name": "WhatsApp dock is hidden while the form is on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /",
+   "name": "Keyboard focus visible on first 8 tab stops",
+   "ok": true,
+   "detail": "Skip to content › Show annotations › Preview index › Helen & Sons › Menu › Talk to a consultant › I already have a UAE com › I’m starting my first co"
+  },
+  {
+   "task": "Mobile /pricing/",
+   "name": "No horizontal overflow",
+   "ok": true,
+   "detail": "0px"
+  },
+  {
+   "task": "Mobile /pricing/",
+   "name": "Tap targets ≥ 44px (block-level controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /pricing/",
+   "name": "No body text under 13px",
+   "ok": true,
+   "detail": "0 elements"
+  },
+  {
+   "task": "Mobile /pricing/",
+   "name": "Reduced motion: no reveal animation applied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /pricing/",
+   "name": "WhatsApp dock is hidden while the form is on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /pricing/",
+   "name": "Keyboard focus visible on first 8 tab stops",
+   "ok": true,
+   "detail": "Skip to content › Show annotations › Preview index › Helen & Sons › Menu › Home › request an itemised quot › Helen & Sons package pri"
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/",
+   "name": "No horizontal overflow",
+   "ok": true,
+   "detail": "0px"
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/",
+   "name": "Tap targets ≥ 44px (block-level controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/",
+   "name": "No body text under 13px",
+   "ok": true,
+   "detail": "0 elements"
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/",
+   "name": "Reduced motion: no reveal animation applied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/",
+   "name": "WhatsApp dock is hidden while the form is on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/",
+   "name": "Keyboard focus visible on first 8 tab stops",
+   "ok": true,
+   "detail": "Skip to content › Show annotations › Preview index › Helen & Sons › Menu › Home › Who comes here › The decision"
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/trade-license-renewal-dubai/",
+   "name": "No horizontal overflow",
+   "ok": true,
+   "detail": "0px"
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/trade-license-renewal-dubai/",
+   "name": "Tap targets ≥ 44px (block-level controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/trade-license-renewal-dubai/",
+   "name": "No body text under 13px",
+   "ok": true,
+   "detail": "0 elements"
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/trade-license-renewal-dubai/",
+   "name": "Reduced motion: no reveal animation applied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/trade-license-renewal-dubai/",
+   "name": "WhatsApp dock is hidden while the form is on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /company-formation-in-uae/trade-license-renewal-dubai/",
+   "name": "Keyboard focus visible on first 8 tab stops",
+   "ok": true,
+   "detail": "Skip to content › Show annotations › Preview index › Helen & Sons › Menu › Home › Corporate Services › Who comes here"
+  },
+  {
+   "task": "Mobile /contact/",
+   "name": "No horizontal overflow",
+   "ok": true,
+   "detail": "0px"
+  },
+  {
+   "task": "Mobile /contact/",
+   "name": "Tap targets ≥ 44px (block-level controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /contact/",
+   "name": "No body text under 13px",
+   "ok": true,
+   "detail": "0 elements"
+  },
+  {
+   "task": "Mobile /contact/",
+   "name": "Reduced motion: no reveal animation applied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /contact/",
+   "name": "WhatsApp dock is hidden while the form is on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /contact/",
+   "name": "Keyboard focus visible on first 8 tab stops",
+   "ok": true,
+   "detail": "Skip to content › Show annotations › Preview index › Helen & Sons › Menu › Home › +971 6 522 3555 › +971 6 522 3555"
+  },
+  {
+   "task": "Mobile /about/",
+   "name": "No horizontal overflow",
+   "ok": true,
+   "detail": "0px"
+  },
+  {
+   "task": "Mobile /about/",
+   "name": "Tap targets ≥ 44px (block-level controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /about/",
+   "name": "No body text under 13px",
+   "ok": true,
+   "detail": "0 elements"
+  },
+  {
+   "task": "Mobile /about/",
+   "name": "Reduced motion: no reveal animation applied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /about/",
+   "name": "WhatsApp dock is hidden while the form is on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Mobile /about/",
+   "name": "Keyboard focus visible on first 8 tab stops",
+   "ok": true,
+   "detail": "Skip to content › Show annotations › Preview index › Helen & Sons › Menu › Home › Read them on Google › +971 6 522 3555"
+  },
+  {
+   "task": "Markup /",
+   "name": "One h1, noindex in preview, production canonical",
+   "ok": true,
+   "detail": "https://helensons.ae/"
+  },
+  {
+   "task": "Markup /",
+   "name": "JSON-LD parses",
+   "ok": true,
+   "detail": "Organization"
+  },
+  {
+   "task": "Markup /",
+   "name": "Every image has reserved dimensions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Markup /contact/",
+   "name": "One h1, noindex in preview, production canonical",
+   "ok": true,
+   "detail": "https://helensons.ae/contact/"
+  },
+  {
+   "task": "Markup /contact/",
+   "name": "JSON-LD parses",
+   "ok": true,
+   "detail": "ProfessionalService, ProfessionalService, ProfessionalService, ProfessionalService, BreadcrumbList"
+  },
+  {
+   "task": "Markup /contact/",
+   "name": "Every image has reserved dimensions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Markup /pricing/",
+   "name": "One h1, noindex in preview, production canonical",
+   "ok": true,
+   "detail": "https://helensons.ae/pricing/"
+  },
+  {
+   "task": "Markup /pricing/",
+   "name": "JSON-LD parses",
+   "ok": true,
+   "detail": "BreadcrumbList"
+  },
+  {
+   "task": "Markup /pricing/",
+   "name": "Every image has reserved dimensions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "task": "Markup /company-formation-in-uae/trade-license-renewal-dubai/",
+   "name": "One h1, noindex in preview, production canonical",
+   "ok": true,
+   "detail": "https://helensons.ae/company-formation-in-uae/trade-license-renewal-dubai/"
+  },
+  {
+   "task": "Markup /company-formation-in-uae/trade-license-renewal-dubai/",
+   "name": "JSON-LD parses",
+   "ok": true,
+   "detail": "BreadcrumbList"
+  },
+  {
+   "task": "Markup /company-formation-in-uae/trade-license-renewal-dubai/",
+   "name": "Every image has reserved dimensions",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
