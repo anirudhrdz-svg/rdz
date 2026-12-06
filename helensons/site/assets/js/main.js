@@ -56,7 +56,7 @@
   dlg && $("[data-wa-copy]", dlg).addEventListener("click", (e) => {
     e.preventDefault();
     const t = $("[data-wa-msg]", dlg).value;
-    navigator.clipboard && navigator.clipboard.writeText(t);
+    try { navigator.clipboard && navigator.clipboard.writeText(t).catch(() => {}); } catch (_) {}
     e.target.textContent = "Copied";
     setTimeout(() => (e.target.textContent = "Copy message"), 1500);
   });
@@ -98,17 +98,24 @@
     return [m, ...extra].join("\n");
   }
 
+  // Preset forms from URL parameters (carried from service pages, routes and packages)
+  function preset(p, scope = document) {
+    $$("[data-enquiry]", scope).forEach((sec) => {
+      const form = $("[data-form]", sec), f = form.elements;
+      const n = p.get("need");
+      if (n && LABELS[n]) { const r = $(`input[name=need][value="${n}"]`, form); if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } }
+      if (p.get("topic")) f.topic.value = p.get("topic");
+      if (p.get("package")) f.package.value = p.get("package");
+      const utm = [...p].filter(([k]) => /^(utm_|gclid|fbclid|ref)/.test(k)).map(([k, v]) => `${k}=${v}`).join("&");
+      if (utm) f.utm.value = utm;
+    });
+  }
+  window.hsPreset = preset;
   $$("[data-enquiry]").forEach((sec) => {
     const form = $("[data-form]", sec), success = $("[data-success]", sec);
     const f = form.elements;
-    // Preset from URL (carried from service pages, routes and packages) unless the page already chose one
-    const pNeed = params.get("need");
-    if (pNeed && LABELS[pNeed]) { const r = $(`input[name=need][value="${pNeed}"]`, form); r && (r.checked = true); }
-    if (params.get("topic")) f.topic.value = params.get("topic");
-    if (params.get("package")) f.package.value = params.get("package");
-    f.source_page.value = location.pathname;
-    const utm = [...params].filter(([k]) => /^(utm_|gclid|fbclid|ref)/.test(k)).map(([k, v]) => `${k}=${v}`).join("&");
-    f.utm.value = utm;
+    const pg = sec.closest("[data-page]");
+    f.source_page.value = pg ? "/" + pg.dataset.page + "/" : location.pathname;
 
     const hint = () => {
       const r = $("input[name=need]:checked", form);
@@ -171,6 +178,8 @@
     });
   });
 
+  preset(params);
+
   // Buttons that jump to the form with a route preselected
   $$("[data-preset-need]").forEach((b) => b.addEventListener("click", () => {
     const r = $(`input[name=need][value="${b.dataset.presetNeed}"]`);
@@ -196,7 +205,7 @@
   if (rt) {
     const exp = $("[data-exp]", rt), auth = $("[data-auth]", rt), out = $("[data-renew-out]", rt);
     const MAINLAND = ["det", "sedd", "ajman-ded"];
-    const enq = $("[data-enquiry]");
+    const enq = (rt.closest("[data-page]") || document).querySelector("[data-enquiry]");
     const render = () => {
       if (!exp.value) return;
       const days = Math.round((new Date(exp.value + "T00:00:00") - new Date(new Date().toDateString())) / 864e5);
@@ -216,7 +225,7 @@
         enq.dataset.expiry = exp.value;
         const r = $('input[name=need][value="support"]', enq); r && (r.checked = true);
         const ta = $("[data-msg]", enq);
-        if (ta && !ta.value) ta.value = `Licence renewal. Issuing authority: ${a ? aText : "not sure"}. Expiry: ${exp.value}.`;
+        if (ta && (!ta.value || ta.dataset.auto)) { ta.value = `Licence renewal. Issuing authority: ${a ? aText : "not sure"}. Expiry: ${exp.value}.`; ta.dataset.auto = "1"; ta.addEventListener("input", () => delete ta.dataset.auto, { once: true }); }
       }
     };
     exp.addEventListener("change", render);
