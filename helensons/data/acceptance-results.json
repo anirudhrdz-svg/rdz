@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-06T17:37:27.819Z",
+ "ranAt": "2026-12-06T18:17:12.575Z",
  "results": [
   {
    "task": "T1 founder costs",
@@ -59,7 +59,7 @@
    "task": "T3 renewal",
    "name": "Owner shortcut is in the first screen on mobile",
    "ok": true,
-   "detail": "bottom at 638px of 664px"
+   "detail": "bottom at 637px of 664px"
   },
   {
    "task": "T3 renewal",
@@ -125,7 +125,7 @@
    "task": "Mobile /",
    "name": "Keyboard focus visible on first 8 tab stops",
    "ok": true,
-   "detail": "Skip to content › Show annotations › Preview index › Helen & Sons › Menu › Talk to a consultant › I already have a UAE com › I’m starting my first co"
+   "detail": "Skip to content › Show annotations › Preview index › Helen & Sons › Menu › Talk to a consultant › I already have a UAE com › 01\n        I’m starting "
   },
   {
    "task": "Mobile /pricing/",

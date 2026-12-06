@@ -73,6 +73,8 @@ Renju Mohan Raj Senior Accountant Sets up the books and leads monthly reconcilia
 - [Corporate tax registration and filing](/accounting-tax-services-dubai/corporate-tax-registration-filing-uae/) 
 - [Payroll and audit support](/accounting-tax-services-dubai/payroll-audit-support-uae/), once you hire 
 
+Get started 
+
 ## Hand over the books 
 
 Tell us roughly how many invoices and bills you handle each month, and whether you’re registered for VAT. 

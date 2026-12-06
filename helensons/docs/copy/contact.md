@@ -14,6 +14,8 @@ Contact
 
 Send a note below, call [+971 6 522 3555](tel:+97165223555), or visit one of four offices, Mon–Sat 9:00–18:00. 
 
+Get started 
+
 ## What are you trying to get done? 
 
 Choose one, tell us a few lines about it, and say how you’d like us to reply. A consultant answers during office hours, Mon–Sat 9:00–18:00. 

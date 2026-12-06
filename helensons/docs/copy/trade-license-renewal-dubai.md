@@ -97,6 +97,8 @@ For a Dubai mainland licence with a valid Ejari, no fines and no changes, the on
 - [Visa renewals for you, your staff and family](/uae-residence-visa/) 
 - [Corporate tax registration and filing](/accounting-tax-services-dubai/corporate-tax-registration-filing-uae/) 
 
+Get started 
+
 ## Start your renewal 
 
 Send your licence’s issuing authority and expiry date. We’ll check your status and fines and reply with a renewal quote. 

@@ -232,3 +232,12 @@
     auth.addEventListener("change", render);
   }
 })();
+
+// Home: header floats over the photograph, then turns solid once the page scrolls.
+(() => {
+  const mh = document.querySelector(".masthead");
+  if (!mh || !document.body.classList.contains("home")) return;
+  const set = () => mh.classList.toggle("is-solid", window.scrollY > 24);
+  set();
+  window.addEventListener("scroll", set, { passive: true });
+})();

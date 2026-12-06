@@ -158,6 +158,8 @@ Do I need to be in the UAE to set up?
 
 Not for the licence itself in most cases. You’ll need to be here for the visa medical and Emirates ID biometrics, and most banks will want to meet you. 
 
+Get started 
+
 ## Ready to compare your options? 
 
 Tell us your activity, where your customers are and how many visas you need. We’ll reply with two or three routes and the first-year and renewal cost of each. 

@@ -47,6 +47,9 @@ function waLink(text, label = "Message us on WhatsApp", cls = "btn btn--wa") {
 }
 const waIcon = `<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>`;
 const arrow = `<span aria-hidden="true" class="arr">→</span>`;
+const sparkle = `<svg class="chip__ic" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg>`;
+const goSvg = `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></svg>`;
+const goIcon = `<span class="btn__ic" aria-hidden="true">${goSvg}</span>`;
 
 // ---------- layout ----------
 function header(path) {
@@ -77,7 +80,7 @@ function header(path) {
       <a class="nav-link" href="/contact/"${cur("/contact/")}>Contact</a>
     </nav>
     <div class="masthead__cta">
-      <a class="btn btn--primary btn--sm" href="/contact/">Talk to a consultant</a>
+      <a class="btn btn--pill btn--primary btn--sm" href="/contact/">Talk to a consultant${goIcon}</a>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-btn__bars" aria-hidden="true"></span><span>Menu</span></button>
   </div>
@@ -255,11 +258,13 @@ const needs = [
   { v: "expand", label: "Expand into the UAE", hint: "Where is your business today, and what would the UAE entity do?" },
   { v: "support", label: "Get support for my company", hint: "Which authority issued your licence, and what needs doing?" },
 ];
-function enquiry({ id = "talk", heading = "What are you trying to get done?", intro, preset = {}, compact = false } = {}) {
+function enquiry({ id = "talk", heading = "What are you trying to get done?", intro, preset = {}, compact = false, photo = "" } = {}) {
   const need = preset.need || "";
-  return `<section class="enquiry${compact ? " enquiry--compact" : ""}" id="${id}" aria-labelledby="${id}-h" data-enquiry>
+  return `<section class="enquiry${compact ? " enquiry--compact" : ""}${photo ? " enquiry--photo" : ""}" id="${id}" aria-labelledby="${id}-h" data-enquiry>
+  ${photo ? `<div class="enquiry__media">${img(photo, { alt: "", sizes: "100vw" })}</div>` : ""}
   <div class="wrap enquiry__in">
     <div class="enquiry__head">
+      <p class="chip chip--light">${sparkle}Get started</p>
       <h2 id="${id}-h" class="display">${esc(heading)}</h2>
       <p>${intro || "Choose one, tell us a few lines about it, and say how you’d like us to reply. A consultant answers during office hours, Mon–Sat 9:00–18:00."}</p>
       <p class="small">Prefer to talk now? Call <a href="tel:${site.phone.tel}">${site.phone.display}</a>.</p>
@@ -287,7 +292,7 @@ function enquiry({ id = "talk", heading = "What are you trying to get done?", in
       <div class="field"><label for="${id}-contact" data-contact-label>WhatsApp number</label><input id="${id}-contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+971 5x xxx xxxx"></div>
       <div class="field"><label for="${id}-msg">What do you need?</label><textarea id="${id}-msg" name="message" rows="4" required data-msg placeholder="${esc((needs.find((n) => n.v === need) || needs[0]).hint)}"></textarea></div>
       <p class="form__error" role="alert" hidden data-error></p>
-      <button class="btn btn--primary btn--block" type="submit">Send to a consultant</button>
+      <button class="btn btn--pill btn--primary btn--block" type="submit">Send to a consultant${goIcon}</button>
       <p class="small">We use these details only to reply to this enquiry. <a href="/privacy-policy/">Privacy policy</a>. <span class="demo">Demo form: nothing is sent.</span></p>
     </form>
     <div class="success" hidden data-success tabindex="-1">
@@ -347,103 +352,133 @@ function home() {
     { name: "A solo adviser", who: "Advises companies in Europe from a laptop, and wants to live in the UAE.", rows: [["Customers", "Outside the UAE"], ["Activity", "Management consultancy"], ["Premises", "A flexi-desk is enough"], ["Visas", "One, for themselves"]], ask: "Can I invoice overseas clients from a free zone company, and what does the visa add to year one?" },
     { name: "A retailer", who: "Plans a homeware shop in Sharjah with two staff.", rows: [["Customers", "Walk-in shoppers in the UAE"], ["Activity", "Retail trading"], ["Premises", "A shop with an Ejari lease"], ["Visas", "Three: owner and two staff"]], ask: "Which approvals does the shop need before the licence, and how does the lease affect the visa quota?" },
   ];
+  const team = [
+    [ayesha, "Leads first meetings with founders", "/about/#team"],
+    [renju, "Sets up books, VAT and corporate tax", "/about/#team"],
+    [abbas, "Leads renewals and the follow-up after setup", "/about/#team"],
+  ];
+  const facts = [
+    ["2007", "Year the firm opened"],
+    ["4", "Offices in Sharjah, Dubai and Ajman"],
+    [`AED ${pkg("zero-visa").firstYear.toLocaleString("en-US")}`, "Lowest published first-year package"],
+  ];
   const body = `
-<section class="hero">
-  ${note({ frame: "Home · Hero", source: "Brief headline and sub-copy. Image: helen-sons-dtec-session.webp from the live site, cinematic crop (interim)", canonical: "/", test: "Existing owner reaches renewal support from the first screen via “I already have a UAE company”.", status: "Image interim → replace with Shot A (adviser listening across a desk)" })}
-  <div class="wrap hero__in">
-    <p class="hero__descriptor">UAE business setup and corporate services consultancy, since 2007</p>
-    <p class="hero__scene">“Can you send the proposal from your UAE company?”</p>
-    <h1 class="display display--xl">Your first UAE client is waiting. Let’s get your company ready.</h1>
-    <div class="hero__foot">
-      <p class="hero__lede">Tell us what you’ll sell, who you’ll sell to and whether you need a visa. We’ll walk you through your setup options, first-year costs and what to expect at renewal.</p>
-      <div class="hero__actions">
-        <a class="btn btn--light btn--lg" href="#talk" data-preset-need="start">Talk to a consultant</a>
-        <a class="textlink textlink--light" href="/services/#run">I already have a UAE company ${arrow}</a>
-      </div>
+<section class="xhero">
+  ${note({ frame: "Home · Hero", source: "Brief headline and sub-copy. Image: helen-sons-dtec-session.webp from the live site (interim)", canonical: "/", test: "Existing owner reaches renewal support from the first screen via “I already have a UAE company”.", status: "Image interim → replace with Shot A (adviser listening across a desk)" })}
+  <div class="xhero__media">${img("hero-cinema", { alt: "Two Helen & Sons consultants listening to a client at the Al Qasimia office", sizes: "100vw", eager: true })}</div>
+  <div class="xhero__in wrap wrap--wide">
+    <div class="xhero__copy">
+      <p class="chip chip--light">${sparkle}UAE business setup and corporate services, since 2007</p>
+      <h1 class="display display--xl">Your first UAE client is waiting. Let’s get your company ready.</h1>
+      <p class="xhero__lede">Tell us what you’ll sell, who you’ll sell to and whether you need a visa. We’ll walk you through your setup options, first-year costs and what to expect at renewal.</p>
+    </div>
+    <div class="xhero__actions">
+      <a class="btn btn--pill btn--light" href="#talk" data-preset-need="start">Talk to a consultant${goIcon}</a>
+      <a class="textlink textlink--light" href="/services/#run">I already have a UAE company ${arrow}</a>
     </div>
   </div>
-  <figure class="hero__media">
-    ${img("hero-cinema", { alt: "Two Helen & Sons consultants listening to a client at the Al Qasimia office", sizes: "100vw", eager: true })}
-  </figure>
-  <nav class="wrap hero__routes" aria-label="Where are you starting from?">
-    <p class="label label--light">Where are you starting from?</p>
-    ${routeLinks()}
-  </nav>
 </section>
 
-<section class="band band--paper" id="where">
+<section class="sec sec--paper sec--tight" aria-labelledby="routes-h">
+  <div class="wrap wrap--wide">
+    <header class="head head--center">
+      <p class="chip">${sparkle}Where are you starting from?</p>
+      <h2 id="routes-h" class="statement">“Can you send the proposal from your UAE company?” Most of our clients start with a question like this. Pick the one closest to yours.</h2>
+    </header>
+    <ul class="rcards">${routes
+      .map(
+        (r, i) => `<li><a class="rcard" href="${r.href}" data-route="${r.key}">
+        <span class="rcard__n">0${i + 1}</span>
+        <span class="rcard__label">${r.label}</span>
+        <span class="rcard__sub">${r.sub}</span>
+        <span class="rcard__go" aria-hidden="true">${goSvg}</span>
+      </a></li>`
+      )
+      .join("")}</ul>
+    <p class="center-actions"><a class="textlink" href="/services/">See all services ${arrow}</a></p>
+  </div>
+</section>
+
+<section class="sec sec--white" id="where">
   ${note({ frame: "Home · First decision", source: "Comparison factors from live /company-formation-in-uae/ and homepage jurisdiction copy. Founder examples are illustrative.", canonical: "/company-formation-in-uae/", test: "First-time founder can tell which questions apply to them and open the matching jurisdiction guide.", status: "Consultant explanation: review by a named setup consultant before launch" })}
-  <div class="wrap">
-    <header class="head">
-      <h2 class="display display--lg">Where will your customers be?</h2>
+  <div class="wrap wrap--wide">
+    <header class="head head--split">
+      <div>
+        <p class="chip">${sparkle}The first decision</p>
+        <h2 class="display display--lg">Where will your customers be?</h2>
+      </div>
       <p class="head__lede">It’s the first thing a consultant asks, because the answer decides the licence, the premises and the visas you can hold.</p>
     </header>
-    <div class="spread">
-      <div class="spread__text">
+    <div class="where">
+      <article class="card card--intro">
         <p>Customers in the UAE, whether shoppers, local companies or government buyers, usually point to a mainland licence. Customers abroad or online usually point to a free zone, which costs less to start.</p>
-        <p>Three details settle it: the activity on the licence, the premises the authority expects, and how many visas you need in year one. Bring those to the first meeting. Your consultant confirms what your activity allows before you pay anything.</p>
+        <p>Three details settle it: the activity on the licence, the premises the authority expects, and how many visas you need in year one. Your consultant confirms what your activity allows before you pay anything.</p>
         ${personCard(ayesha, "Leads first meetings with founders")}
-      </div>
-      <div class="founders">
-        <p class="label">Two founders, one first meeting <span class="muted">· illustrative</span></p>
-        <div class="founders__grid">${founders
-          .map(
-            (f) => `<article class="founder">
-          <h3>${f.name}</h3>
-          <p class="founder__who">${f.who}</p>
-          <dl class="spec">${f.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-          <p class="founder__ask">“${f.ask}”</p>
-        </article>`
-          )
-          .join("")}</div>
-      </div>
+      </article>
+      ${founders
+        .map(
+          (f) => `<article class="card founder">
+        <p class="founder__tag">Illustrative founder</p>
+        <h3>${f.name}</h3>
+        <p class="founder__who">${f.who}</p>
+        <dl class="spec">${f.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+        <p class="founder__ask">“${f.ask}”</p>
+      </article>`
+        )
+        .join("")}
     </div>
-    ${comparisonTable()}
+    <div class="card card--table">${comparisonTable()}</div>
     <p class="fineprint">General rules. Final eligibility depends on your activity and the authority, and your consultant confirms it in the consultation. <a class="textlink" href="/company-formation-in-uae/">Compare the three setups in detail ${arrow}</a></p>
   </div>
 </section>
 
-<section class="band band--white" id="cost">
+<section class="sec sec--paper" id="cost">
   ${note({ frame: "Home · Costs", source: `Pricing record ${pricing.id} (data/content.mjs), read from helensons.ae/pricing/ on ${dateLong(CAPTURED)}`, canonical: "/pricing/", test: "First-time founder compares first-year and renewal costs side by side, then opens the pricing page.", status: "Published figures · validity date and mainland visa processing to confirm" })}
-  <div class="wrap">
+  <div class="wrap wrap--wide">
     <header class="head head--center">
+      <p class="chip">${sparkle}Packages and costs</p>
       <h2 class="display display--lg">What will it cost to open, and what will it cost to renew?</h2>
       <p class="head__lede">Three common starting points, each with the renewal for the same package beside the first-year price.</p>
+      <p class="center-actions"><a class="btn btn--pill btn--primary" href="/contact/?need=start&amp;topic=quote">Request an itemised quote${goIcon}</a></p>
     </header>
     ${packageCards(["zero-visa", "one-visa", "mainland"])}
     ${priceMeta()}
-    <div class="center-actions">
-      <a class="btn btn--primary" href="/contact/?need=start&amp;topic=quote">Request an itemised quote</a>
-      <a class="textlink" href="/pricing/">Compare setup and renewal costs for every package ${arrow}</a>
+    <p class="center-actions"><a class="textlink" href="/pricing/">Compare setup and renewal costs for every package ${arrow}</a></p>
+  </div>
+</section>
+
+<section class="sec sec--white" id="after">
+  ${note({ frame: "Home · Life after the licence", source: "Services and steps from live banking, accounting, visa and renewal pages. People and titles from /about/.", canonical: "/services/#run", test: "Each moment links to the matching service. Bank wording states the bank decides independently.", status: "Which named person fronts banking and hiring: to confirm" })}
+  <div class="wrap wrap--wide">
+    <header class="head head--split">
+      <div>
+        <p class="chip">${sparkle}After the licence</p>
+        <h2 class="display display--lg">The licence is issued. Now a customer wants an invoice.</h2>
+      </div>
+      <p class="head__lede">Four moments come next in most companies’ first year, and each has someone who handles it.</p>
+    </header>
+    <div class="acc">
+      <div class="acc__list">${moments
+        .map(
+          (m, i) => `<details class="acc__item" name="moments"${i === 0 ? " open" : ""}>
+        <summary><span class="acc__n">0${i + 1}</span><span class="acc__t"><span class="acc__when">${m.when}</span>${m.title}</span><span class="acc__chev" aria-hidden="true"></span></summary>
+        <div class="acc__body">
+          <p class="acc__lead">${m.lead}</p>
+          <dl class="spec">${m.spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+          <div class="acc__foot">${m.who}<p class="acc__links">${m.links.map(([t, u]) => `<a class="textlink" href="${u}">${t} ${arrow}</a>`).join("")}</p></div>
+        </div>
+      </details>`
+        )
+        .join("")}</div>
+      <figure class="acc__media">${img("team-office-tall", { alt: "Helen & Sons consultants at the Al Qasimia office, Sharjah", sizes: "(max-width: 900px) 100vw, 46vw" })}</figure>
     </div>
   </div>
 </section>
 
-<section class="band band--navy" id="after">
-  ${note({ frame: "Home · Life after the licence", source: "Services and steps from live banking, accounting, visa and renewal pages. People and titles from /about/.", canonical: "/services/#run", test: "Each moment links to the matching service. Bank wording states the bank decides independently.", status: "Which named person fronts banking and hiring: to confirm" })}
-  <div class="wrap after">
-    <header class="after__head">
-      <h2 class="display display--lg">The licence is issued. Now a customer wants an invoice.</h2>
-      <p class="head__lede">Four moments come next in most companies’ first year, and each has someone who handles it.</p>
-    </header>
-    <ol class="moments">${moments
-      .map(
-        (m) => `<li class="moment">
-        <p class="moment__when">${m.when}</p>
-        <h3>${m.title}</h3>
-        <p class="moment__lead">${m.lead}</p>
-        <dl class="spec spec--dark">${m.spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-        <div class="moment__foot">${m.who}<p class="moment__links">${m.links.map(([t, u]) => `<a class="textlink textlink--light" href="${u}">${t} ${arrow}</a>`).join("")}</p></div>
-      </li>`
-      )
-      .join("")}</ol>
-  </div>
-</section>
-
-<section class="band band--paper" id="story">
+<section class="sec sec--ink" id="story">
   ${note({ frame: "Home · Client story", source: `<a href="${story.src}">${story.src}</a> (published with the client’s permission)`, canonical: "/case-studies/ertaqy-fz-llc/", test: "Every statement traces to the published case study. Quote is verbatim.", status: "Client logo/photo: placeholder until an authorised file is supplied" })}
-  <div class="wrap story">
-    <p class="label">Client story · ${esc(story.client)}, ${esc(story.where)}</p>
+  <div class="wrap wrap--wide story">
+    <p class="chip chip--light">${sparkle}Client story · ${esc(story.client)}, ${esc(story.where)}</p>
     <blockquote class="bigquote"><p>“${esc(story.quote)}”</p><footer>${esc(story.founder)}, ${esc(story.founderRole)}</footer></blockquote>
     <div class="story__body">
       <h2 class="display display--md">Setting up from abroad, and the identity record that held up the bank account</h2>
@@ -456,22 +491,31 @@ function home() {
       </dl>
       <aside class="story__aside">
         ${placeholder("Ertaqy FZ-LLC logo or authorised photograph", "Approved logo file or a photograph of the founder, with written consent for web use.")}
-        <p><a class="textlink" href="/case-studies/ertaqy-fz-llc/">Read the full case study ${arrow}</a></p>
-        <p><a class="textlink" href="/about/#reviews">More reviews and milestones ${arrow}</a></p>
+        <p><a class="btn btn--pill btn--light" href="/case-studies/ertaqy-fz-llc/">Read the full case study${goIcon}</a></p>
+        <p><a class="textlink textlink--light" href="/about/#reviews">More reviews and milestones ${arrow}</a></p>
       </aside>
     </div>
   </div>
 </section>
 
-<section class="band band--white band--flush" id="people">
-  ${note({ frame: "Home · People and place", source: "Founding year and founder from /about/; office details from /contact/ and site footer. Photo: helen-sons-team-office.webp (live site).", canonical: "/contact/", test: "A visitor who wants to meet someone finds the right office, its hours and a map link.", status: "Addresses published; match each to its Google Business Profile before launch" })}
-  <figure class="cinema">${img("team-cinema", { alt: "The Helen & Sons team at the Al Qasimia office in Sharjah", sizes: "100vw" })}<figcaption class="wrap">The team at the Al Qasimia office, Sharjah</figcaption></figure>
-  <div class="wrap">
-    <header class="head place__head">
+<section class="sec sec--white" id="people">
+  ${note({ frame: "Home · People and place", source: "Founding year and founder from /about/; office details from /contact/ and site footer. Headshots and titles from /about/.", canonical: "/contact/", test: "A visitor who wants to meet someone finds the right office, its hours and a map link.", status: "Addresses published; match each to its Google Business Profile before launch" })}
+  <div class="wrap wrap--wide">
+    <header class="head head--center">
+      <p class="chip">${sparkle}People and place</p>
       <h2 class="display display--lg">Since 2007, someone you can sit down with.</h2>
       <p class="head__lede">Anna Magritha Duplessis opened Helen and Sons Consultancy in 2007 to help founders get started in the UAE. Today you can book a meeting at the SAIF Zone head office, bring your passport copy and activity list, and leave knowing which setup fits and what it will cost.</p>
-      <p><a class="textlink" href="/about/">Our story and the team ${arrow}</a></p>
     </header>
+    <ul class="facts">${facts.map(([n, t]) => `<li class="fact"><strong>${n}</strong><span>${t}</span></li>`).join("")}</ul>
+    <ul class="team">${team
+      .map(
+        ([p, line, href]) => `<li class="tcard">
+        <div class="tcard__img">${img(p.img, { alt: `${p.name}, ${p.role}`, sizes: "(max-width: 760px) 100vw, 33vw" })}<a class="tcard__go" href="${href}" aria-label="More about ${esc(p.name)}">${goSvg}</a></div>
+        <p class="tcard__name"><strong>${esc(p.name)}</strong> <span>· ${esc(p.role)}</span></p>
+        <p class="tcard__line">${esc(line)}</p>
+      </li>`
+      )
+      .join("")}</ul>
     <ul class="offices">${offices
       .map(
         (o) => `<li class="office">
@@ -483,10 +527,11 @@ function home() {
     </li>`
       )
       .join("")}</ul>
+    <p class="center-actions"><a class="textlink" href="/about/">Our story and the whole team ${arrow}</a></p>
   </div>
 </section>
 
-${enquiry({})}
+${enquiry({ photo: "team-cinema" })}
 ${note({ frame: "Home · Enquiry", source: "Fields reduced from live /contact/ and homepage forms", canonical: "/contact/", test: "Chosen route and topic travel into the payload, the success state and the WhatsApp text. Dock hides while the form is on screen.", status: "Demo submission · TeleCRM and WhatsApp disabled in preview" })}
 `;
   page({

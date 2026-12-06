@@ -98,6 +98,8 @@ Yes. The cost of adding a visa depends on your free zone and office type, so ask
 
 [Not sure which setup fits? Compare mainland, free zone and offshore → ](/company-formation-in-uae/) 
 
+Get started 
+
 ## Get the cost for your activity 
 
 Tell us your activity, the emirate you prefer and how many visas you need. We’ll send an itemised quote with first-year and renewal totals. 
