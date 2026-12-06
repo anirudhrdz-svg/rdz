@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /cms/wp-admin/
+Disallow: /cms/wp-json/
+Sitemap: https://nestforlives.com/sitemap.xml

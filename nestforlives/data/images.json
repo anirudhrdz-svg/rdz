@@ -1,0 +1,210 @@
+{
+ "film-doorway": {
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ],
+  "kind": "film"
+ },
+ "film-grandmother": {
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ],
+  "kind": "film"
+ },
+ "film-garden": {
+  "w": 1920,
+  "h": 1080,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ],
+  "kind": "film"
+ },
+ "film-garden-tall": {
+  "w": 921,
+  "h": 1080,
+  "sizes": [
+   480,
+   800,
+   921
+  ],
+  "kind": "film"
+ },
+ "courtyard": {
+  "w": 1280,
+  "h": 720,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1280
+  ],
+  "kind": "illustrative"
+ },
+ "embrace-tall": {
+  "w": 799,
+  "h": 1024,
+  "sizes": [
+   480,
+   799
+  ],
+  "kind": "illustrative"
+ },
+ "loom": {
+  "w": 1448,
+  "h": 1086,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1448
+  ],
+  "kind": "illustrative"
+ },
+ "concept-sling": {
+  "w": 724,
+  "h": 724,
+  "sizes": [
+   480,
+   724
+  ],
+  "kind": "concept"
+ },
+ "concept-cover": {
+  "w": 724,
+  "h": 724,
+  "sizes": [
+   480,
+   724
+  ],
+  "kind": "concept"
+ },
+ "concept-hipseat": {
+  "w": 724,
+  "h": 724,
+  "sizes": [
+   480,
+   724
+  ],
+  "kind": "concept"
+ },
+ "hipseat": {
+  "w": 880,
+  "h": 525,
+  "sizes": [
+   480,
+   800,
+   880
+  ],
+  "kind": "concept"
+ },
+ "hipseat-detail": {
+  "w": 484,
+  "h": 368,
+  "sizes": [
+   480,
+   484
+  ],
+  "kind": "concept"
+ },
+ "pooram": {
+  "w": 1672,
+  "h": 941,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1600,
+   1672
+  ],
+  "kind": "ai"
+ },
+ "pooram-hands": {
+  "w": 1672,
+  "h": 941,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1600,
+   1672
+  ],
+  "kind": "ai"
+ },
+ "backpain": {
+  "w": 1536,
+  "h": 1024,
+  "sizes": [
+   480,
+   800,
+   1200,
+   1536
+  ],
+  "kind": "ai"
+ },
+ "ill-cloth": {
+  "w": 910,
+  "h": 512,
+  "sizes": [
+   480,
+   800,
+   910
+  ],
+  "kind": "illustration"
+ },
+ "ill-grandmother": {
+  "w": 910,
+  "h": 512,
+  "sizes": [
+   480,
+   800,
+   910
+  ],
+  "kind": "illustration"
+ },
+ "ill-market": {
+  "w": 910,
+  "h": 512,
+  "sizes": [
+   480,
+   800,
+   910
+  ],
+  "kind": "illustration"
+ },
+ "ill-design": {
+  "w": 910,
+  "h": 512,
+  "sizes": [
+   480,
+   800,
+   910
+  ],
+  "kind": "illustration"
+ },
+ "ill-nest": {
+  "w": 910,
+  "h": 512,
+  "sizes": [
+   480,
+   800,
+   910
+  ],
+  "kind": "illustration"
+ }
+}

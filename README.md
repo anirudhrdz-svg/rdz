@@ -1,5 +1,7 @@
 # Clock & Calendar Widget
 
+> **Also in this repository:** `nestforlives/`, a redesign of nestforlives.com (static front end, WordPress kept as CMS) — see [nestforlives/README.md](nestforlives/README.md). And `threebyeva/`, a redesign of threebyeva.com.
+
 An iOS 17+ WidgetKit widget that shows the time, the date and this month's calendar over a photo background.
 
 | Size | Shows |
