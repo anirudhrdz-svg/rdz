@@ -6,6 +6,7 @@
 // WordPress (/cms) stays the CMS and form backend. Journal posts come from data/wp/posts.json
 // (refresh with: node tools/sync-wp.mjs). Images come from data/images.json (python3 tools/images.py).
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as C from "./data/content.mjs";
@@ -18,7 +19,8 @@ const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}`)) || "").spli
 const BASE = (arg("base") || "/").replace(/\/?$/, "/");
 const STAGING = process.argv.includes("--staging");
 const { site } = C;
-const V = Date.now().toString(36);
+// Cache-busting version: a hash of the CSS + JS, so it only changes when they do
+const V = createHash("sha1").update(fs.readFileSync(path.join(ROOT, "src/css/main.css"))).update(fs.readFileSync(path.join(ROOT, "src/js/main.js"))).digest("hex").slice(0, 10);
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /* ---------- helpers ---------------------------------------------------------- */
