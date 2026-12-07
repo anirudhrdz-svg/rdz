@@ -22,20 +22,24 @@ Without voice-over: `helensons-story-music-only.mp4`
 
 All figures and copy come from helensons.ae, /business_setup and /business-setup-dubai (read December 2026).
 
-## Voice-over
+## Sound: in the style of an Apple ad
 
-A calm, unhurried narrator in the style of Apple's films. It speaks only a few lines and leaves the on-screen headlines to the viewer.
+**Voice.** Intimate, unhurried and close-mic'd. It says less than the screen does, and the silences carry as much as the words:
 
-> Every great company starts with an idea. · Yours. · Then come the questions. Which licence. Which visa. Which bank. Where do you even begin? · At Helen and Sons, we make it simple. · Mainland. Free zone. Offshore. We help you choose the right path, with a clear plan from day one. · Then we take care of every step. Your licence. Your visa. Your Emirates ID. Your bank account. · Since two thousand and seven, we've helped more than three thousand four hundred companies start in the UAE. · Your ambition. Our expertise. · Helen and Sons. Let's start yours.
+> Every great company… starts with an idea. · Yours. · Then come the questions. Which licence. Which visa. Which bank. · At Helen and Sons, we make it simple. · Mainland. Free zone. Offshore. We help you choose the right path, with a clear plan from day one. · We take care of every step. Your licence. Your visa. Your Emirates ID. Your bank account. · Since two thousand and seven. Three thousand four hundred companies. And counting. · Your ambition. Our expertise. · Helen and Sons. Let's start yours.
 
-The voice is generated with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (open-weights neural TTS, voice `af_heart`), then EQ'd and compressed and given a small room. The score ducks by about 8 dB under the voice, and the mix is normalised to -14 LUFS for social media. To swap in a recorded human voice, replace the lines in `voiceover.py` with audio clips at the same start times.
+The voice is generated with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (open-weights neural TTS), blending `af_heart` (warm) with `af_nicole` (soft, breathy) at a slow 0.86 speed with long phrase pauses. It is processed like a studio VO: proximity warmth, presence lift, de-essing and two-stage compression, kept almost dry.
+
+**Music.** Minimal piano, a soft 100 bpm electronic pulse (kick, snaps, plucked arpeggio) that builds through the story, and three hard drops to silence: before "Yours.", before "simple." and before "Your ambition." Each drop is followed by a single hit. Sound design is locked to the picture: whooshes on transitions, glints as the cards light, ticks as each timeline step completes, and a chime as the seal draws.
+
+**Mix.** The score ducks about 11 dB under the voice. Both versions are normalised to -14 LUFS for social media. To use a recorded human voice instead, drop the clips in at the same start times in `voiceover.py`.
 
 ## Files
 
 - `index.html`: the film as a seekable web animation. Open it in a browser to play it, scrub it and hear the score.
 - `score.py`: the original ambient score, synthesised in numpy with cues aligned to each scene change (`python3 score.py score.wav`).
 - `helensons-score.m4a`: the score alone; `helensons-mix.m4a`: score plus voice.
-- `voiceover.py`: the voice-over script, timings and mix (`python3 voiceover.py kokoro-v1.0.onnx voices-v1.0.bin score.wav mix.wav af_heart 0.92`).
+- `voiceover.py`: the voice-over script, timings and mix (`python3 voiceover.py kokoro-v1.0.onnx voices-v1.0.bin score.wav mix.wav`; model files from the kokoro-onnx releases).
 - `render.js`: renders the page frame by frame through Playwright into ffmpeg (`node render.js 30 out.mp4 score.wav`).
 
 To re-render after editing copy or timing:
