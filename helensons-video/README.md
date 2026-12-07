@@ -2,7 +2,9 @@
 
 A 53-second storytelling film for [helensons.ae](https://helensons.ae) business setup, styled after Apple's motion language: black stage, large display type, blur-to-sharp reveals, and a single warm sand-gold accent.
 
-**Watch:** `helensons-story.mp4` (1920×1080, 30 fps, H.264 + AAC)
+**Watch:** `helensons-story.mp4` (1920×1080, 30 fps, H.264 + AAC, with voice-over)
+
+Without voice-over: `helensons-story-music-only.mp4`
 
 ## Story
 
@@ -20,11 +22,20 @@ A 53-second storytelling film for [helensons.ae](https://helensons.ae) business 
 
 All figures and copy come from helensons.ae, /business_setup and /business-setup-dubai (read December 2026).
 
+## Voice-over
+
+A calm, unhurried narrator in the style of Apple's films. It speaks only a few lines and leaves the on-screen headlines to the viewer.
+
+> Every great company starts with an idea. · Yours. · Then come the questions. Which licence. Which visa. Which bank. Where do you even begin? · At Helen and Sons, we make it simple. · Mainland. Free zone. Offshore. We help you choose the right path, with a clear plan from day one. · Then we take care of every step. Your licence. Your visa. Your Emirates ID. Your bank account. · Since two thousand and seven, we've helped more than three thousand four hundred companies start in the UAE. · Your ambition. Our expertise. · Helen and Sons. Let's start yours.
+
+The voice is generated with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (open-weights neural TTS, voice `af_heart`), then EQ'd and compressed and given a small room. The score ducks by about 8 dB under the voice, and the mix is normalised to -14 LUFS for social media. To swap in a recorded human voice, replace the lines in `voiceover.py` with audio clips at the same start times.
+
 ## Files
 
 - `index.html`: the film as a seekable web animation. Open it in a browser to play it, scrub it and hear the score.
 - `score.py`: the original ambient score, synthesised in numpy with cues aligned to each scene change (`python3 score.py score.wav`).
-- `helensons-score.m4a`: the rendered score.
+- `helensons-score.m4a`: the score alone; `helensons-mix.m4a`: score plus voice.
+- `voiceover.py`: the voice-over script, timings and mix (`python3 voiceover.py kokoro-v1.0.onnx voices-v1.0.bin score.wav mix.wav af_heart 0.92`).
 - `render.js`: renders the page frame by frame through Playwright into ffmpeg (`node render.js 30 out.mp4 score.wav`).
 
 To re-render after editing copy or timing:
