@@ -16,7 +16,7 @@ Deliverables in this folder:
 | `nestforlives-story-music-only.mp4` | the same picture with the score only, -14 LUFS |
 | `film.html` | the film as a seekable page: one `render(t)` drives every element. Open it in a browser to scrub or play (play needs `build/mix.wav`, so run the build first) |
 | `score.py` | the original score (piano, pulse, drops, sound design locked to picture) → `build/score.wav` |
-| `voiceover.py` | the Kokoro TTS voice-over and its processing chain → `build/vo.wav`. Fails if a line crosses a silence drop |
+| `voiceover.py` | the Kokoro TTS voice-over and its processing chain → `build/vo.wav`. Fails if a passage crosses a drop |
 | `render.js` | renders the page frame by frame with Playwright into ffmpeg → `build/video.mp4`. `--sheet` renders keyframes only |
 | `mix.py` | ducks the music under the voice, normalises to -14 LUFS and muxes both MP4s |
 | `check_vo.py` | Whisper transcript of the voice-over, with times |
@@ -25,20 +25,22 @@ Deliverables in this folder:
 
 ## Story
 
+The film has no cuts. Every scene dissolves into the next, with a blur-to-sharp fade, under one continuous camera push. At the three breaths the music fades over about half a second into a soft room tail. It does not stop dead.
+
 All times are in seconds. The beat grid is 96 bpm, anchored on the hits at 5.25, 16.5 and 41.5.
 
 | # | Beat | Time | On screen | Sound |
 |---|---|---|---|---|
 | 1 | The spark | 0–4.75 | "It starts with a little one, / in your arms." | sparse solo piano |
-| — | drop | 4.75–5.25 | black | **silence** |
+| — | breath | 4.75–5.25 | the line dissolves into "Yours." | music breathes out |
 | 2 | Ownership | 5.25–8.95 | **"Yours."** in gold | deep hit + piano chord, pad |
 | 3 | The problem | 9.0–16.0 | Real carrying worries float, slightly blurred: "My back aches.", "Up, please. Again.", "Too hot to carry.", "Will it fit me?", "Can I see their face?", "Is it safe?"… They then collapse to a single gold point | the pulse enters (kick, snaps) |
-| — | drop | 16.0–16.5 | only the gold point, breathing | **silence** |
+| — | breath | 16.0–16.5 | only the gold point, breathing | music breathes out |
 | 4 | The turn | 16.5–21.4 | NEST FOR LIVES / "A kinder way to carry." The point becomes the golden thread from the website | hit + chord, plucked arpeggio starts |
 | 5 | The options | 21.5–28.9 | "Three ways to carry." Three glass cards light up in turn: The Nest Hip Seat ("For the up-and-down years."), The Nest Sling ("The everyday embrace."), The Nest Cover ("A little shelter."), each marked *In development*. Below them: "Each in handwoven Chanderi cotton." | a glint on each card |
 | 6 | The journey | 29.0–36.1 | "From the loom to your arms." A gold thread draws across and ticks off each step: Woven (by hand, in Chanderi, Madhya Pradesh), Designed (guided by six disciplines), Fitted (sized for Indian bodies), Carried (close to you, every day) | a tick on each step |
 | 7 | The proof | 36.25–41.0 | Counters: **3** carriers in development, **6** design disciplines, **1** handwoven cloth (Chanderi), **2028** first collection planned | pulse at full strength |
-| — | drop | 41.0–41.5 | black | **silence** |
+| — | breath | 41.0–41.5 | the counters dissolve into the tagline | music breathes out |
 | 8 | The promise | 41.5–46.4 | "Carry a little / **more life.**" | hit + chord, piano and pad |
 | 9 | The brand | 46.5–52.5 | The Nest lettering draws on, FOR LIVES wipes in and a light sweeps across. Then "Join the waitlist · nestforlives.com" and "First collection in development · 2028" | chime as the logo forms, resolving chord, fade |
 
@@ -56,22 +58,18 @@ The processing chain is:
 
 The music is ducked 11 dB under the voice. These are the times printed by `voiceover.py`:
 
-| Time (s) | Line |
-|---|---|
-| 0.70–2.04 | It starts with a little one, |
-| 2.55–3.58 | in your arms. |
-| 9.40–10.96 | Every day, you carry them. |
-| 12.30–14.97 | And every day, it asks a little more of you. |
-| 17.70–19.72 | So we're making a kinder way to carry. |
-| 22.30–23.27 | Three carriers. |
-| 24.40–26.72 | Each in handwoven Chanderi cloth. |
-| 29.70–31.30 | Shaped around two bodies. |
-| 32.30–34.50 | Made with Indian summers in mind. |
-| 36.90–38.50 | Coming in 2028. |
-| 42.30–43.73 | Carry a little more life. |
-| 47.70–48.86 | Nest for Lives. |
+Each passage is one take, so the voice keeps its natural phrasing and breath, with no stitched fragments. Times as printed by `voiceover.py`:
 
-No line crosses a silence drop. "Chanderi" is fed to the TTS as "Chun-dery" so it is said the Indian way. Whisper hears it as "chundery".
+| Time (s) | Passage |
+|---|---|
+| 0.60–2.90 | It starts with a little one, in your arms. |
+| 9.30–14.14 | Every day, you carry them. And every day, it asks a little more of you. |
+| 17.30–23.99 | So we're making a kinder way to carry. Three carriers, each in handwoven Chanderi cloth. |
+| 29.40–35.93 | Shaped around two bodies, made with Indian summers in mind, and coming in 2028. |
+| 42.10–43.69 | Carry a little more life. |
+| 47.40–48.63 | Nest for Lives. |
+
+No passage crosses a drop. "Chanderi" is fed to the TTS as "Chun-dery" so it is said the Indian way. Whisper hears it as "chundery".
 
 ## Facts used, and where they come from
 

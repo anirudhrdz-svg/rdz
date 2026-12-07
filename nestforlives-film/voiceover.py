@@ -11,20 +11,18 @@ SR = 48000
 DUR = 52.5
 SILENCES = [(4.75, 5.25), (16.0, 16.5), (41.0, 41.5)]  # music drops: no voice may cross these
 
-# (start in seconds, text as spoken, text as shown in the script). Says less than the screen.
+# (start in seconds, text as spoken, text as shown in the script). Each entry is one passage read in a single take,
+# so the voice keeps its natural flow and breath between phrases (no stitched-together fragments).
 LINES = [
-    (0.70, "It starts with a little one,", "It starts with a little one,"),
-    (2.55, "in your arms.", "in your arms."),
-    (9.40, "Every day, you carry them.", "Every day, you carry them."),
-    (12.30, "And every day, it asks a little more of you.", "And every day, it asks a little more of you."),
-    (17.70, "So we're making a kinder way to carry.", "So we're making a kinder way to carry."),
-    (22.30, "Three carriers.", "Three carriers."),
-    (24.40, "Each in handwoven Chun-dery cloth.", "Each in handwoven Chanderi cloth."),
-    (29.70, "Shaped around two bodies.", "Shaped around two bodies."),
-    (32.30, "Made with Indian summers in mind.", "Made with Indian summers in mind."),
-    (36.90, "Coming in twenty twenty-eight.", "Coming in 2028."),
-    (42.30, "Carry a little more life.", "Carry a little more life."),
-    (47.70, "Nest for Lives.", "Nest for Lives."),
+    (0.60, "It starts with a little one, in your arms.", "It starts with a little one, in your arms."),
+    (9.30, "Every day, you carry them. And every day, it asks a little more of you.",
+           "Every day, you carry them. And every day, it asks a little more of you."),
+    (17.30, "So we're making a kinder way to carry. Three carriers, each in handwoven Chun-dery cloth.",
+            "So we're making a kinder way to carry. Three carriers, each in handwoven Chanderi cloth."),
+    (29.40, "Shaped around two bodies, made with Indian summers in mind, and coming in twenty twenty-eight.",
+            "Shaped around two bodies, made with Indian summers in mind, and coming in 2028."),
+    (42.10, "Carry a little more life.", "Carry a little more life."),
+    (47.40, "Nest for Lives.", "Nest for Lives."),
 ]
 
 def tts():
@@ -33,11 +31,12 @@ def tts():
     voice = 0.62 * k.get_voice_style("af_heart") + 0.38 * k.get_voice_style("af_nicole")  # warm + slightly breathy
     clips = []
     for start, said, _ in LINES:
-        y, sr = k.create(said, voice=voice, speed=0.86, lang="en-us")
+        y, sr = k.create(said, voice=voice, speed=0.88, lang="en-us")
         y = signal.resample_poly(y, SR, sr).astype(np.float64)
         # trim leading/trailing silence so the timings are true
-        env = np.convolve(np.abs(y), np.ones(480) / 480, "same"); idx = np.where(env > 0.01)[0]
-        y = y[max(0, idx[0] - 240): idx[-1] + 2400]
+        env = np.convolve(np.abs(y), np.ones(480) / 480, "same"); idx = np.where(env > 0.004)[0]
+        y = y[max(0, idx[0] - 1440): idx[-1] + int(0.35 * SR)]   # keep the breath in and the natural release out
+        f = int(0.03 * SR); y[:f] *= np.linspace(0, 1, f); f = int(0.25 * SR); y[-f:] *= np.linspace(1, 0, f) ** 2
         clips.append(y)
     return clips
 

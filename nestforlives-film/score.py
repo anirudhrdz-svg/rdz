@@ -1,5 +1,5 @@
 """Original score, synthesised from scratch (no samples, no licensed music). 96 bpm, D major.
-Sparse solo piano -> soft pulse (kick, snaps, plucked arpeggio) that builds -> hard drops to silence before the
+Sparse solo piano -> soft pulse (kick, snaps, plucked arpeggio) that builds -> soft breaths (a fade into near-silence) before the
 three key lines ('Yours.', the turn, the tagline), each answered by a deep hit and a piano chord.
 Sound design is locked to the picture via CUES (the same times as film.html). Writes build/score.wav (48 kHz stereo)."""
 import os
@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SR, DUR = 48000, 52.5
 BEAT = 60 / 96                     # 0.625 s
 GRID0 = 16.5                       # a downbeat; all section times sit on this grid
-DROPS = [(4.75, 5.25), (16.0, 16.5), (41.0, 41.5)]   # silence, then the hit at the end of each
+DROPS = [(4.75, 5.25), (16.0, 16.5), (41.0, 41.5)]   # the music breathes out into near-silence, then the hit at the end of each
 CUES = {
     "whoosh": [5.05, 8.85, 16.35, 21.35, 28.85, 36.1, 46.35],
     "glint": [22.5, 24.375, 26.25],
@@ -25,9 +25,9 @@ hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 
 def add(x, at, gain=1.0, pan=0.0):
     i = int(at * SR); n = min(len(x), L - i)
-    for a, b in DROPS:   # anything sounding when a drop starts is cut there (40 ms fade): true silence, no tails after
+    for a, b in DROPS:   # anything sounding into a drop breathes out over ~0.45 s (the reverb carries the tail on)
         if at < a and at + n / SR > a:
-            n = int((a - at) * SR); f = min(n, int(0.04 * SR)); x = x[:n].copy(); x[n - f:] *= np.linspace(1, 0, f)
+            n = int((a - at) * SR); f = min(n, int(0.45 * SR)); x = x[:n].copy(); x[n - f:] *= np.cos(np.linspace(0, np.pi / 2, f)) ** 2
     if n <= 0: return
     l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
     mixL[i:i + n] += x[:n] * gain * l * 1.414; mixR[i:i + n] += x[:n] * gain * r * 1.414
@@ -83,7 +83,7 @@ def hit(at):
     y = sub + thump; y[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))
     add(y, at, 0.6)
 
-def whoosh(at, dur=0.9, gain=0.18):
+def whoosh(at, dur=1.3, gain=0.11):
     n = int(dur * SR); t = t_(n); x = rng.standard_normal(n); out = np.zeros(n); blk = 512
     for i in range(0, n, blk):   # a band-pass that sweeps up as it swells
         fc = 300 + 4200 * (i / n) ** 1.5
@@ -157,13 +157,20 @@ for at in CUES["tick"]: tick(at)
 for at in CUES["count"]: tick(at, 0.12)
 for at in CUES["chime"]: chime(at)
 
-# ---------------- master: hard silences at the drops, a gentle bus, fade-out ----------------
+# ---------------- master: a soft room, a gentle bus, fade-out ----------------
 mix = np.stack([mixL, mixR], 1)
 mix = signal.sosfilt(signal.butter(4, 36, "high", fs=SR, output="sos"), mix, axis=0)   # no sub rumble below ~36 Hz
 mix = signal.sosfilt(signal.butter(2, [90, 260], "bandstop", fs=SR, output="sos"), mix, axis=0) * 0.25 + mix * 0.75   # a gentle low-mid dip against mud
 fade = np.ones(L); fo = int(3.0 * SR); fade[-fo:] = np.linspace(1, 0, fo) ** 2; mix *= fade[:, None]
-for a, b in DROPS:   # filters ring a little after the cut: clean them out so each drop is true digital silence
-    i0, i1 = int((a + 0.02) * SR), int(b * SR); mix[i0 - int(0.02 * SR):i0] *= np.linspace(1, 0, int(0.02 * SR))[:, None]; mix[i0:i1] = 0
+# a soft room: a few diffuse feedback delays, so phrases and the drops decay naturally instead of stopping dead
+def room(x, decay=1.6, wet=0.16):
+    out = np.zeros_like(x)
+    for d, pan in [(0.0297, 0), (0.0371, 1), (0.0411, 0), (0.0437, 1), (0.0533, 0), (0.0619, 1)]:
+        k = int(d * SR); g = 10 ** (-3 * d / decay)
+        y = signal.lfilter([1.0], np.r_[1.0, np.zeros(k - 1), -g], x[:, pan])
+        out[:, pan] += signal.lfilter(*signal.butter(1, 5000 / (SR / 2)), y)
+    return x + wet * out / 3
+mix = room(mix)
 mix = np.tanh(mix * 0.9) / 0.9   # soft saturation as a gentle limiter
 mix *= 0.5 / np.abs(mix).max()
 sf.write(os.path.join(HERE, "build/score.wav"), mix.astype(np.float32), SR)

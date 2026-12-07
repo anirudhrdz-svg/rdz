@@ -15,7 +15,7 @@ html, body { background: #000; height: 100%; overflow: hidden; }
 body { display: grid; place-items: center; font-family: "ID", system-ui, sans-serif; color: var(--ivory); -webkit-font-smoothing: antialiased; }
 #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #050605; transform-origin: center; flex: none; }
 .abs { position: absolute; inset: 0; }
-#amb i { position: absolute; border-radius: 50%; filter: blur(120px); will-change: transform, opacity; }
+#amb i { position: absolute; border-radius: 50%; will-change: transform, opacity; }
 #cam { position: absolute; inset: 0; transform-origin: 50% 52%; }
 .scene { position: absolute; inset: 0; opacity: 0; }
 .c { position: absolute; left: 0; right: 0; text-align: center; }
@@ -164,7 +164,7 @@ const lerp = (a, b, x) => a + (b - a) * x;
 
 // Blur-to-sharp fade-up in, soft blur-out. Returns visibility 0..1.
 function reveal(el, t, tin, tout, o = {}) {
-  const din = o.din ?? 1.1, dout = o.dout ?? 0.5, rise = o.rise ?? 34, blur = o.blur ?? 18;
+  const din = o.din ?? 1.1, dout = o.dout ?? 0.9, rise = o.rise ?? 34, blur = o.blur ?? 18;
   const a = expo(prog(t, tin, din)), b = tout == null ? 0 : inout(prog(t, tout, dout));
   const v = a * (1 - b);
   el.style.opacity = v.toFixed(4);
@@ -205,27 +205,30 @@ const SCENES = [["s1", 0, 4.75], ["s2", 5.25, 8.95], ["s3", 9.0, 16.0], ["s4", 1
 
 function render(t) {
   // camera: a slow push inside each scene
-  const cur = SCENES.find(([, a, b]) => t >= a && t < b);
-  for (const [id, a, b] of SCENES) $(id).style.opacity = t >= a && t < b ? 1 : 0;
-  const push = cur ? 1 + 0.04 * ((t - cur[1]) / (cur[2] - cur[1])) : 1;
-  $("cam").style.transform = `scale(${push.toFixed(5)})`;
+  // no cuts: every scene stays mounted and each element dissolves itself, so scenes flow into one another.
+  for (const [id] of SCENES) $(id).style.opacity = 1;
+  // one continuous camera move for the whole film: a slow push with a gentle drift (never resets)
+  const push = 1 + 0.07 * inout(t / DUR), dx = Math.sin(t * 0.11) * 10, dy = Math.cos(t * 0.09) * 6;
+  $("cam").style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${push.toFixed(5)})`;
 
   // ambient light: soft gold and forest glows drifting; quieter in the silences
-  const silent = (t >= 4.75 && t < 5.25) || (t >= 16.0 && t < 16.5) || (t >= 41.0 && t < 41.5);
-  const energy = silent ? 0 : t < 5.25 ? 0.55 : t < 16 ? 0.7 : t < 41 ? 0.8 + 0.2 * prog(t, 16.5, 24) : 0.9;
+  // the light breathes down with the music's soft drops, never switches off
+  const dip = [4.75, 16.0, 41.0].reduce((m, a) => Math.max(m, Math.sin(Math.PI * clamp((t - a + 0.4) / 1.3))), 0);
+  const base = 0.55 + 0.15 * inout(prog(t, 4, 6)) + 0.2 * inout(prog(t, 16.5, 24));
+  const energy = base * (1 - 0.45 * dip);
   const fadeEnd = 1 - prog(t, 51.6, 0.9);
-  const A = [["a1", 900, 700, "rgba(149,131,101,.55)", -300, -120, 0.13], ["a2", 1000, 820, "rgba(52,71,53,.85)", 500, 200, 0.09], ["a3", 640, 560, "rgba(200,90,50,.09)", -420, 260, 0.07]];
+  const A = [["a1", 900, 700, "rgba(149,131,101,.62)", -300, -120, 0.13], ["a2", 1000, 820, "rgba(62,86,63,.95)", 500, 200, 0.09], ["a3", 640, 560, "rgba(200,90,50,.09)", -420, 260, 0.07]];
   for (const [id, w, h, col, x0, y0, sp] of A) {
-    const e = $(id); e.style.width = w + "px"; e.style.height = h + "px"; e.style.background = col;
-    const x = 960 - w / 2 + x0 + Math.sin(t * sp + w) * 140, y = 540 - h / 2 + y0 + Math.cos(t * sp * 1.3 + h) * 90;
+    const e = $(id); e.style.width = w * 1.7 + "px"; e.style.height = h * 1.7 + "px"; e.style.background = `radial-gradient(closest-side, ${col}, transparent)`;
+    const x = 960 - w * 0.85 + x0 + Math.sin(t * sp + w) * 140, y = 540 - h * 0.85 + y0 + Math.cos(t * sp * 1.3 + h) * 90;
     e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; e.style.opacity = (energy * fadeEnd).toFixed(3);
   }
 
   // S1
-  reveal($("s1a"), t, 0.45, 4.25, { din: 1.6, dout: 0.5 });
-  reveal($("s1b"), t, 2.45, 4.25, { din: 1.5, dout: 0.5 });
+  reveal($("s1a"), t, 0.45, 4.55, { din: 1.6 });
+  reveal($("s1b"), t, 2.45, 4.6, { din: 1.5 });
   // S2 'Yours.' lands on the hit
-  reveal($("s2a"), t, 5.25, 8.4, { din: 0.9, scaleFrom: 1.12, rise: 0, blur: 30, dout: 0.55 });
+  reveal($("s2a"), t, 5.15, 8.45, { din: 1.0, scaleFrom: 1.12, rise: 0, blur: 30 });
   // S3 worries float in, drift, then collapse to a point
   const col = inout(prog(t, 14.55, 1.35));
   worryEls.forEach((e, i) => {
@@ -244,41 +247,41 @@ function render(t) {
   const breath = 1 + 0.25 * Math.sin(prog(t, 15.6, 0.9) * Math.PI);
   dot.style.transform = `scale(${breath.toFixed(3)})`;
   // S4 the turn
-  reveal($("s4e"), t, 17.0, 20.85, { din: 1.1 });
-  reveal($("s4a"), t, 16.55, 20.85, { din: 1.0, blur: 22 });
-  const th = $("thread4"), tw = 1100 * expo(prog(t, 16.5, 1.6)) * (1 - inout(prog(t, 20.85, 0.5)));
-  th.style.width = tw.toFixed(1) + "px"; th.style.marginLeft = (-tw / 2).toFixed(1) + "px"; th.style.opacity = t < 21.4 ? 1 : 0;
+  reveal($("s4e"), t, 17.0, 20.95, { din: 1.1 });
+  reveal($("s4a"), t, 16.45, 20.95, { din: 1.1, blur: 22 });
+  const th = $("thread4"), tw = 1100 * expo(prog(t, 16.5, 1.6)) * (1 - inout(prog(t, 20.95, 0.9)));
+  th.style.width = tw.toFixed(1) + "px"; th.style.marginLeft = (-tw / 2).toFixed(1) + "px"; th.style.opacity = 1;
   // S5 options: cards rise in, then light up in turn (glints at 22.5 / 24.375 / 26.25)
-  reveal($("s5h"), t, 21.55, 28.35, { din: 1.0 });
+  reveal($("s5h"), t, 21.45, 28.4, { din: 1.1 });
   [21.75, 21.9, 22.05].forEach((tin, i) => {
-    reveal($("k" + i), t, tin, 28.35 + i * 0.05, { din: 1.2, rise: 70, blur: 16 });
+    reveal($("k" + i), t, tin, 28.4 + i * 0.06, { din: 1.2, rise: 70, blur: 16 });
     const lit = [22.5, 24.375, 26.25][i], on = expo(prog(t, lit, 0.6)) * (1 - 0.65 * inout(prog(t, lit + 1.75, 0.6)));
     const k = $("k" + i); k.querySelector(".glow").style.opacity = on.toFixed(3);
     k.querySelectorAll("svg *").forEach((p) => (p.style.stroke = on > 0.3 ? "#E6D5AE" : "rgba(249,246,240,.75)"));
     const lift = -10 * on; k.style.transform += ` translateY(${lift.toFixed(2)}px)`;
   });
-  reveal($("s5f"), t, 24.4, 28.35, { din: 1.0 });
+  reveal($("s5f"), t, 24.4, 28.4, { din: 1.0 });
   // S6 the journey
-  reveal($("s6h"), t, 29.05, 35.6, { din: 1.0 });
+  reveal($("s6h"), t, 28.95, 35.7, { din: 1.1 });
   const draw = lerp(0, 1, inout(prog(t, 29.4, 4.6)));
   $("tlg").setAttribute("stroke-dashoffset", (1 - draw).toFixed(4)); $("tlg2").setAttribute("stroke-dashoffset", (1 - draw).toFixed(4));
-  $("tl").style.opacity = (1 - inout(prog(t, 35.6, 0.5))).toFixed(3);
+  $("tl").style.opacity = (inout(prog(t, 28.95, 0.8)) * (1 - inout(prog(t, 35.7, 0.9)))).toFixed(3);
   [30.0, 31.25, 32.5, 33.75].forEach((tk, i) => {
-    const n = $("n" + i); reveal(n, t, tk - 0.75, 35.6, { din: 1.0, rise: 20, blur: 10 });
+    const n = $("n" + i); reveal(n, t, tk - 0.75, 35.7, { din: 1.0, rise: 20, blur: 10 });
     const f = n.querySelector(".fill"), p = expo(prog(t, tk, 0.45));
     f.style.opacity = p.toFixed(3); f.style.transform = `scale(${(0.4 + 0.6 * p + 0.12 * Math.sin(Math.PI * prog(t, tk, 0.5))).toFixed(3)})`;
   });
   // S7 the proof
   [36.6, 37.2, 37.8, 38.4].forEach((tin, i) => {
-    const c = $("c" + i); reveal(c, t, tin - 0.25, 40.4, { din: 1.0, rise: 40 });
+    const c = $("c" + i); reveal(c, t, tin - 0.35, 40.7, { din: 1.0, rise: 40 });
     const b = c.querySelector("b"), from = +b.dataset.from, to = +b.dataset.to;
     b.textContent = Math.round(lerp(from, to, expo(prog(t, tin, to > 100 ? 1.6 : 0.9))));
   });
   // S8 the promise
-  reveal($("s8a"), t, 41.5, 46.0, { din: 1.1, blur: 24 });
-  reveal($("s8b"), t, 42.35, 46.0, { din: 1.3, blur: 24 });
+  reveal($("s8a"), t, 41.35, 46.0, { din: 1.2, blur: 24 });
+  reveal($("s8b"), t, 42.3, 46.05, { din: 1.3, blur: 24 });
   // S9 the brand: the lettering draws on (a feathered wipe), the small caps wipe in, a light sweeps across
-  const e1 = inout(prog(t, 46.7, 1.5)), feather = 14;
+  const e1 = inout(prog(t, 46.55, 1.6)), feather = 14;
   // the wipe lives on the wrapper (one gradient mask), the logo shape on the inner element (one image mask)
   const em = `linear-gradient(100deg, #000 ${(e1 * (100 + feather) - feather).toFixed(2)}%, transparent ${(e1 * (100 + feather)).toFixed(2)}%)`;
   EW.style.webkitMaskImage = EW.style.maskImage = e1 >= 1 ? "none" : em;
