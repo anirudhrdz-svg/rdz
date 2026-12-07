@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Helen &amp; Sons — Your ambition. Our expertise.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face { font-family: "HS Display"; src: local("Inter Display"), local("InterDisplay-Regular"); font-weight: 400; }
+  @font-face { font-family: "HS Display"; src: local("Inter Display Medium"), local("InterDisplay-Medium"); font-weight: 500; }
+  @font-face { font-family: "HS Display"; src: local("Inter Display SemiBold"), local("InterDisplay-SemiBold"); font-weight: 600; }
+  @font-face { font-family: "HS Display"; src: local("Inter Display Bold"), local("InterDisplay-Bold"); font-weight: 700; }
+
+  :root {
+    --gold-a: #f6e7c8;
+    --gold-b: #e2b66d;
+    --gold-c: #b9823d;
+    --ink: #f5f5f7;
+    --muted: #86868b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "HS Display", "Inter", -apple-system, "Helvetica Neue", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; transform-origin: center; }
+  .layer { position: absolute; inset: 0; }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .scene { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform, filter; }
+
+  .gold {
+    background: linear-gradient(100deg, var(--gold-a) 0%, var(--gold-b) 45%, var(--gold-c) 75%, var(--gold-a) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .h1 { font-size: 112px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; }
+  .h2 { font-size: 76px;  font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+  .eyebrow { font-size: 26px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .sub { font-size: 34px; font-weight: 400; color: var(--muted); letter-spacing: -0.01em; }
+  .line { display: block; will-change: opacity, transform, filter; }
+
+  /* Scene 3: questions */
+  .q-word { position: absolute; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; color: #d2d2d7; will-change: transform, opacity, filter; }
+
+  /* Scene 5: paths */
+  .cards { position: absolute; left: 0; right: 0; top: 400px; display: flex; justify-content: center; gap: 44px; }
+  .card {
+    width: 480px; height: 420px; border-radius: 40px; padding: 52px 48px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.09);
+    box-shadow: 0 40px 120px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+    display: flex; flex-direction: column; justify-content: flex-end; will-change: transform, opacity;
+    position: relative; overflow: hidden;
+  }
+  .card .glow { position: absolute; inset: -40%; background: radial-gradient(circle at 50% 30%, rgba(226,182,109,0.28), transparent 45%); opacity: 0; }
+  .card svg { position: absolute; top: 52px; left: 48px; width: 96px; height: 96px; }
+  .card h3 { font-size: 54px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 14px; position: relative; }
+  .card p { font-size: 26px; color: var(--muted); line-height: 1.35; position: relative; }
+
+  /* Scene 6: journey */
+  .track { position: absolute; left: 240px; right: 240px; top: 600px; height: 2px; background: rgba(255,255,255,0.12); }
+  .track-fill { position: absolute; left: 0; top: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--gold-c), var(--gold-a)); box-shadow: 0 0 24px rgba(226,182,109,0.7); }
+  .node { position: absolute; top: 600px; width: 0; height: 0; }
+  .node .dot { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.18); background: #000; display: grid; place-items: center; }
+  .node .dot svg { width: 26px; height: 26px; }
+  .node .lbl { position: absolute; top: 56px; left: -160px; width: 320px; text-align: center; font-size: 30px; font-weight: 500; letter-spacing: -0.01em; color: var(--muted); }
+  .node .num { position: absolute; top: -98px; left: -160px; width: 320px; text-align: center; font-size: 20px; letter-spacing: 0.2em; color: #48484a; font-weight: 600; }
+
+  /* Scene 7: stats */
+  .stats { position: absolute; left: 160px; right: 160px; top: 380px; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { text-align: center; padding: 0 20px; position: relative; will-change: transform, opacity, filter; }
+  .stat + .stat::before { content: ""; position: absolute; left: 0; top: 30px; bottom: 30px; width: 1px; background: rgba(255,255,255,0.1); }
+  .stat .big { font-size: 132px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat .cap { margin-top: 26px; font-size: 28px; color: var(--muted); line-height: 1.35; }
+
+  /* Scene 9: brand */
+  .seal { width: 220px; height: 220px; }
+  .wordmark { font-size: 104px; font-weight: 600; letter-spacing: -0.04em; margin-top: 44px; }
+  .wordmark .amp { font-weight: 400; }
+  .tagline { margin-top: 18px; font-size: 26px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .cta { margin-top: 70px; display: flex; gap: 22px; align-items: center; font-size: 34px; color: #d2d2d7; }
+  .pill { padding: 18px 40px; border-radius: 999px; background: var(--ink); color: #000; font-weight: 600; font-size: 30px; letter-spacing: -0.01em; }
+
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.75) 100%); }
+
+  /* Playback chrome (hidden when rendering) */
+  #controls { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; font: 13px -apple-system, Inter, sans-serif; color: #888; z-index: 10; }
+  #controls button { background: #1d1d1f; color: #f5f5f7; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  #controls input { width: 360px; }
+  body.render #controls { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Ambient light -->
+  <div class="layer" id="ambient"></div>
+
+  <div id="camera" class="layer">
+
+    <!-- 1. Opening -->
+    <div class="scene center" id="s1">
+      <span class="line h1" id="s1a">Every great company</span>
+      <span class="line h1" id="s1b">starts with an idea.</span>
+    </div>
+
+    <!-- 2. Yours -->
+    <div class="scene center" id="s2">
+      <span class="line gold" id="s2a" style="font-size:300px;font-weight:700;letter-spacing:-0.055em;line-height:1">Yours.</span>
+    </div>
+
+    <!-- 3. The questions -->
+    <div class="scene" id="s3">
+      <div class="center layer"><span class="line h2" id="s3h">Then come the questions.</span></div>
+      <div class="layer" id="qwords"></div>
+    </div>
+
+    <!-- 4. Simple -->
+    <div class="scene center" id="s4">
+      <span class="line eyebrow" id="s4e" style="margin-bottom:34px">Helen &amp; Sons · Since 2007</span>
+      <span class="line h1" id="s4a">We make it <span class="gold" id="s4g">simple.</span></span>
+      <span class="line" id="s4l" style="height:2px;width:0;margin-top:48px;background:linear-gradient(90deg,transparent,var(--gold-b),transparent)"></span>
+    </div>
+
+    <!-- 5. Three paths -->
+    <div class="scene" id="s5">
+      <div class="center" style="position:absolute;left:0;right:0;top:150px">
+        <span class="line h2" id="s5h">Three ways to begin.</span>
+        <span class="line sub" id="s5s" style="margin-top:22px">40+ free zones. Mainland. Offshore. One clear plan.</span>
+      </div>
+      <div class="cards">
+        <div class="card" id="c1"><div class="glow"></div>
+          <svg viewBox="0 0 96 96" fill="none" stroke="#e2b66d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 84h68M22 84V34l18-10v60M40 84V12l26 14v58M66 84V46l12 6v32"/><path d="M48 32h10M48 44h10M48 56h10M48 68h10M28 46h6M28 58h6M28 70h6"/>
+          </svg>
+          <h3>Mainland</h3><p>Trade anywhere in the UAE,<br>with 100% ownership options.</p></div>
+        <div class="card" id="c2"><div class="glow"></div>
+          <svg viewBox="0 0 96 96" fill="none" stroke="#e2b66d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="14" y="14" width="68" height="68" rx="18"/><path d="M14 48h68M48 14v68"/><circle cx="48" cy="48" r="12"/>
+          </svg>
+          <h3>Free Zone</h3><p>IFZA, RAKEZ, DMCC, SAIF<br>and many more. Fast, flexible.</p></div>
+        <div class="card" id="c3"><div class="glow"></div>
+          <svg viewBox="0 0 96 96" fill="none" stroke="#e2b66d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="48" cy="48" r="34"/><path d="M14 48h68M48 14c11 10 15 22 15 34s-4 24-15 34M48 14c-11 10-15 22-15 34s4 24 15 34"/>
+          </svg>
+          <h3>Offshore</h3><p>RAK ICC and JAFZA Offshore<br>for holding and global trade.</p></div>
+      </div>
+    </div>
+
+    <!-- 6. The journey -->
+    <div class="scene" id="s6">
+      <div class="center" style="position:absolute;left:0;right:0;top:190px">
+        <span class="line h2" id="s6h">From idea to <span class="gold">open for business.</span></span>
+        <span class="line sub" id="s6s" style="margin-top:22px">One team. Every step. Handled.</span>
+      </div>
+      <div class="track"><div class="track-fill" id="tfill"></div></div>
+      <div id="nodes"></div>
+    </div>
+
+    <!-- 7. Proof -->
+    <div class="scene" id="s7">
+      <div class="center" style="position:absolute;left:0;right:0;top:190px">
+        <span class="line eyebrow" id="s7h">Trusted across the UAE</span>
+      </div>
+      <div class="stats">
+        <div class="stat" id="st1"><div class="big gold" id="n1">19+</div><div class="cap">Years in the<br>UAE market</div></div>
+        <div class="stat" id="st2"><div class="big" id="n2">3,400+</div><div class="cap">Companies<br>formed</div></div>
+        <div class="stat" id="st3"><div class="big" id="n3">4.9</div><div class="cap">Google rating<br>★★★★★</div></div>
+        <div class="stat" id="st4"><div class="big" id="n4">4</div><div class="cap">Offices across<br>3 emirates</div></div>
+      </div>
+    </div>
+
+    <!-- 8. Ambition -->
+    <div class="scene center" id="s8">
+      <span class="line h1" id="s8a" style="font-size:150px">Your ambition.</span>
+      <span class="line h1 gold" id="s8b" style="font-size:150px">Our expertise.</span>
+    </div>
+
+    <!-- 9. Brand -->
+    <div class="scene center" id="s9">
+      <svg class="seal" id="seal" viewBox="0 0 220 220" fill="none">
+        <defs>
+          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6e7c8"/><stop offset="0.5" stop-color="#e2b66d"/><stop offset="1" stop-color="#b9823d"/>
+          </linearGradient>
+        </defs>
+        <circle id="ring1" cx="110" cy="110" r="104" stroke="url(#sg)" stroke-width="2.5"/>
+        <circle id="ring2" cx="110" cy="110" r="88" stroke="url(#sg)" stroke-width="1" opacity="0.55"/>
+        <text id="mono" x="110" y="128" text-anchor="middle" fill="url(#sg)" font-family="HS Display, Inter" font-size="64" font-weight="600" letter-spacing="-2">H&amp;S</text>
+      </svg>
+      <div class="wordmark line" id="s9w">Helen <span class="amp gold">&amp;</span> Sons</div>
+      <div class="tagline line" id="s9t">Business Setup · UAE · Since 2007</div>
+      <div class="cta line" id="s9c"><span>Business setup from AED 4,888</span><span class="pill">helensons.ae</span></div>
+    </div>
+
+  </div>
+  <div class="vignette"></div>
+</div>
+
+<div id="controls">
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <span id="tc">0.0s</span>
+</div>
+
+<script>
+(() => {
+  const DURATION = 53;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  // Apple-like curves
+  const outExpo = (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
+  const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+  const inOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const inCubic = (p) => p * p * p;
+  const outBack = (p) => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+
+  // Reveal: fade + rise + de-blur in; fade + lift + blur out.
+  function reveal(el, t, tin, tout, { dy = 40, blur = 14, dur = 1.1, outDur = 0.7, scale = 0 } = {}) {
+    const pin = outExpo(seg(t, tin, tin + dur));
+    const pout = tout == null ? 0 : inCubic(seg(t, tout, tout + outDur));
+    const o = pin * (1 - pout);
+    const y = (1 - pin) * dy - pout * dy * 0.6;
+    const b = (1 - pin) * blur + pout * blur;
+    const s = 1 + (1 - pin) * scale - pout * scale * 0.5;
+    el.style.opacity = o.toFixed(4);
+    el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+    el.style.filter = b > 0.05 ? `blur(${b.toFixed(2)}px)` : 'none';
+  }
+  function sceneWindow(el, t, a, b, fade = 0.5) {
+    const o = Math.min(seg(t, a, a + 0.01), 1 - seg(t, b - 0.01, b));
+    el.style.opacity = (t >= a && t <= b) ? 1 : 0;
+    el.style.visibility = (t >= a - 0.01 && t <= b + 0.01) ? 'visible' : 'hidden';
+    return o;
+  }
+
+  // ---------- Build scene 3 words ----------
+  const qs = [
+    ['Mainland or free zone?', 820, 230, 46, 0.9],
+    ['Trade licence', 260, 330, 58, 0.6],
+    ['Investor visa', 1440, 300, 52, 0.7],
+    ['Bank account', 300, 760, 54, 0.8],
+    ['Emirates ID', 1450, 790, 50, 0.55],
+    ['Which activity?', 1120, 900, 40, 1.0],
+    ['Office space', 300, 640, 40, 1.1],
+    ['VAT & corporate tax', 1580, 680, 40, 1.05],
+    ['Government approvals', 560, 920, 36, 1.2],
+    ['How much will it cost?', 520, 150, 38, 1.15],
+    ['Golden Visa', 1660, 160, 36, 1.25],
+    ['Attestation', 90, 150, 34, 1.3],
+    ['Family visas', 1700, 940, 34, 1.35],
+    ['Medical', 760, 400, 30, 1.4],
+  ];
+  const qwrap = $('qwords');
+  const qEls = qs.map(([txt, x, y, size, depth], i) => {
+    const el = document.createElement('div');
+    el.className = 'q-word';
+    el.textContent = txt;
+    el.style.fontSize = size + 'px';
+    el.style.left = '0px'; el.style.top = '0px';
+    qwrap.appendChild(el);
+    return { el, x, y, depth, i, w: 0, h: 0 };
+  });
+
+  // ---------- Build scene 6 nodes ----------
+  const steps = ['Choose your jurisdiction', 'Trade licence', 'Investor visa', 'Emirates ID', 'Bank account'];
+  const L = 240, R = 1920 - 240;
+  const nodesEl = $('nodes');
+  const nodeEls = steps.map((s, i) => {
+    const x = L + (R - L) * (i / (steps.length - 1));
+    const n = document.createElement('div');
+    n.className = 'node';
+    n.style.left = x + 'px';
+    n.innerHTML = `<div class="num">0${i + 1}</div><div class="dot"><svg viewBox="0 0 26 26" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.5l4.5 4.5L20 8.5" stroke-dasharray="24" stroke-dashoffset="24"/></svg></div><div class="lbl">${s}</div>`;
+    nodesEl.appendChild(n);
+    return { n, frac: i / (steps.length - 1), dot: n.querySelector('.dot'), path: n.querySelector('path'), lbl: n.querySelector('.lbl'), num: n.querySelector('.num') };
+  });
+
+  // Seal ring lengths
+  const ring1 = $('ring1'), ring2 = $('ring2');
+  const C1 = 2 * Math.PI * 104, C2 = 2 * Math.PI * 88;
+  ring1.style.strokeDasharray = C1; ring2.style.strokeDasharray = C2;
+
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+  // ---------- Timeline ----------
+  function render(t) {
+    // Ambient light: a slow drifting warm glow, intensity varies by scene
+    const amb = $('ambient');
+    const gx = 50 + 18 * Math.sin(t * 0.13), gy = 55 + 10 * Math.cos(t * 0.11);
+    let warm = 0.10;
+    warm += 0.22 * Math.max(seg(t, 5.4, 6.4) * (1 - seg(t, 8.2, 9.0)), 0);      // Yours
+    warm += 0.10 * Math.max(seg(t, 15, 16) * (1 - seg(t, 18.4, 19)), 0);
+    warm += 0.16 * Math.max(seg(t, 41, 42) * (1 - seg(t, 45.3, 46)), 0);
+    warm += 0.14 * Math.max(seg(t, 46.2, 48) * (1 - seg(t, 52.2, 53)), 0);
+    warm *= seg(t, 0, 1.5);
+    amb.style.background = `radial-gradient(ellipse 60% 55% at ${gx}% ${gy}%, rgba(226,182,109,${warm.toFixed(3)}), transparent 70%),
+      radial-gradient(ellipse 40% 40% at ${100 - gx}% ${100 - gy}%, rgba(90,110,160,${(warm * 0.35).toFixed(3)}), transparent 70%)`;
+
+    // Slow camera push throughout
+    $('camera').style.transform = `scale(${(1 + 0.0009 * t).toFixed(5)})`;
+
+    // ---- S1: 0 – 5.5
+    if (sceneWindow($('s1'), t, 0, 5.5) >= 0) {
+      reveal($('s1a'), t, 0.6, 4.5, { dy: 30 });
+      reveal($('s1b'), t, 1.7, 4.6, { dy: 30 });
+    }
+
+    // ---- S2: 5.5 – 9.1
+    sceneWindow($('s2'), t, 5.5, 9.1);
+    {
+      const el = $('s2a');
+      const p = outExpo(seg(t, 5.6, 7.2));
+      const po = inCubic(seg(t, 8.2, 9.0));
+      el.style.opacity = (p * (1 - po)).toFixed(4);
+      const s = lerp(0.86, 1, p) + 0.02 * seg(t, 7.2, 8.2) + po * 0.25;
+      el.style.transform = `scale(${s.toFixed(4)})`;
+      el.style.filter = `blur(${((1 - p) * 24 + po * 20).toFixed(2)}px)`;
+      el.style.backgroundPosition = `${lerp(100, 0, seg(t, 5.6, 9)) }% 0`;
+    }
+
+    // ---- S3: 9 – 15.2
+    sceneWindow($('s3'), t, 9, 15.2);
+    {
+      reveal($('s3h'), t, 9.2, 13.6, { dy: 24 });
+      const conv = inOutCubic(seg(t, 13.4, 14.8));
+      for (const q of qEls) {
+        if (!q.w) { q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; }
+        const tin = 9.8 + q.i * 0.17;
+        const pin = outCubic(seg(t, tin, tin + 1.4));
+        const driftX = Math.sin(t * 0.4 + q.i) * 14 * q.depth + (t - 9) * 9 * (q.i % 2 ? 1 : -1) * q.depth;
+        const driftY = Math.cos(t * 0.35 + q.i * 1.7) * 10 * q.depth;
+        let x = q.x + driftX - q.w / 2, y = q.y + driftY - q.h / 2;
+        // converge into the centre
+        x = lerp(x, 960 - q.w / 2, conv);
+        y = lerp(y, 540 - q.h / 2, conv);
+        const s = lerp(1, 0.2, conv) * lerp(0.9, 1, pin);
+        const depthBlur = Math.abs(q.depth - 0.9) * 6;
+        const blur = (1 - pin) * 12 + depthBlur + conv * 10;
+        const op = pin * (0.35 + 0.65 * (1.4 - q.depth) / 0.85) * (1 - seg(t, 14.2, 14.9));
+        q.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
+        q.el.style.opacity = clamp(op).toFixed(3);
+        q.el.style.filter = `blur(${blur.toFixed(2)}px)`;
+      }
+    }
+
+    // ---- S4: 15 – 19.2
+    sceneWindow($('s4'), t, 14.9, 19.2);
+    {
+      reveal($('s4e'), t, 15.0, 18.4, { dy: 16, blur: 8 });
+      reveal($('s4a'), t, 15.3, 18.5, { dy: 36 });
+      $('s4g').style.backgroundPosition = `${lerp(100, 0, seg(t, 15.4, 18.5))}% 0`;
+      const lp = outExpo(seg(t, 16.2, 17.6)) * (1 - inCubic(seg(t, 18.4, 19)));
+      $('s4l').style.width = (lp * 520).toFixed(1) + 'px';
+      $('s4l').style.opacity = lp.toFixed(3);
+    }
+
+    // ---- S5: 19 – 27.1
+    sceneWindow($('s5'), t, 19, 27.1);
+    {
+      reveal($('s5h'), t, 19.2, 26.3, { dy: 30 });
+      reveal($('s5s'), t, 19.7, 26.35, { dy: 20, blur: 8 });
+      ['c1', 'c2', 'c3'].forEach((id, i) => {
+        const el = $(id);
+        const tin = 20.1 + i * 0.22;
+        const p = outExpo(seg(t, tin, tin + 1.3));
+        const po = inCubic(seg(t, 26.2 + i * 0.06, 26.9 + i * 0.06));
+        const y = (1 - p) * 160 - po * 60;
+        const rx = (1 - p) * 18;
+        // focus sweep: each card lifts in turn
+        const fc = 22.6 + i * 1.0;
+        const f = Math.sin(Math.PI * seg(t, fc, fc + 1.4));
+        el.style.opacity = (p * (1 - po)).toFixed(3);
+        el.style.transform = `perspective(1400px) translate3d(0, ${(y - f * 18).toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale(${(1 + f * 0.035).toFixed(4)})`;
+        el.style.filter = (1 - p) * 10 + po * 10 > 0.05 ? `blur(${((1 - p) * 10 + po * 10).toFixed(2)}px)` : 'none';
+        el.querySelector('.glow').style.opacity = (f * 1).toFixed(3);
+        el.style.borderColor = `rgba(226,182,109,${(0.09 + f * 0.35).toFixed(3)})`;
+      });
+    }
+
+    // ---- S6: 27 – 34.1
+    sceneWindow($('s6'), t, 27, 34.1);
+    {
+      reveal($('s6h'), t, 27.2, 33.3, { dy: 30 });
+      reveal($('s6s'), t, 27.8, 33.35, { dy: 20, blur: 8 });
+      const trackIn = outCubic(seg(t, 27.6, 28.4)) * (1 - inCubic(seg(t, 33.3, 34)));
+      document.querySelector('#s6 .track').style.opacity = trackIn.toFixed(3);
+      const fill = inOutCubic(seg(t, 28.6, 32.6));
+      $('tfill').style.width = (fill * (R - L)).toFixed(1) + 'px';
+      for (const nd of nodeEls) {
+        const appear = outExpo(seg(t, 27.9 + nd.frac * 0.6, 28.9 + nd.frac * 0.6)) * (1 - inCubic(seg(t, 33.3, 34)));
+        const reached = fill >= nd.frac - 0.001;
+        const reachT = 28.6 + 4.0 * inverseInOut(nd.frac);
+        const pop = reached ? outBack(seg(t, reachT, reachT + 0.45)) : 0;
+        nd.n.style.opacity = appear.toFixed(3);
+        nd.n.style.transform = `translateY(${((1 - appear) * 20).toFixed(1)}px)`;
+        nd.dot.style.background = reached ? `rgba(240,212,160,${clamp(pop).toFixed(3)})` : '#000';
+        nd.dot.style.borderColor = reached ? 'rgba(246,231,200,0.9)' : 'rgba(255,255,255,0.18)';
+        nd.dot.style.transform = `scale(${(1 + (reached ? Math.sin(Math.PI * seg(t, reachT, reachT + 0.5)) * 0.25 : 0)).toFixed(3)})`;
+        nd.dot.style.boxShadow = reached ? `0 0 ${(30 * clamp(pop)).toFixed(1)}px rgba(226,182,109,0.6)` : 'none';
+        nd.path.style.strokeDashoffset = reached ? (24 * (1 - outCubic(seg(t, reachT + 0.1, reachT + 0.5)))).toFixed(2) : 24;
+        nd.lbl.style.color = reached ? '#f5f5f7' : '#86868b';
+      }
+    }
+
+    // ---- S7: 34 – 41.1
+    sceneWindow($('s7'), t, 34, 41.1);
+    {
+      reveal($('s7h'), t, 34.2, 40.3, { dy: 16, blur: 8 });
+      ['st1', 'st2', 'st3', 'st4'].forEach((id, i) => {
+        reveal($(id), t, 34.6 + i * 0.35, 40.3 + i * 0.05, { dy: 50, blur: 16 });
+      });
+      const c = (a, dur) => outExpo(seg(t, a, a + dur));
+      $('n1').textContent = Math.round(lerp(0, 19, c(34.6, 2.0))) + '+';
+      $('n2').textContent = fmt(lerp(0, 3400, c(34.95, 2.4))) + '+';
+      $('n3').textContent = lerp(0, 4.9, c(35.3, 2.0)).toFixed(1);
+      $('n4').textContent = Math.max(1, Math.round(lerp(0, 4, c(35.65, 1.5))));
+      $('n1').style.backgroundPosition = `${lerp(100, 0, seg(t, 34.6, 41))}% 0`;
+    }
+
+    // ---- S8: 41 – 46.1
+    sceneWindow($('s8'), t, 41, 46.1);
+    {
+      reveal($('s8a'), t, 41.3, 45.3, { dy: 40, scale: 0.04 });
+      reveal($('s8b'), t, 42.4, 45.4, { dy: 40, scale: 0.04 });
+      $('s8b').style.backgroundPosition = `${lerp(100, 0, seg(t, 42.4, 46))}% 0`;
+    }
+
+    // ---- S9: 46 – 53
+    sceneWindow($('s9'), t, 46, 53);
+    {
+      const fadeAll = 1 - inCubic(seg(t, 52.2, 53));
+      const r1 = inOutCubic(seg(t, 46.3, 48.0));
+      const r2 = inOutCubic(seg(t, 46.6, 48.2));
+      ring1.style.strokeDashoffset = (C1 * (1 - r1)).toFixed(2);
+      ring2.style.strokeDashoffset = (C2 * (1 - r2)).toFixed(2);
+      ring1.style.transform = ring2.style.transform = 'rotate(-90deg)';
+      ring1.style.transformOrigin = ring2.style.transformOrigin = '110px 110px';
+      const m = outExpo(seg(t, 47.4, 48.6));
+      const mono = $('mono');
+      mono.style.opacity = m.toFixed(3);
+      mono.style.filter = `blur(${((1 - m) * 6).toFixed(2)}px)`;
+      const seal = $('seal');
+      const sealLift = outExpo(seg(t, 48.2, 49.4));
+      seal.style.opacity = fadeAll.toFixed(3);
+      seal.style.transform = `translateY(${(lerp(150, 0, sealLift)).toFixed(1)}px) scale(${lerp(1.15, 1, sealLift).toFixed(3)})`;
+      reveal($('s9w'), t, 48.4, null, { dy: 30 });
+      reveal($('s9t'), t, 48.9, null, { dy: 16, blur: 8 });
+      reveal($('s9c'), t, 49.6, null, { dy: 20, blur: 8 });
+      ['s9w', 's9t', 's9c'].forEach((id) => { $(id).style.opacity = (parseFloat($(id).style.opacity) * fadeAll).toFixed(3); });
+    }
+  }
+
+  // inverse of inOutCubic so a node lights exactly when the line reaches it
+  function inverseInOut(y) {
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 30; k++) { const mid = (lo + hi) / 2; if (inOutCubic(mid) < y) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
+  // ---------- Public API for the renderer ----------
+  window.DURATION = DURATION;
+  window.renderAt = (t) => render(t);
+
+  // ---------- Interactive playback ----------
+  const params = new URLSearchParams(location.search);
+  if (params.has('render')) { document.body.classList.add('render'); render(0); return; }
+
+  const stage = $('stage');
+  const fit = () => {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+  };
+  addEventListener('resize', fit); fit();
+
+  let playing = false, start = 0, cur = 0;
+  const scrub = $('scrub'), tc = $('tc'), btn = $('play');
+  const audio = new Audio('helensons-score.m4a');
+  function frame(now) {
+    if (playing) {
+      cur = (now - start) / 1000;
+      if (cur >= DURATION) { cur = DURATION; playing = false; btn.textContent = 'Replay'; audio.pause(); }
+    }
+    render(cur);
+    scrub.value = (cur / DURATION) * 1000;
+    tc.textContent = cur.toFixed(1) + 's';
+    requestAnimationFrame(frame);
+  }
+  btn.onclick = () => {
+    if (playing) { playing = false; btn.textContent = 'Play'; audio.pause(); return; }
+    if (cur >= DURATION) cur = 0;
+    start = performance.now() - cur * 1000; playing = true; btn.textContent = 'Pause';
+    audio.currentTime = cur; audio.play().catch(() => {});
+  };
+  scrub.oninput = () => { cur = (scrub.value / 1000) * DURATION; start = performance.now() - cur * 1000; audio.currentTime = cur; };
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
