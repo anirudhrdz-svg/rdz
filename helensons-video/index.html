@@ -11,9 +11,9 @@
   @font-face { font-family: "HS Display"; src: local("Inter Display Bold"), local("InterDisplay-Bold"); font-weight: 700; }
 
   :root {
-    --gold-a: #f6e7c8;
-    --gold-b: #e2b66d;
-    --gold-c: #b9823d;
+    --gold-a: #f9e27a;
+    --gold-b: #e5b931;
+    --gold-c: #bc8706;
     --ink: #f5f5f7;
     --muted: #86868b;
   }
@@ -51,14 +51,14 @@
     display: flex; flex-direction: column; justify-content: flex-end; will-change: transform, opacity;
     position: relative; overflow: hidden;
   }
-  .card .glow { position: absolute; inset: -40%; background: radial-gradient(circle at 50% 30%, rgba(226,182,109,0.28), transparent 45%); opacity: 0; }
+  .card .glow { position: absolute; inset: -40%; background: radial-gradient(circle at 50% 30%, rgba(229,185,49,0.28), transparent 45%); opacity: 0; }
   .card svg { position: absolute; top: 52px; left: 48px; width: 96px; height: 96px; }
   .card h3 { font-size: 54px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 14px; position: relative; }
   .card p { font-size: 26px; color: var(--muted); line-height: 1.35; position: relative; }
 
   /* Scene 6: journey */
   .track { position: absolute; left: 240px; right: 240px; top: 600px; height: 2px; background: rgba(255,255,255,0.12); }
-  .track-fill { position: absolute; left: 0; top: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--gold-c), var(--gold-a)); box-shadow: 0 0 24px rgba(226,182,109,0.7); }
+  .track-fill { position: absolute; left: 0; top: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--gold-c), var(--gold-a)); box-shadow: 0 0 24px rgba(229,185,49,0.7); }
   .node { position: absolute; top: 600px; width: 0; height: 0; }
   .node .dot { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.18); background: #000; display: grid; place-items: center; }
   .node .dot svg { width: 26px; height: 26px; }
@@ -73,10 +73,13 @@
   .stat .cap { margin-top: 26px; font-size: 28px; color: var(--muted); line-height: 1.35; }
 
   /* Scene 9: brand */
-  .seal { width: 220px; height: 220px; }
-  .wordmark { font-size: 104px; font-weight: 600; letter-spacing: -0.04em; margin-top: 44px; }
-  .wordmark .amp { font-weight: 400; }
-  .tagline { margin-top: 18px; font-size: 26px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .lockup { position: relative; width: 960px; height: 262px; will-change: transform; }
+  .lockup .part { position: absolute; inset: 0; background: no-repeat 0 0 / 960px 262px; will-change: clip-path, filter, opacity, -webkit-mask-image; }
+  .lockup .emblem { clip-path: inset(0 692px 0 0); transform-origin: 131px 131px; }
+  .lockup .word { clip-path: inset(0 0 0 290px); }
+  .lockup .halo { position: absolute; left: -69px; top: -69px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(229,185,49,0.35), transparent 62%); opacity: 0; }
+  .lockup .sheen { position: absolute; inset: 0; opacity: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,250,225,0.85) 50%, transparent 58%) no-repeat; background-size: 300% 100%; -webkit-mask: no-repeat 0 0 / 960px 262px; mask: no-repeat 0 0 / 960px 262px; }
+  .tagline { margin-top: 52px; font-size: 26px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
   .cta { margin-top: 70px; display: flex; gap: 22px; align-items: center; font-size: 34px; color: #d2d2d7; }
   .pill { padding: 18px 40px; border-radius: 999px; background: var(--ink); color: #000; font-weight: 600; font-size: 30px; letter-spacing: -0.01em; }
 
@@ -128,17 +131,17 @@
       </div>
       <div class="cards">
         <div class="card" id="c1"><div class="glow"></div>
-          <svg viewBox="0 0 96 96" fill="none" stroke="#e2b66d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 96 96" fill="none" stroke="#e5b931" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 84h68M22 84V34l18-10v60M40 84V12l26 14v58M66 84V46l12 6v32"/><path d="M48 32h10M48 44h10M48 56h10M48 68h10M28 46h6M28 58h6M28 70h6"/>
           </svg>
           <h3>Mainland</h3><p>Trade anywhere in the UAE,<br>with 100% ownership options.</p></div>
         <div class="card" id="c2"><div class="glow"></div>
-          <svg viewBox="0 0 96 96" fill="none" stroke="#e2b66d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 96 96" fill="none" stroke="#e5b931" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <rect x="14" y="14" width="68" height="68" rx="18"/><path d="M14 48h68M48 14v68"/><circle cx="48" cy="48" r="12"/>
           </svg>
           <h3>Free Zone</h3><p>IFZA, RAKEZ, DMCC, SAIF<br>and many more. Fast, flexible.</p></div>
         <div class="card" id="c3"><div class="glow"></div>
-          <svg viewBox="0 0 96 96" fill="none" stroke="#e2b66d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 96 96" fill="none" stroke="#e5b931" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="48" cy="48" r="34"/><path d="M14 48h68M48 14c11 10 15 22 15 34s-4 24-15 34M48 14c-11 10-15 22-15 34s4 24 15 34"/>
           </svg>
           <h3>Offshore</h3><p>RAK ICC and JAFZA Offshore<br>for holding and global trade.</p></div>
@@ -176,18 +179,13 @@
 
     <!-- 9. Brand -->
     <div class="scene center" id="s9">
-      <svg class="seal" id="seal" viewBox="0 0 220 220" fill="none">
-        <defs>
-          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f6e7c8"/><stop offset="0.5" stop-color="#e2b66d"/><stop offset="1" stop-color="#b9823d"/>
-          </linearGradient>
-        </defs>
-        <circle id="ring1" cx="110" cy="110" r="104" stroke="url(#sg)" stroke-width="2.5"/>
-        <circle id="ring2" cx="110" cy="110" r="88" stroke="url(#sg)" stroke-width="1" opacity="0.55"/>
-        <text id="mono" x="110" y="128" text-anchor="middle" fill="url(#sg)" font-family="HS Display, Inter" font-size="64" font-weight="600" letter-spacing="-2">H&amp;S</text>
-      </svg>
-      <div class="wordmark line" id="s9w">Helen <span class="amp gold">&amp;</span> Sons</div>
-      <div class="tagline line" id="s9t">Business Setup · UAE · Since 2007</div>
+      <div class="lockup" id="lockup">
+        <div class="halo" id="halo"></div>
+        <div class="part emblem" id="emblem"></div>
+        <div class="part word" id="word"></div>
+        <div class="sheen" id="sheen"></div>
+      </div>
+      <div class="tagline line" id="s9t">Business Setup Consultants · UAE</div>
       <div class="cta line" id="s9c"><span>Business setup from AED 4,888</span><span class="pill">helensons.ae</span></div>
     </div>
 
@@ -201,6 +199,7 @@
   <span id="tc">0.0s</span>
 </div>
 
+<script src="helensons-logo.js"></script>
 <script>
 (() => {
   const DURATION = 53;
@@ -276,10 +275,9 @@
     return { n, frac: i / (steps.length - 1), dot: n.querySelector('.dot'), path: n.querySelector('path'), lbl: n.querySelector('.lbl'), num: n.querySelector('.num') };
   });
 
-  // Seal ring lengths
-  const ring1 = $('ring1'), ring2 = $('ring2');
-  const C1 = 2 * Math.PI * 104, C2 = 2 * Math.PI * 88;
-  ring1.style.strokeDasharray = C1; ring2.style.strokeDasharray = C2;
+  // Logo layers (emblem, wordmark) and the sheen mask all use the embedded logo
+  for (const id of ['emblem', 'word']) $(id).style.backgroundImage = `url(${window.HS_LOGO})`;
+  $('sheen').style.webkitMaskImage = $('sheen').style.maskImage = `url(${window.HS_LOGO})`;
 
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
@@ -294,7 +292,7 @@
     warm += 0.16 * Math.max(seg(t, 41, 42) * (1 - seg(t, 45.3, 46)), 0);
     warm += 0.14 * Math.max(seg(t, 46.2, 48) * (1 - seg(t, 52.2, 53)), 0);
     warm *= seg(t, 0, 1.5);
-    amb.style.background = `radial-gradient(ellipse 60% 55% at ${gx}% ${gy}%, rgba(226,182,109,${warm.toFixed(3)}), transparent 70%),
+    amb.style.background = `radial-gradient(ellipse 60% 55% at ${gx}% ${gy}%, rgba(229,185,49,${warm.toFixed(3)}), transparent 70%),
       radial-gradient(ellipse 40% 40% at ${100 - gx}% ${100 - gy}%, rgba(90,110,160,${(warm * 0.35).toFixed(3)}), transparent 70%)`;
 
     // Slow camera push throughout
@@ -374,7 +372,7 @@
         el.style.transform = `perspective(1400px) translate3d(0, ${(y - f * 18).toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale(${(1 + f * 0.035).toFixed(4)})`;
         el.style.filter = (1 - p) * 10 + po * 10 > 0.05 ? `blur(${((1 - p) * 10 + po * 10).toFixed(2)}px)` : 'none';
         el.querySelector('.glow').style.opacity = (f * 1).toFixed(3);
-        el.style.borderColor = `rgba(226,182,109,${(0.09 + f * 0.35).toFixed(3)})`;
+        el.style.borderColor = `rgba(229,185,49,${(0.09 + f * 0.35).toFixed(3)})`;
       });
     }
 
@@ -394,10 +392,10 @@
         const pop = reached ? outBack(seg(t, reachT, reachT + 0.45)) : 0;
         nd.n.style.opacity = appear.toFixed(3);
         nd.n.style.transform = `translateY(${((1 - appear) * 20).toFixed(1)}px)`;
-        nd.dot.style.background = reached ? `rgba(240,212,160,${clamp(pop).toFixed(3)})` : '#000';
-        nd.dot.style.borderColor = reached ? 'rgba(246,231,200,0.9)' : 'rgba(255,255,255,0.18)';
+        nd.dot.style.background = reached ? `rgba(247,220,90,${clamp(pop).toFixed(3)})` : '#000';
+        nd.dot.style.borderColor = reached ? 'rgba(249,226,122,0.9)' : 'rgba(255,255,255,0.18)';
         nd.dot.style.transform = `scale(${(1 + (reached ? Math.sin(Math.PI * seg(t, reachT, reachT + 0.5)) * 0.25 : 0)).toFixed(3)})`;
-        nd.dot.style.boxShadow = reached ? `0 0 ${(30 * clamp(pop)).toFixed(1)}px rgba(226,182,109,0.6)` : 'none';
+        nd.dot.style.boxShadow = reached ? `0 0 ${(30 * clamp(pop)).toFixed(1)}px rgba(229,185,49,0.6)` : 'none';
         nd.path.style.strokeDashoffset = reached ? (24 * (1 - outCubic(seg(t, reachT + 0.1, reachT + 0.5)))).toFixed(2) : 24;
         nd.lbl.style.color = reached ? '#f5f5f7' : '#86868b';
       }
@@ -430,24 +428,35 @@
     sceneWindow($('s9'), t, 46, 53);
     {
       const fadeAll = 1 - inCubic(seg(t, 52.2, 53));
-      const r1 = inOutCubic(seg(t, 46.3, 48.0));
-      const r2 = inOutCubic(seg(t, 46.6, 48.2));
-      ring1.style.strokeDashoffset = (C1 * (1 - r1)).toFixed(2);
-      ring2.style.strokeDashoffset = (C2 * (1 - r2)).toFixed(2);
-      ring1.style.transform = ring2.style.transform = 'rotate(-90deg)';
-      ring1.style.transformOrigin = ring2.style.transformOrigin = '110px 110px';
-      const m = outExpo(seg(t, 47.4, 48.6));
-      const mono = $('mono');
-      mono.style.opacity = m.toFixed(3);
-      mono.style.filter = `blur(${((1 - m) * 6).toFixed(2)}px)`;
-      const seal = $('seal');
-      const sealLift = outExpo(seg(t, 48.2, 49.4));
-      seal.style.opacity = fadeAll.toFixed(3);
-      seal.style.transform = `translateY(${(lerp(150, 0, sealLift)).toFixed(1)}px) scale(${lerp(1.15, 1, sealLift).toFixed(3)})`;
-      reveal($('s9w'), t, 48.4, null, { dy: 30 });
+      // 1. The emblem draws on with a clockwise sweep, settling as it turns
+      const sweep = inOutCubic(seg(t, 46.3, 47.6));
+      const em = $('emblem');
+      const deg = (sweep * 362).toFixed(1);
+      const mask = `conic-gradient(from 0deg at 131px 131px, #000 ${deg}deg, transparent ${deg}deg)`;
+      em.style.webkitMaskImage = em.style.maskImage = sweep >= 1 ? 'none' : mask;
+      const settle = outExpo(seg(t, 46.3, 48.2));
+      em.style.transform = `rotate(${lerp(-24, 0, settle).toFixed(2)}deg) scale(${lerp(1.18, 1, settle).toFixed(4)})`;
+      em.style.filter = `blur(${((1 - outCubic(seg(t, 46.3, 47.3))) * 6).toFixed(2)}px)`;
+      $('halo').style.opacity = (Math.sin(Math.PI * seg(t, 46.8, 49.2)) * 0.9 + 0.25 * seg(t, 48.5, 49.5)).toFixed(3);
+      // 2. On "Helen and Sons" the emblem glides left as the wordmark wipes in
+      const slide = outExpo(seg(t, 47.7, 49.1));
+      const lk = $('lockup');
+      lk.style.transform = `translateX(${lerp(349, 0, slide).toFixed(1)}px)`;
+      lk.style.opacity = fadeAll.toFixed(3);
+      const wipe = outCubic(seg(t, 47.85, 49.0));
+      const wd = $('word');
+      wd.style.clipPath = `inset(0 ${((1 - wipe) * 670).toFixed(1)}px 0 290px)`;
+      wd.style.opacity = wipe.toFixed(3);
+      wd.style.filter = `blur(${((1 - outCubic(seg(t, 47.85, 49.2))) * 10).toFixed(2)}px)`;
+      wd.style.transform = `translateX(${((1 - wipe) * -24).toFixed(1)}px)`;
+      // 3. A single light sweep across the finished logo
+      const sh = seg(t, 49.4, 50.6);
+      const sheen = $('sheen');
+      sheen.style.opacity = (sh > 0 && sh < 1 ? 1 : 0);
+      sheen.style.backgroundPosition = `${lerp(100, 0, inOutCubic(sh))}% 0`;
       reveal($('s9t'), t, 48.9, null, { dy: 16, blur: 8 });
       reveal($('s9c'), t, 49.6, null, { dy: 20, blur: 8 });
-      ['s9w', 's9t', 's9c'].forEach((id) => { $(id).style.opacity = (parseFloat($(id).style.opacity) * fadeAll).toFixed(3); });
+      ['s9t', 's9c'].forEach((id) => { $(id).style.opacity = (parseFloat($(id).style.opacity) * fadeAll).toFixed(3); });
     }
   }
 

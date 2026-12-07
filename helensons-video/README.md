@@ -1,6 +1,6 @@
 # Helen & Sons — "Your ambition. Our expertise."
 
-A 53-second storytelling film for [helensons.ae](https://helensons.ae) business setup, styled after Apple's motion language: black stage, large display type, blur-to-sharp reveals, and a single warm sand-gold accent.
+A 53-second storytelling film for [helensons.ae](https://helensons.ae) business setup, styled after Apple's motion language: black stage, large display type, blur-to-sharp reveals, and the brand's own gold (#BC8706 → #E5B931 → #F9E27A, sampled from the logo).
 
 **Watch:** `helensons-story.mp4` (1920×1080, 30 fps, H.264 + AAC, with voice-over)
 
@@ -18,7 +18,7 @@ Without voice-over: `helensons-story-music-only.mp4`
 | 27–34s | The journey | *From idea to open for business.* A timeline lights up: jurisdiction, then trade licence, investor visa, Emirates ID, bank account |
 | 34–41s | The proof | 19+ years · 3,400+ companies formed · 4.9 Google rating · 4 offices across 3 emirates |
 | 41–46s | The promise | *Your ambition. Our expertise.* |
-| 46–53s | The brand | H&S seal draws on, Helen & Sons wordmark, "Business setup from AED 4,888" and helensons.ae |
+| 46–53s | The brand | The Helen and Sons emblem draws on with a clockwise sweep, glides left as the wordmark wipes in, and a light sweep crosses the logo; then "Business setup from AED 4,888" and helensons.ae |
 
 All figures and copy come from helensons.ae, /business_setup and /business-setup-dubai (read December 2026).
 
@@ -40,6 +40,7 @@ The voice is generated with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx
 - `score.py`: the original ambient score, synthesised in numpy with cues aligned to each scene change (`python3 score.py score.wav`).
 - `helensons-score.m4a`: the score alone; `helensons-mix.m4a`: score plus voice.
 - `voiceover.py`: the voice-over script, timings and mix (`python3 voiceover.py kokoro-v1.0.onnx voices-v1.0.bin score.wav mix.wav`; model files from the kokoro-onnx releases).
+- `helensons-logo.png` / `helensons-logo.js`: the official logo (2× upscale), and the same logo embedded as a data URI so it can act as a CSS mask when the page is opened from disk.
 - `render.js`: renders the page frame by frame through Playwright into ffmpeg (`node render.js 30 out.mp4 score.wav`).
 
 To re-render after editing copy or timing:
