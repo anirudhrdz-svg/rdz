@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nest for Lives — Carry a Little More Life (film)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/logo.js"></script>
+<style>
+@font-face { font-family: "ID"; src: url(assets/fonts/InterDisplay-Regular.otf); font-weight: 400; }
+@font-face { font-family: "ID"; src: url(assets/fonts/InterDisplay-Medium.otf); font-weight: 500; }
+@font-face { font-family: "ID"; src: url(assets/fonts/InterDisplay-SemiBold.otf); font-weight: 600; }
+:root { --ivory: #F9F6F0; --gold: #958365; --gold-hi: #E6D5AE; --forest: #344735; --sage: #70865A; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; height: 100%; overflow: hidden; }
+body { display: grid; place-items: center; font-family: "ID", system-ui, sans-serif; color: var(--ivory); -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #050605; transform-origin: center; flex: none; }
+.abs { position: absolute; inset: 0; }
+#amb i { position: absolute; border-radius: 50%; filter: blur(120px); will-change: transform, opacity; }
+#cam { position: absolute; inset: 0; transform-origin: 50% 52%; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.c { position: absolute; left: 0; right: 0; text-align: center; }
+.t { display: block; will-change: transform, opacity, filter; }
+.display { font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+.gold { background: linear-gradient(176deg, #F1E3C2 0%, #D2BD92 38%, #A8936E 72%, #8A7656 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eyebrow { font-weight: 500; font-size: 22px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold-hi); }
+.dim { color: rgba(249, 246, 240, 0.62); }
+#vig { pointer-events: none; background: radial-gradient(ellipse 72% 68% at 50% 50%, transparent 52%, rgba(0,0,0,.72) 100%); }
+
+/* S3 worries */
+.worry { position: absolute; white-space: nowrap; font-weight: 500; font-size: 46px; letter-spacing: -0.02em; color: rgba(249,246,240,.78); }
+#dot { position: absolute; left: 960px; top: 540px; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #E6D5AE; box-shadow: 0 0 24px 6px rgba(214,190,140,.55); opacity: 0; }
+#thread4 { position: absolute; left: 960px; top: 668px; height: 2px; width: 0; background: linear-gradient(90deg, transparent, #D2BD92 18%, #E6D5AE 50%, #D2BD92 82%, transparent); box-shadow: 0 0 14px rgba(214,190,140,.5); }
+
+/* S5 cards */
+.cards { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; gap: 44px; }
+.card { width: 470px; height: 430px; border-radius: 34px; padding: 52px 48px; position: relative;
+  background: linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
+  border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.card .glow { position: absolute; inset: -1px; border-radius: 34px; border: 1.5px solid rgba(226,205,160,.9); box-shadow: 0 0 60px rgba(214,190,140,.28), inset 0 0 40px rgba(214,190,140,.08); opacity: 0; }
+.card svg { width: 84px; height: 84px; display: block; margin-bottom: 64px; }
+.card svg * { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-weight: 600; font-size: 40px; letter-spacing: -0.025em; margin-bottom: 14px; }
+.card p { font-size: 27px; color: rgba(249,246,240,.64); letter-spacing: -0.01em; }
+.card .tag { position: absolute; left: 48px; bottom: 44px; font-size: 18px; letter-spacing: .22em; text-transform: uppercase; color: rgba(230,213,174,.7); }
+
+/* S6 timeline */
+#tl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.node { position: absolute; top: 560px; width: 340px; margin-left: -170px; text-align: center; }
+.node .ring { width: 46px; height: 46px; margin: -23px auto 0; border-radius: 50%; border: 1.5px solid rgba(249,246,240,.35); background: #050605; position: relative; }
+.node .fill { position: absolute; inset: -1.5px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #F1E3C2, #B49E76); box-shadow: 0 0 30px rgba(214,190,140,.55); opacity: 0; transform: scale(.4); }
+.node svg { position: absolute; left: 11px; top: 11px; width: 22px; height: 22px; }
+.node svg path { fill: none; stroke: #1b1a14; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.node h4 { margin-top: 38px; font-weight: 600; font-size: 40px; letter-spacing: -0.02em; }
+.node p { margin-top: 10px; font-size: 24px; color: rgba(249,246,240,.6); line-height: 1.3; }
+
+/* S7 counters */
+.stats { position: absolute; left: 0; right: 0; top: 380px; display: flex; justify-content: center; gap: 0; }
+.stat { width: 400px; text-align: center; }
+.stat + .stat { border-left: 1px solid rgba(255,255,255,.12); }
+.stat b { display: block; font-weight: 600; font-size: 150px; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 26px; font-size: 26px; color: rgba(249,246,240,.62); line-height: 1.35; }
+
+/* S9 logo */
+.wipe { position: absolute; left: 50%; transform: translateX(-50%); }
+#emblem, #wordmark { position: absolute; inset: 0; background: #F9F6F0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+#sweep { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, rgba(255,248,230,.9) 50%, transparent 60%); background-size: 300% 100%; mix-blend-mode: normal; }
+
+/* player (hidden when rendering) */
+#ui { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 14px; align-items: center; padding: 12px 18px; background: rgba(0,0,0,.6); font: 14px system-ui; color: #ddd; z-index: 9; }
+#ui input { flex: 1; } #ui button { padding: 6px 14px; border-radius: 6px; border: 0; background: #ddd; cursor: pointer; }
+.render #ui { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="amb" class="abs"><i id="a1"></i><i id="a2"></i><i id="a3"></i></div>
+  <div id="cam">
+    <!-- S1 the spark -->
+    <section class="scene" id="s1">
+      <div class="c" style="top:410px"><span class="t display" id="s1a" style="font-size:96px">It starts with a little one,</span></div>
+      <div class="c" style="top:530px"><span class="t display dim" id="s1b" style="font-size:96px">in your arms.</span></div>
+    </section>
+    <!-- S2 ownership -->
+    <section class="scene" id="s2">
+      <div class="c" style="top:330px"><span class="t display gold" id="s2a" style="font-size:330px; letter-spacing:-0.055em; padding: 0 30px">Yours.</span></div>
+    </section>
+    <!-- S3 the problem: real worries, slightly blurred, then they collapse to a point -->
+    <section class="scene" id="s3"></section>
+    <div id="dot"></div>
+    <!-- S4 the turn -->
+    <section class="scene" id="s4">
+      <div class="c" style="top:378px"><span class="t eyebrow" id="s4e">Nest for Lives</span></div>
+      <div class="c" style="top:440px"><span class="t display" id="s4a" style="font-size:120px">A kinder way <span class="gold">to carry.</span></span></div>
+      <div id="thread4"></div>
+    </section>
+    <!-- S5 the options -->
+    <section class="scene" id="s5">
+      <div class="c" style="top:170px"><span class="t display" id="s5h" style="font-size:76px">Three ways to carry.</span></div>
+      <div class="cards">
+        <div class="card t" id="k0"><div class="glow"></div>
+          <svg viewBox="0 0 64 64"><path d="M6 22q26-8 52 0v9q-26-8-52 0z"/><path d="M19 28c-1 13 5 22 13 22s14-9 13-22"/><path d="M24 38q8 5 16 0"/></svg>
+          <h3>The Nest Hip Seat</h3><p>For the up-and-down years.</p><span class="tag">In development</span></div>
+        <div class="card t" id="k1"><div class="glow"></div>
+          <svg viewBox="0 0 64 64"><path d="M16 6c4 18 14 34 34 48"/><path d="M26 6c3 15 12 29 30 40"/><circle cx="18" cy="9" r="6"/><path d="M50 54c-6 4-14 3-17-3"/></svg>
+          <h3>The Nest Sling</h3><p>The everyday embrace.</p><span class="tag">In development</span></div>
+        <div class="card t" id="k2"><div class="glow"></div>
+          <svg viewBox="0 0 64 64"><path d="M6 40C10 20 22 10 32 10s22 10 26 30"/><path d="M6 40h52"/><path d="M14 40c2-8 6-14 10-18M50 40c-2-8-6-14-10-18M32 10v30"/></svg>
+          <h3>The Nest Cover</h3><p>A little shelter.</p><span class="tag">In development</span></div>
+      </div>
+      <div class="c" style="top:822px"><span class="t dim" id="s5f" style="font-size:30px; letter-spacing:-0.01em">Each in handwoven Chanderi cotton.</span></div>
+    </section>
+    <!-- S6 the journey: the golden thread draws across and ticks off each step -->
+    <section class="scene" id="s6">
+      <div class="c" style="top:220px"><span class="t display" id="s6h" style="font-size:76px">From the loom <span class="gold">to your arms.</span></span></div>
+      <svg id="tl" viewBox="0 0 1920 1080">
+        <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#8A7656"/><stop offset=".5" stop-color="#E6D5AE"/><stop offset="1" stop-color="#B49E76"/></linearGradient>
+        <filter id="tglow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+        <line x1="300" y1="560" x2="1620" y2="560" stroke="rgba(249,246,240,.14)" stroke-width="2"/>
+        <line id="tlg2" x1="300" y1="560" x2="1620" y2="560" stroke="#D9C59C" stroke-width="6" opacity=".45" filter="url(#tglow)" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        <line id="tlg" x1="300" y1="560" x2="1620" y2="560" stroke="url(#tg)" stroke-width="2.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      </svg>
+      <div class="node" id="n0" style="left:300px"><div class="ring"><div class="fill"><svg viewBox="0 0 22 22"><path d="M5 11.5l4 4 8-9"/></svg></div></div><h4>Woven</h4><p>By hand, in Chanderi,<br>Madhya Pradesh</p></div>
+      <div class="node" id="n1" style="left:740px"><div class="ring"><div class="fill"><svg viewBox="0 0 22 22"><path d="M5 11.5l4 4 8-9"/></svg></div></div><h4>Designed</h4><p>Guided by six<br>disciplines</p></div>
+      <div class="node" id="n2" style="left:1180px"><div class="ring"><div class="fill"><svg viewBox="0 0 22 22"><path d="M5 11.5l4 4 8-9"/></svg></div></div><h4>Fitted</h4><p>Sized for<br>Indian bodies</p></div>
+      <div class="node" id="n3" style="left:1620px"><div class="ring"><div class="fill"><svg viewBox="0 0 22 22"><path d="M5 11.5l4 4 8-9"/></svg></div></div><h4>Carried</h4><p>Close to you,<br>every day</p></div>
+    </section>
+    <!-- S7 the proof: only facts the site publishes -->
+    <section class="scene" id="s7">
+      <div class="stats">
+        <div class="stat t" id="c0"><b class="gold" data-to="3" data-from="0">0</b><span>carriers<br>in development</span></div>
+        <div class="stat t" id="c1"><b class="gold" data-to="6" data-from="0">0</b><span>design<br>disciplines</span></div>
+        <div class="stat t" id="c2"><b class="gold" data-to="1" data-from="0">0</b><span>handwoven cloth:<br>Chanderi</span></div>
+        <div class="stat t" id="c3"><b class="gold" data-to="2028" data-from="2000">2000</b><span>first collection<br>planned</span></div>
+      </div>
+    </section>
+    <!-- S8 the promise -->
+    <section class="scene" id="s8">
+      <div class="c" style="top:370px"><span class="t display" id="s8a" style="font-size:150px">Carry a little</span></div>
+      <div class="c" style="top:530px"><span class="t display gold" id="s8b" style="font-size:150px; padding-bottom:20px">more life.</span></div>
+    </section>
+    <!-- S9 the brand -->
+    <section class="scene" id="s9">
+      <div id="logo" style="position:absolute; left:0; right:0; top:300px; height:330px">
+        <div id="emwipe" class="wipe"><div id="emblem"></div></div><div id="wmwipe" class="wipe"><div id="wordmark"></div></div>
+        <div id="sweepbox" style="position:absolute; left:50%; top:0; transform:translateX(-50%)"><div id="sweep"></div></div>
+      </div>
+      <div class="c" style="top:720px"><span class="t" id="s9a" style="font-size:34px; font-weight:500; letter-spacing:-0.01em">Join the waitlist <span style="color:rgba(249,246,240,.35); padding: 0 14px">·</span> <span class="gold" style="font-weight:600">nestforlives.com</span></span></div>
+      <div class="c" style="top:790px"><span class="t dim" id="s9b" style="font-size:22px; letter-spacing:.22em; text-transform:uppercase">First collection in development · 2028</span></div>
+    </section>
+  </div>
+  <div id="vig" class="abs"></div>
+  <div id="black" class="abs" style="background:#000; opacity:0"></div>
+</div>
+<div id="ui"><button id="play">Play</button><input id="scrub" type="range" min="0" max="52.5" step="0.0333" value="0"><span id="tc">0.00</span></div>
+<audio id="aud" src="build/mix.wav" preload="auto"></audio>
+
+<script>
+const DUR = 52.5, $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const expo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x)));
+const inout = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const prog = (t, a, d) => clamp((t - a) / d);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// Blur-to-sharp fade-up in, soft blur-out. Returns visibility 0..1.
+function reveal(el, t, tin, tout, o = {}) {
+  const din = o.din ?? 1.1, dout = o.dout ?? 0.5, rise = o.rise ?? 34, blur = o.blur ?? 18;
+  const a = expo(prog(t, tin, din)), b = tout == null ? 0 : inout(prog(t, tout, dout));
+  const v = a * (1 - b);
+  el.style.opacity = v.toFixed(4);
+  const y = (1 - a) * rise - b * (o.riseOut ?? 10), s = (o.scaleFrom ?? 1) + (1 - (o.scaleFrom ?? 1)) * a;
+  el.style.transform = `translateY(${y.toFixed(2)}px) scale(${s.toFixed(4)})`;
+  const bl = (1 - a) * blur + b * (o.blurOut ?? 12) + (o.base ?? 0);
+  el.style.filter = bl > 0.05 ? `blur(${bl.toFixed(2)}px)` : "none";
+  return v;
+}
+const show = (id, on) => ($(id).style.opacity = on ? 1 : 0);
+
+/* ---------- S3: the worries (customer worries, not claims) ---------- */
+const WORRIES = [
+  ["My back aches.", 300, 250, 9.25], ["Up, please. Again.", 1240, 205, 9.55], ["One arm, all day.", 1330, 760, 9.9],
+  ["Too hot to carry.", 250, 700, 10.25], ["Will it fit me?", 820, 880, 10.6], ["Down, please.", 1480, 470, 10.95],
+  ["Can I see their face?", 560, 420, 11.3], ["Where do I even start?", 700, 150, 11.65], ["Is it safe?", 1080, 610, 12.0],
+];
+const s3 = $("s3");
+WORRIES.forEach(([txt, x, y], i) => { const e = document.createElement("span"); e.className = "worry"; e.textContent = txt; e.style.left = x + "px"; e.style.top = y + "px"; e.dataset.i = i; s3.appendChild(e); });
+const worryEls = [...s3.children];
+
+/* ---------- S9: logo masks (data URIs so file:// pages can mask) ---------- */
+const EM = $("emblem"), WM = $("wordmark"), SW = $("sweepbox");
+const emW = 720, emH = Math.round(emW * LOGO.emblem.h / LOGO.emblem.w);
+const wmW = Math.round(emW * LOGO.wordmark.w / LOGO.emblem.w), wmH = Math.round(wmW * LOGO.wordmark.h / LOGO.wordmark.w);
+const EW = $("emwipe"), WW = $("wmwipe");
+Object.assign(EW.style, { width: emW + "px", height: emH + "px", top: "0px" });
+Object.assign(EM.style, { webkitMaskImage: `url(${LOGO.emblem.uri})`, maskImage: `url(${LOGO.emblem.uri})` });
+const wmTop = emH + Math.round(emH * 0.16);
+Object.assign(WW.style, { width: wmW + "px", height: wmH + "px", top: wmTop + "px" });
+Object.assign(WM.style, { webkitMaskImage: `url(${LOGO.wordmark.uri})`, maskImage: `url(${LOGO.wordmark.uri})` });
+Object.assign(SW.style, { width: emW + "px", height: wmTop + wmH + "px", webkitMaskImage: `url(${LOGO.emblem.uri}), url(${LOGO.wordmark.uri})`, maskImage: `url(${LOGO.emblem.uri}), url(${LOGO.wordmark.uri})`,
+  webkitMaskSize: `${emW}px ${emH}px, ${wmW}px ${wmH}px`, maskSize: `${emW}px ${emH}px, ${wmW}px ${wmH}px`,
+  webkitMaskPosition: `0 0, ${(emW - wmW) / 2}px ${wmTop}px`, maskPosition: `0 0, ${(emW - wmW) / 2}px ${wmTop}px`, webkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" });
+
+// scene windows: [id, start, end] (end includes the out-transition)
+const SCENES = [["s1", 0, 4.75], ["s2", 5.25, 8.95], ["s3", 9.0, 16.0], ["s4", 16.5, 21.4], ["s5", 21.5, 28.9], ["s6", 29.0, 36.1], ["s7", 36.25, 41.0], ["s8", 41.5, 46.4], ["s9", 46.5, 52.5]];
+
+function render(t) {
+  // camera: a slow push inside each scene
+  const cur = SCENES.find(([, a, b]) => t >= a && t < b);
+  for (const [id, a, b] of SCENES) $(id).style.opacity = t >= a && t < b ? 1 : 0;
+  const push = cur ? 1 + 0.04 * ((t - cur[1]) / (cur[2] - cur[1])) : 1;
+  $("cam").style.transform = `scale(${push.toFixed(5)})`;
+
+  // ambient light: soft gold and forest glows drifting; quieter in the silences
+  const silent = (t >= 4.75 && t < 5.25) || (t >= 16.0 && t < 16.5) || (t >= 41.0 && t < 41.5);
+  const energy = silent ? 0 : t < 5.25 ? 0.55 : t < 16 ? 0.7 : t < 41 ? 0.8 + 0.2 * prog(t, 16.5, 24) : 0.9;
+  const fadeEnd = 1 - prog(t, 51.6, 0.9);
+  const A = [["a1", 900, 700, "rgba(149,131,101,.55)", -300, -120, 0.13], ["a2", 1000, 820, "rgba(52,71,53,.85)", 500, 200, 0.09], ["a3", 640, 560, "rgba(200,90,50,.09)", -420, 260, 0.07]];
+  for (const [id, w, h, col, x0, y0, sp] of A) {
+    const e = $(id); e.style.width = w + "px"; e.style.height = h + "px"; e.style.background = col;
+    const x = 960 - w / 2 + x0 + Math.sin(t * sp + w) * 140, y = 540 - h / 2 + y0 + Math.cos(t * sp * 1.3 + h) * 90;
+    e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; e.style.opacity = (energy * fadeEnd).toFixed(3);
+  }
+
+  // S1
+  reveal($("s1a"), t, 0.45, 4.25, { din: 1.6, dout: 0.5 });
+  reveal($("s1b"), t, 2.45, 4.25, { din: 1.5, dout: 0.5 });
+  // S2 'Yours.' lands on the hit
+  reveal($("s2a"), t, 5.25, 8.4, { din: 0.9, scaleFrom: 1.12, rise: 0, blur: 30, dout: 0.55 });
+  // S3 worries float in, drift, then collapse to a point
+  const col = inout(prog(t, 14.55, 1.35));
+  worryEls.forEach((e, i) => {
+    const [, x, y, tin] = WORRIES[i];
+    const a = expo(prog(t, tin, 1.3)); const w = e.offsetWidth, h = e.offsetHeight;
+    const dx = Math.sin(t * 0.45 + i * 1.7) * 18 + (t - 9) * (i % 2 ? 3 : -3), dy = Math.cos(t * 0.38 + i) * 12;
+    const cx = 960 - (x + w / 2), cy = 540 - (y + h / 2);
+    const tx = dx * (1 - col) + cx * col, ty = dy * (1 - col) + cy * col + (1 - a) * 24;
+    e.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${(1 - col * 0.97).toFixed(4)})`;
+    e.style.opacity = (a * (0.55 + 0.45 * ((i % 3) / 2)) * (1 - prog(t, 15.4, 0.5))).toFixed(3);
+    e.style.filter = `blur(${(1.6 + (i % 3) * 0.9 + (1 - a) * 14 + col * 6).toFixed(2)}px)`;
+  });
+  // the point: born from the collapse, held in the silence, then it becomes the golden thread
+  const dot = $("dot"); const dotOn = prog(t, 15.35, 0.5) * (1 - prog(t, 16.6, 0.25));
+  dot.style.opacity = (t >= 15 && t < 17 ? dotOn : 0).toFixed(3);
+  const breath = 1 + 0.25 * Math.sin(prog(t, 15.6, 0.9) * Math.PI);
+  dot.style.transform = `scale(${breath.toFixed(3)})`;
+  // S4 the turn
+  reveal($("s4e"), t, 17.0, 20.85, { din: 1.1 });
+  reveal($("s4a"), t, 16.55, 20.85, { din: 1.0, blur: 22 });
+  const th = $("thread4"), tw = 1100 * expo(prog(t, 16.5, 1.6)) * (1 - inout(prog(t, 20.85, 0.5)));
+  th.style.width = tw.toFixed(1) + "px"; th.style.marginLeft = (-tw / 2).toFixed(1) + "px"; th.style.opacity = t < 21.4 ? 1 : 0;
+  // S5 options: cards rise in, then light up in turn (glints at 22.5 / 24.375 / 26.25)
+  reveal($("s5h"), t, 21.55, 28.35, { din: 1.0 });
+  [21.75, 21.9, 22.05].forEach((tin, i) => {
+    reveal($("k" + i), t, tin, 28.35 + i * 0.05, { din: 1.2, rise: 70, blur: 16 });
+    const lit = [22.5, 24.375, 26.25][i], on = expo(prog(t, lit, 0.6)) * (1 - 0.65 * inout(prog(t, lit + 1.75, 0.6)));
+    const k = $("k" + i); k.querySelector(".glow").style.opacity = on.toFixed(3);
+    k.querySelectorAll("svg *").forEach((p) => (p.style.stroke = on > 0.3 ? "#E6D5AE" : "rgba(249,246,240,.75)"));
+    const lift = -10 * on; k.style.transform += ` translateY(${lift.toFixed(2)}px)`;
+  });
+  reveal($("s5f"), t, 24.4, 28.35, { din: 1.0 });
+  // S6 the journey
+  reveal($("s6h"), t, 29.05, 35.6, { din: 1.0 });
+  const draw = lerp(0, 1, inout(prog(t, 29.4, 4.6)));
+  $("tlg").setAttribute("stroke-dashoffset", (1 - draw).toFixed(4)); $("tlg2").setAttribute("stroke-dashoffset", (1 - draw).toFixed(4));
+  $("tl").style.opacity = (1 - inout(prog(t, 35.6, 0.5))).toFixed(3);
+  [30.0, 31.25, 32.5, 33.75].forEach((tk, i) => {
+    const n = $("n" + i); reveal(n, t, tk - 0.75, 35.6, { din: 1.0, rise: 20, blur: 10 });
+    const f = n.querySelector(".fill"), p = expo(prog(t, tk, 0.45));
+    f.style.opacity = p.toFixed(3); f.style.transform = `scale(${(0.4 + 0.6 * p + 0.12 * Math.sin(Math.PI * prog(t, tk, 0.5))).toFixed(3)})`;
+  });
+  // S7 the proof
+  [36.6, 37.2, 37.8, 38.4].forEach((tin, i) => {
+    const c = $("c" + i); reveal(c, t, tin - 0.25, 40.4, { din: 1.0, rise: 40 });
+    const b = c.querySelector("b"), from = +b.dataset.from, to = +b.dataset.to;
+    b.textContent = Math.round(lerp(from, to, expo(prog(t, tin, to > 100 ? 1.6 : 0.9))));
+  });
+  // S8 the promise
+  reveal($("s8a"), t, 41.5, 46.0, { din: 1.1, blur: 24 });
+  reveal($("s8b"), t, 42.35, 46.0, { din: 1.3, blur: 24 });
+  // S9 the brand: the lettering draws on (a feathered wipe), the small caps wipe in, a light sweeps across
+  const e1 = inout(prog(t, 46.7, 1.5)), feather = 14;
+  // the wipe lives on the wrapper (one gradient mask), the logo shape on the inner element (one image mask)
+  const em = `linear-gradient(100deg, #000 ${(e1 * (100 + feather) - feather).toFixed(2)}%, transparent ${(e1 * (100 + feather)).toFixed(2)}%)`;
+  EW.style.webkitMaskImage = EW.style.maskImage = e1 >= 1 ? "none" : em;
+  EW.style.filter = e1 >= 1 ? "none" : `blur(${((1 - e1) * 6).toFixed(2)}px)`;
+  const e2 = inout(prog(t, 47.85, 0.9));
+  const wm = `linear-gradient(90deg, #000 ${(e2 * 120 - 20).toFixed(2)}%, transparent ${(e2 * 120).toFixed(2)}%)`;
+  WW.style.webkitMaskImage = WW.style.maskImage = e2 >= 1 ? "none" : wm;
+  WW.style.opacity = e2 > 0 ? 1 : 0;
+  const s = prog(t, 48.5, 1.3); $("sweep").style.backgroundPosition = `${(100 - s * 100).toFixed(2)}% 0`; $("sweep").style.opacity = s > 0 && s < 1 ? 1 : 0;
+  const lg = 1 + 0.03 * (1 - expo(prog(t, 46.6, 3))); $("logo").style.transform = `scale(${lg.toFixed(4)})`;
+  reveal($("s9a"), t, 49.3, null, { din: 1.2 });
+  reveal($("s9b"), t, 49.75, null, { din: 1.2 });
+  $("black").style.opacity = inout(prog(t, 51.7, 0.8)).toFixed(3);
+}
+window.render = render; window.DUR = DUR;
+
+/* ---------- player: fit to window, scrub, play with the mix ---------- */
+const params = new URLSearchParams(location.search);
+if (params.has("render")) document.documentElement.classList.add("render");
+function fit() { if (params.has("render")) return; const s = Math.min(innerWidth / 1920, (innerHeight - 52) / 1080); $("stage").style.transform = `scale(${s})`; }
+addEventListener("resize", fit); fit();
+let playing = false, t0 = 0, start = 0;
+const aud = $("aud"), scrub = $("scrub");
+function frame(now) {
+  if (!playing) return;
+  const t = aud.duration && !aud.paused ? aud.currentTime : start + (now - t0) / 1000;
+  if (t >= DUR) { playing = false; $("play").textContent = "Play"; return; }
+  render(t); scrub.value = t; $("tc").textContent = t.toFixed(2); requestAnimationFrame(frame);
+}
+$("play").onclick = () => {
+  playing = !playing; $("play").textContent = playing ? "Pause" : "Play";
+  if (playing) { start = +scrub.value; t0 = performance.now(); aud.currentTime = start; aud.play().catch(() => {}); requestAnimationFrame(frame); } else aud.pause();
+};
+scrub.oninput = () => { const t = +scrub.value; render(t); $("tc").textContent = t.toFixed(2); if (playing) aud.currentTime = t; };
+document.fonts.ready.then(() => render(+(params.get("t") || 0)));
+</script>
+</body>
+</html>
