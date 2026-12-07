@@ -1,0 +1,3 @@
+build/*
+!build/spectrogram.png
+!build/final-sheet.jpg

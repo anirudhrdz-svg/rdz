@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three by Eva · Story film</title>
+<!-- story.html is generated from this file by make_html.py (it inlines the two logo SVGs). Edit this file, not story.html. -->
+<style>
+@font-face{font-family:"Inter Tight";src:url("assets/InterTight.woff2") format("woff2");font-weight:200 700;font-display:block}
+:root{--clay1:#F0CDB4;--clay2:#C98563;--clay3:#8E5A42;--cream:#F5F0E7;--grey:#8d8d92}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;height:100%;overflow:hidden}
+body{font-family:"Inter Tight",system-ui,sans-serif;color:#f5f5f7;-webkit-font-smoothing:antialiased}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#000;transform-origin:0 0}
+.amb{position:absolute;border-radius:50%;filter:blur(120px);will-change:transform,opacity}
+.amb.a{width:1100px;height:900px;background:radial-gradient(circle,#AD7055 0%,rgba(173,112,85,0) 70%)}
+.amb.b{width:900px;height:800px;background:radial-gradient(circle,#68704D 0%,rgba(104,112,77,0) 70%)}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%);pointer-events:none}
+.scene{position:absolute;inset:0;opacity:0;transform-origin:50% 50%}
+.c{position:absolute;left:0;right:0;text-align:center}
+.t{display:inline-block;will-change:transform,opacity,filter;white-space:nowrap}
+.display{font-weight:600;letter-spacing:-.035em;line-height:1.02}
+.grey{color:var(--grey)}
+.accent{background:linear-gradient(100deg,var(--clay1) 0%,var(--clay2) 48%,var(--clay3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glowtxt{filter:drop-shadow(0 0 40px rgba(201,133,99,.35))}
+/* problem */
+.worry{position:absolute;font-size:54px;font-weight:500;letter-spacing:-.02em;color:#d2d2d7;white-space:nowrap;transform:translate(-50%,-50%)}
+.dot{position:absolute;left:960px;top:540px;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 30px 10px rgba(240,205,180,.6)}
+/* cards */
+.card{position:absolute;top:300px;width:500px;height:520px;border-radius:40px;padding:56px 48px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1.5px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.card svg{width:96px;height:96px;display:block;margin-bottom:56px}
+.card h3{font-size:64px;font-weight:600;letter-spacing:-.03em;margin-bottom:20px}
+.card p{font-size:30px;line-height:1.32;color:#a1a1a6;font-weight:400}
+.card .glow{position:absolute;inset:-2px;border-radius:40px;border:2px solid #C98563;opacity:0;box-shadow:0 0 60px rgba(201,133,99,.45),inset 0 0 40px rgba(201,133,99,.12)}
+/* journey */
+.track{position:absolute;left:340px;top:600px;width:1240px;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}
+.fill{position:absolute;left:0;top:0;height:4px;border-radius:2px;background:linear-gradient(90deg,#8E5A42,#F0CDB4);box-shadow:0 0 18px rgba(240,205,180,.6);width:0}
+.node{position:absolute;top:600px;width:0;height:0}
+.node .ring{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.35);background:#000}
+.node .ring svg{position:absolute;left:7px;top:8px;width:24px;height:24px;opacity:0}
+.node .cap{position:absolute;left:-200px;width:400px;text-align:center;top:-104px;font-size:26px;color:var(--grey);font-weight:500;letter-spacing:.02em}
+.node .lab{position:absolute;left:-220px;width:440px;text-align:center;top:52px;font-size:44px;font-weight:600;letter-spacing:-.025em}
+/* counters */
+.stat{position:absolute;top:330px;width:420px;text-align:center}
+.stat .n{font-size:220px;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{margin-top:26px;font-size:32px;line-height:1.3;color:#a1a1a6}
+/* brand */
+.emblem{position:absolute;left:760px;top:250px;width:400px;height:155px}
+.emblem svg{width:100%;height:100%;overflow:visible}
+.wordmark{position:absolute;left:610px;top:430px;width:700px;height:298px}
+.wordmark svg{width:100%;height:100%}
+.sweep{position:absolute;left:610px;top:430px;width:700px;height:298px;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+/* player */
+.ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:14px;align-items:center;padding:12px 18px;background:rgba(20,20,22,.92);font:14px system-ui;color:#ddd;z-index:9}
+.ui button{width:40px;height:40px;border-radius:50%;border:1px solid #555;background:#222;color:#fff;font-size:16px;cursor:pointer}
+.ui input{flex:1}
+.ui[hidden]{display:none}
+.ui span{font-variant-numeric:tabular-nums;min-width:110px;text-align:right}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="amb a" id="ambA"></div>
+  <div class="amb b" id="ambB"></div>
+
+  <!-- 1 spark -->
+  <section class="scene" id="s-spark">
+    <div class="c" style="top:392px"><span class="t display" id="sp1" style="font-size:104px">Every family has a recipe</span></div>
+    <div class="c" style="top:528px"><span class="t display grey" id="sp2" style="font-size:104px">it never wrote down.</span></div>
+  </section>
+
+  <!-- 2 home -->
+  <section class="scene" id="s-home">
+    <div class="c" style="top:250px"><span class="t display accent glowtxt" id="hm1" style="font-size:400px;letter-spacing:-.06em;padding:0 30px">Home.</span></div>
+    <div class="c" style="top:770px"><span class="t grey" id="hm2" style="font-size:44px;font-weight:500;letter-spacing:-.01em">Jordanian roots. A Dubai table.</span></div>
+  </section>
+
+  <!-- 3 problem -->
+  <section class="scene" id="s-problem">
+    <div class="worry" id="w0" style="left:520px;top:300px">Same menu, every street.</div>
+    <div class="worry" id="w1" style="left:1420px;top:250px">Eat fast. Leave faster.</div>
+    <div class="worry" id="w2" style="left:960px;top:520px;font-size:66px;color:#f5f5f7">Food without a story.</div>
+    <div class="worry" id="w3" style="left:420px;top:760px">Another chain.</div>
+    <div class="worry" id="w4" style="left:1450px;top:790px">Nobody knows your name.</div>
+    <div class="worry" id="w5" style="left:980px;top:930px;font-size:44px">Where is the table?</div>
+    <div class="dot" id="dot"></div>
+  </section>
+
+  <!-- 4 turn -->
+  <section class="scene" id="s-turn">
+    <div class="c" style="top:330px" id="tnA"><span class="t display accent glowtxt" id="tn1" style="font-size:170px;padding:0 20px">Three by Eva</span></div>
+    <div class="c" style="top:530px" id="tnB"><span class="t display" id="tn2" style="font-size:104px">keeps it simple.</span></div>
+    <div class="c" style="top:640px;display:flex;justify-content:center;gap:90px">
+      <span class="t display" id="fw0" style="font-size:120px">Flour.</span>
+      <span class="t display" id="fw1" style="font-size:120px">Water.</span>
+      <span class="t display" id="fw2" style="font-size:120px">Salt.</span>
+    </div>
+  </section>
+
+  <!-- 5 options -->
+  <section class="scene" id="s-options">
+    <div class="c" style="top:150px"><span class="t display" id="op0" style="font-size:72px">One table. <span class="grey">Three ways in.</span></span></div>
+    <div class="card" id="cd0" style="left:150px"><div class="glow"></div>
+      <svg viewBox="0 0 96 96" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="50" r="26"/><circle cx="48" cy="50" r="15"/><path d="M12 18v22M8 18v14a4 4 0 0 0 8 0V18M12 40v42"/><path d="M84 18c-6 4-8 12-8 22h8v42"/></svg>
+      <h3>Dine</h3><p>The villa in Jumeirah, and our counter at Time Out Market.</p></div>
+    <div class="card" id="cd1" style="left:710px"><div class="glow"></div>
+      <svg viewBox="0 0 96 96" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 14h36l-4 20H34z"/><path d="M34 34c0 10 4 14 14 14s14-4 14-14"/><path d="M48 48v12"/><rect x="18" y="66" width="60" height="12" rx="6"/><path d="M8 72h10M78 72h10"/></svg>
+      <h3>Learn</h3><p>The Masterclass Edition. Our recipes, hands-on, at our table.</p></div>
+    <div class="card" id="cd2" style="left:1270px"><div class="glow"></div>
+      <svg viewBox="0 0 96 96" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 32h60l-5 50H23z"/><path d="M34 32v-6a14 14 0 0 1 28 0v6"/><path d="M36 58c4 5 20 5 24 0"/></svg>
+      <h3>Take home</h3><p>Sourdough, ma’moul and the Jordanian pantry, online.</p></div>
+  </section>
+
+  <!-- 6 journey -->
+  <section class="scene" id="s-journey">
+    <div class="c" style="top:200px"><span class="t display" id="jn0" style="font-size:84px">Passed down, <span class="grey">by hand.</span></span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="node" id="nd0" style="left:340px"><div class="cap">The recipes</div><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="lab">Grandmother’s kitchen</div></div>
+    <div class="node" id="nd1" style="left:753px"><div class="cap">The mother</div><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="lab">Eva</div></div>
+    <div class="node" id="nd2" style="left:1167px"><div class="cap">The daughters</div><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="lab">Emilie &amp; Lilian</div></div>
+    <div class="node" id="nd3" style="left:1580px"><div class="cap">You</div><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="lab accent">Your table</div></div>
+  </section>
+
+  <!-- 7 proof -->
+  <section class="scene" id="s-proof">
+    <div class="stat" id="st0" style="left:70px"><div class="n" data-to="3">0</div><div class="l">founders: one mother,<br>two daughters</div></div>
+    <div class="stat" id="st1" style="left:530px"><div class="n" data-to="2">0</div><div class="l">homes in Dubai:<br>Jumeirah and Downtown</div></div>
+    <div class="stat" id="st2" style="left:990px"><div class="n" data-to="33">0</div><div class="l">dishes on<br>the menu</div></div>
+    <div class="stat" id="st3" style="left:1450px"><div class="n accent" data-to="42">0</div><div class="l">products in<br>the online store</div></div>
+  </section>
+
+  <!-- 8 promise -->
+  <section class="scene" id="s-promise">
+    <div class="c" style="top:356px"><span class="t display" id="pr1" style="font-size:150px">Take your seat.</span></div>
+    <div class="c" style="top:540px"><span class="t display accent glowtxt" id="pr2" style="font-size:150px;padding:0 20px">Let the story unfold.</span></div>
+  </section>
+
+  <!-- 9 brand -->
+  <section class="scene" id="s-brand">
+    <div class="emblem" id="emblem">{{EMBLEM}}</div>
+    <div class="wordmark" id="wordmark">{{WORDMARK}}</div>
+    <div class="sweep" id="sweep"></div>
+    <div class="c" style="top:800px"><span class="t" id="cta1" style="font-size:40px;font-weight:600;letter-spacing:-.01em">Reserve your table</span></div>
+    <div class="c" style="top:860px"><span class="t grey" id="cta2" style="font-size:34px;font-weight:500">threebyeva.com</span></div>
+  </section>
+
+  <div class="vignette"></div>
+</div>
+
+<div class="ui" id="ui" hidden>
+  <button id="play" aria-label="Play or pause">▶</button>
+  <input id="scrub" type="range" min="0" max="52" step="0.0333" value="0" aria-label="Seek">
+  <span id="clock">0.00 / 52.00</span>
+</div>
+<audio id="audio" src="build/story-mix.wav" preload="auto"></audio>
+
+<script src="timeline.js"></script>
+<script>
+{
+  const T = window.TIMELINE, D = T.duration;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const expo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const inq = (x) => x * x * x;
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const scene = Object.fromEntries(T.scenes.map((s) => [s.id, s]));
+
+  // Blur-to-sharp fade-up in; soft blur-out at `out`.
+  function fade(el, t, tin, out, o = {}) {
+    const dur = o.dur ?? 1.0, rise = o.rise ?? 46, blur = o.blur ?? 18, scale0 = o.scale ?? 1;
+    const pi = expo(prog(t, tin, tin + dur));
+    const po = out == null ? 0 : inq(prog(t, out - (o.outDur ?? 0.45), out));
+    el.style.opacity = (pi * (1 - po)).toFixed(4);
+    el.style.filter = `blur(${((1 - pi) * blur + po * 10).toFixed(2)}px)` + (o.extra || '');
+    el.style.transform = `translateY(${((1 - pi) * rise - po * 18).toFixed(2)}px) scale(${lerp(scale0, 1, pi).toFixed(4)})`;
+  }
+  // Each scene: visible inside its window, with a slow camera push.
+  function cam(id, t, push = 0.045) {
+    const s = scene[id], el = $('s-' + id);
+    const on = t >= s.start - 0.05 && t < s.end + 0.05;
+    el.style.opacity = on ? 1 : 0;
+    el.style.visibility = on ? 'visible' : 'hidden';
+    el.style.transform = `scale(${(1 + push * prog(t, s.start, s.end)).toFixed(4)})`;
+    return on;
+  }
+
+  // Logo: outline draw-on paths + data-URI mask for the light sweep.
+  const embPaths = [...document.querySelectorAll('#emblem path')];
+  embPaths.forEach((p) => { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1 1'; });
+  const wm = document.querySelector('#wordmark svg');
+  const maskUri = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(new XMLSerializer().serializeToString(wm)) + '")';
+  const sw = $('sweep'); sw.style.webkitMaskImage = maskUri; sw.style.maskImage = maskUri;
+
+  function render(t) {
+    t = clamp(t, 0, D);
+    // ambient light: slow drift, brighter on key scenes
+    const glow = 0.20 + 0.18 * Math.max(0, Math.sin(t * 0.35)) + (t > 5 && t < 8.6 ? 0.25 : 0) + (t > 41.6 ? 0.12 : 0) + (t > 46.4 ? 0.1 : 0);
+    const dark = T.drops.some((d) => t >= d.start - 0.1 && t < d.hit) ? 0 : 1;
+    $('ambA').style.transform = `translate(${380 + 160 * Math.sin(t * 0.13)}px, ${120 + 90 * Math.cos(t * 0.11)}px)`;
+    $('ambA').style.opacity = (glow * dark).toFixed(3);
+    $('ambB').style.transform = `translate(${700 + 220 * Math.cos(t * 0.09)}px, ${380 + 80 * Math.sin(t * 0.12)}px)`;
+    $('ambB').style.opacity = ((0.16 + 0.06 * Math.sin(t * 0.21)) * dark).toFixed(3);
+
+    // 1 spark (out just before the first drop)
+    if (cam('spark', t)) {
+      fade($('sp1'), t, 0.55, 4.3, { dur: 1.3 });
+      fade($('sp2'), t, 1.7, 4.3, { dur: 1.3 });
+    }
+    // 2 home: slams in on the hit
+    if (cam('home', t, 0.06)) {
+      fade($('hm1'), t, 5.0, 8.45, { dur: 0.7, rise: 0, blur: 26, scale: 1.12 });
+      fade($('hm2'), t, 6.1, 8.45, { dur: 1.0 });
+    }
+    // 3 problem: worries drift, blurred, then collapse to a point
+    if (cam('problem', t, 0.03)) {
+      const C = prog(t, 13.25, 13.95), cE = C * C * C;
+      for (let i = 0; i < 6; i++) {
+        const el = $('w' + i), tin = 8.8 + i * 0.45;
+        const pi = expo(prog(t, tin, tin + 1.4));
+        const x0 = parseFloat(el.style.left), y0 = parseFloat(el.style.top);
+        const dx = 26 * Math.sin(t * 0.5 + i * 1.7), dy = 18 * Math.cos(t * 0.43 + i);
+        const x = lerp(x0 + dx, 960, cE), y = lerp(y0 + dy, 540, cE);
+        el.style.transform = `translate(${x - x0 - 0}px, ${y - y0}px) translate(-50%,-50%) scale(${lerp(1, 0.02, cE)})`;
+        const base = i === 2 ? 0.95 : 0.55 + 0.1 * (i % 3);
+        el.style.opacity = (pi * base * (1 - prog(t, 13.8, 13.95))).toFixed(3);
+        el.style.filter = `blur(${(i === 2 ? 1.5 : 4 + (i % 3) * 1.5) + (1 - pi) * 12 + cE * 6}px)`;
+      }
+      const d = $('dot'); const dp = prog(t, 13.8, 13.95), dq = prog(t, 14.0, 14.3);
+      d.style.opacity = (dp * (1 - dq)).toFixed(3);
+      d.style.transform = `scale(${(0.4 + 1.4 * dp) * (1 - 0.9 * dq)})`;
+    }
+    // 4 turn
+    if (cam('turn', t, 0.035)) {
+      const up = expo(prog(t, 17.3, 18.0));
+      $('tnA').style.transform = `translateY(${-130 * up}px) scale(${1 - 0.28 * up})`;
+      $('tnB').style.transform = `translateY(${-170 * up}px) scale(${1 - 0.3 * up})`;
+      fade($('tn1'), t, 15.05, 20.05, { dur: 0.8, scale: 1.06, rise: 0, blur: 22 });
+      fade($('tn2'), t, 15.7, 20.05, { dur: 1.0 });
+      ['fw0', 'fw1', 'fw2'].forEach((id, i) => {
+        const at = [17.7, 18.55, 19.4][i];
+        const g = Math.exp(-Math.max(0, t - at) * 4) * (t >= at ? 1 : 0);
+        fade($(id), t, at - 0.05, 20.05, { dur: 0.6, rise: 30, extra: ` drop-shadow(0 0 ${(40 * g).toFixed(1)}px rgba(240,205,180,${(0.9 * g).toFixed(2)}))` });
+      });
+    }
+    // 5 options: three glass cards, each lights up in turn
+    if (cam('options', t, 0.03)) {
+      fade($('op0'), t, 20.35, 27.95, { dur: 1.0 });
+      [21.0, 23.4, 25.8].forEach((at, i) => {
+        const el = $('cd' + i);
+        fade(el, t, 20.6 + i * 0.14, 27.95, { dur: 1.1, rise: 60 });
+        const lit = expo(prog(t, at - 0.15, at + 0.5)) * (1 - 0.55 * prog(t, at + 2.1, at + 2.6) * (i < 2 ? 1 : 0));
+        el.querySelector('.glow').style.opacity = lit.toFixed(3);
+        el.style.transform += ` translateY(${(-14 * lit).toFixed(1)}px)`;
+        el.querySelector('svg').style.stroke = lit > 0.5 ? '#E2AE90' : 'rgba(255,255,255,.85)';
+        el.style.background = `linear-gradient(160deg,rgba(255,255,255,${(0.09 + 0.05 * lit).toFixed(3)}),rgba(255,255,255,.025))`;
+      });
+    }
+    // 6 journey: the line draws and ticks off each step
+    if (cam('journey', t, 0.03)) {
+      fade($('jn0'), t, 28.35, 34.8, { dur: 1.0 });
+      const ticks = [28.9, 30.3, 31.7, 33.1], xs = [0, 413.3, 826.7, 1240];
+      let w = 0;
+      if (t >= ticks[0]) {
+        for (let i = 0; i < 3; i++) if (t >= ticks[i]) w = lerp(xs[i], xs[i + 1], expo(prog(t, ticks[i] + 0.1, ticks[i + 1])) ** 1);
+        if (t >= ticks[3]) w = 1240;
+      }
+      $('fill').style.width = w.toFixed(1) + 'px';
+      $('fill').style.opacity = (1 - prog(t, 34.6, 34.95)).toFixed(3);
+      ticks.forEach((at, i) => {
+        const nd = $('nd' + i), on = expo(prog(t, at, at + 0.35));
+        fade(nd, t, 28.55 + i * 0.1, 34.95, { dur: 0.9, rise: 20 });
+        const ring = nd.querySelector('.ring');
+        ring.style.background = on > 0.01 ? `rgba(240,205,180,${on.toFixed(3)})` : '#000';
+        ring.style.borderColor = on > 0.01 ? '#F0CDB4' : 'rgba(255,255,255,.35)';
+        ring.style.boxShadow = `0 0 ${(30 * on).toFixed(0)}px rgba(240,205,180,${(0.55 * on).toFixed(2)})`;
+        ring.style.transform = `scale(${1 + 0.25 * Math.sin(Math.PI * prog(t, at, at + 0.35))})`;
+        ring.querySelector('svg').style.opacity = on.toFixed(3);
+        nd.querySelector('.lab').style.opacity = (0.45 + 0.55 * on).toFixed(3);
+      });
+    }
+    // 7 proof: counters
+    if (cam('proof', t, 0.03)) {
+      for (let i = 0; i < 4; i++) {
+        const el = $('st' + i), n = el.querySelector('.n'), to = +n.dataset.to;
+        const tin = 35.35 + i * 0.45;
+        fade(el, t, tin, 40.8, { dur: 1.0, rise: 50 });
+        n.textContent = Math.round(to * expo(prog(t, tin, tin + 1.5)));
+      }
+    }
+    // 8 promise
+    if (cam('promise', t, 0.05)) {
+      fade($('pr1'), t, 41.6, 46.25, { dur: 0.75, blur: 22 });
+      fade($('pr2'), t, 44.0, 46.25, { dur: 1.1, blur: 22 });
+    }
+    // 9 brand: emblem draws on, wordmark wipes in, light sweep, CTA
+    if (cam('brand', t, 0.025)) {
+      const dp = prog(t, 46.6, 48.4), fp = prog(t, 48.0, 48.8);
+      embPaths.forEach((p) => { p.style.strokeDashoffset = (1 - dp).toFixed(4); p.style.fillOpacity = fp.toFixed(3); });
+      $('emblem').style.opacity = (t >= 46.55 ? 1 : 0) * (1 - prog(t, 51.3, 52.0));
+      const wp = expo(prog(t, 48.2, 49.3));
+      $('wordmark').style.clipPath = `inset(0 ${((1 - wp) * 100).toFixed(2)}% 0 0)`;
+      $('wordmark').style.opacity = 1 - prog(t, 51.3, 52.0);
+      const sx = lerp(-40, 140, prog(t, 49.35, 50.4));
+      $('sweep').style.background = `linear-gradient(105deg, rgba(255,255,255,0) ${sx - 18}%, rgba(255,246,236,.95) ${sx}%, rgba(255,255,255,0) ${sx + 18}%)`;
+      $('sweep').style.opacity = prog(t, 49.3, 49.4) * (1 - prog(t, 50.3, 50.45));
+      fade($('cta1'), t, 49.7, 51.9, { dur: 1.0 });
+      fade($('cta2'), t, 50.0, 51.9, { dur: 1.0 });
+    }
+  }
+  window.render = render;
+  window.ready = document.fonts.ready.then(() => { render(0); return true; });
+
+  // Player (hidden when ?render is in the URL)
+  if (!/[?&]render/.test(location.search)) {
+    const ui = $('ui'), stage = $('stage'), scrub = $('scrub'), clock = $('clock'), btn = $('play'), audio = $('audio');
+    ui.hidden = false; scrub.max = D;
+    const fit = () => { const s = Math.min(innerWidth / 1920, (innerHeight - 64) / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px, ${((innerHeight - 64) - 1080 * s) / 2}px) scale(${s})`; };
+    addEventListener('resize', fit); fit();
+    let playing = false, t0 = 0, startedAt = 0;
+    const now = () => (playing ? t0 + (performance.now() - startedAt) / 1000 : t0);
+    const show = (t) => { render(t); scrub.value = t; clock.textContent = `${t.toFixed(2)} / ${D.toFixed(2)}`; };
+    const loop = () => { if (!playing) return; const t = now(); if (t >= D) { playing = false; t0 = D; btn.textContent = '▶'; audio.pause(); show(D); return; } show(t); requestAnimationFrame(loop); };
+    btn.onclick = () => { if (playing) { t0 = now(); playing = false; audio.pause(); btn.textContent = '▶'; } else { if (t0 >= D) t0 = 0; playing = true; startedAt = performance.now(); try { audio.currentTime = t0; audio.play().catch(() => {}); } catch (e) {} btn.textContent = '❚❚'; loop(); } };
+    scrub.oninput = () => { t0 = +scrub.value; startedAt = performance.now(); try { audio.currentTime = t0; } catch (e) {} if (!playing) show(t0); };
+    addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); btn.onclick(); } });
+    window.ready.then(() => show(0));
+  }
+}
+</script>
+</body>
+</html>
