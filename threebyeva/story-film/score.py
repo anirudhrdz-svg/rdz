@@ -1,6 +1,6 @@
 """Original score and sound design for the Three by Eva story film, synthesised in code.
 
-Sparse solo piano -> hard drop to silence -> deep hit + chord -> a soft 100 bpm
+Sparse solo piano -> a breath of silence -> deep hit + chord -> a soft 100 bpm
 pulse (kick, snaps, plucked arpeggio) that builds through the middle -> drop ->
 hit -> quiet piano and pad under the promise and the logo. Whooshes, glints,
 ticks and a chime sit on the cues in timeline.js.
@@ -120,7 +120,7 @@ def deep_hit(t):
     s = np.sin(2 * np.pi * (52 + 30 * np.exp(-tt / 0.05)) * tt) * np.exp(-tt / 0.55)
     s += 0.35 * sosfilt(butter(2, 900, fs=SR, output="sos"), rng.standard_normal(n)) * np.exp(-tt / 0.08)
     s = sosfilt(butter(2, 34, "highpass", fs=SR, output="sos"), s)
-    add(hits, t, s, 0.55)
+    add(hits, t, s, 0.40)
 
 
 def whoosh(t):
@@ -217,7 +217,7 @@ while t < end - 0.01:
 
 # swell into the third drop
 n = int(2.5 * SR); tt = np.arange(n) / SR
-add(sfx, D3["start"] - 2.5, sosfilt(butter(2, [500, 7000], "bandpass", fs=SR, output="sos"), rng.standard_normal(n)) * (tt / tt[-1]) ** 2.5, 0.16)
+add(sfx, D3["start"] - 3.2, sosfilt(butter(2, [500, 7000], "bandpass", fs=SR, output="sos"), rng.standard_normal(n)) * np.sin(np.pi * tt / tt[-1]) ** 2, 0.10)
 
 # 8. Promise: hit + chord, quiet piano
 deep_hit(D3["hit"])
@@ -246,18 +246,24 @@ def reverb(x, secs=2.4, wet=0.28):
 
 
 hp = lambda x, f: sosfilt(butter(2, f, "highpass", fs=SR, output="sos"), x, axis=0)
-music = reverb(hp(piano, 75) + hp(pad, 110), 2.6, 0.30) + reverb(pulse, 1.2, 0.12) + reverb(sfx, 1.6, 0.25)
-music = sosfilt(butter(2, 30, "highpass", fs=SR, output="sos"), music, axis=0)
 
-# hard drops: total silence from each drop start until its hit (tails cut too)
+# Breaths, not cuts: before each drop the dry music eases out over 0.7 s
+# (equal-power curve) and the reverb is left to ring on into the gap, so the
+# silence arrives as a natural decay. A soft swell then breathes in through
+# the gap and lands on the hit.
 mask = np.ones(N)
-f = int(0.012 * SR)
 for d in drops:
     a, b = int(d["start"] * SR), int(d["hit"] * SR)
-    mask[a - f:a] = np.minimum(mask[a - f:a], np.linspace(1, 0, f))
+    f = int(0.7 * SR)
+    mask[a - f:a] = np.minimum(mask[a - f:a], np.cos(np.linspace(0, np.pi / 2, f)) ** 2)
     mask[a:b] = 0
-music *= mask[:, None]
-music += reverb(hits, 1.8, 0.2) * mask[:, None]   # hits land exactly as each silence ends
+    n = b - a + int(0.05 * SR); tt = np.arange(n) / SR
+    air = sosfilt(butter(2, [400, 3500], "bandpass", fs=SR, output="sos"), rng.standard_normal(n))
+    add(hits, d["start"], air * (tt / tt[-1]) ** 3 * np.exp(-np.maximum(tt - (b - a) / SR, 0) / 0.02), 0.05)
+m2 = mask[:, None]
+music = reverb((hp(piano, 75) + hp(pad, 110)) * m2, 2.6, 0.32) + reverb(pulse * m2, 1.4, 0.16) + reverb(sfx * m2, 1.8, 0.28)
+music = sosfilt(butter(2, 30, "highpass", fs=SR, output="sos"), music, axis=0)
+music += reverb(hits, 2.2, 0.25)
 
 # fade out
 fo = int(1.6 * SR); music[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
@@ -265,5 +271,5 @@ music /= np.max(np.abs(music)) / 10 ** (-1 / 20)
 sf.write(out, music.astype(np.float32), SR, subtype="PCM_24")
 print("score ->", out, f"{DUR}s")
 for d in drops:
-    seg = music[int((d["start"] + 0.02) * SR): int((d["hit"] - 0.005) * SR)]
-    print(f"drop {d['start']:.2f}-{d['hit']:.2f}s  peak in silence: {20*np.log10(np.max(np.abs(seg))+1e-12):.0f} dBFS")
+    seg = music[int((d["hit"] - 0.25) * SR): int((d["hit"] - 0.1) * SR)]
+    print(f"drop {d['start']:.2f}-{d['hit']:.2f}s  level just before the hit: {20*np.log10(np.max(np.abs(seg))+1e-12):.0f} dBFS")

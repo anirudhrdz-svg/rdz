@@ -157,20 +157,20 @@ body{font-family:"Inter Tight",system-ui,sans-serif;color:#f5f5f7;-webkit-font-s
 <script src="timeline.js"></script>
 <script>
 {
-  const T = window.TIMELINE, D = T.duration;
+  const T = window.TIMELINE, D = T.duration, C = T.cues;
   const $ = (id) => document.getElementById(id);
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const prog = (t, a, b) => clamp((t - a) / (b - a));
   const expo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
-  const inq = (x) => x * x * x;
+  const inq = (x) => x * x * (3 - 2 * x);  // smoothstep: outs melt away instead of snapping
   const lerp = (a, b, x) => a + (b - a) * x;
   const scene = Object.fromEntries(T.scenes.map((s) => [s.id, s]));
 
   // Blur-to-sharp fade-up in; soft blur-out at `out`.
   function fade(el, t, tin, out, o = {}) {
-    const dur = o.dur ?? 1.0, rise = o.rise ?? 46, blur = o.blur ?? 18, scale0 = o.scale ?? 1;
+    const dur = o.dur ?? 1.3, rise = o.rise ?? 46, blur = o.blur ?? 18, scale0 = o.scale ?? 1;
     const pi = expo(prog(t, tin, tin + dur));
-    const po = out == null ? 0 : inq(prog(t, out - (o.outDur ?? 0.45), out));
+    const po = out == null ? 0 : inq(prog(t, out - (o.outDur ?? 0.9), out));
     el.style.opacity = (pi * (1 - po)).toFixed(4);
     el.style.filter = `blur(${((1 - pi) * blur + po * 10).toFixed(2)}px)` + (o.extra || '');
     el.style.transform = `translateY(${((1 - pi) * rise - po * 18).toFixed(2)}px) scale(${lerp(scale0, 1, pi).toFixed(4)})`;
@@ -196,7 +196,7 @@ body{font-family:"Inter Tight",system-ui,sans-serif;color:#f5f5f7;-webkit-font-s
     t = clamp(t, 0, D);
     // ambient light: slow drift, brighter on key scenes
     const glow = 0.20 + 0.18 * Math.max(0, Math.sin(t * 0.35)) + (t > 5 && t < 8.6 ? 0.25 : 0) + (t > 41.6 ? 0.12 : 0) + (t > 46.4 ? 0.1 : 0);
-    const dark = T.drops.some((d) => t >= d.start - 0.1 && t < d.hit) ? 0 : 1;
+    const dark = T.drops.reduce((m, d) => Math.min(m, 1 - inq(prog(t, d.start - 0.5, d.start + 0.1)) * (1 - inq(prog(t, d.hit - 0.05, d.hit + 0.6)))), 1);
     $('ambA').style.transform = `translate(${380 + 160 * Math.sin(t * 0.13)}px, ${120 + 90 * Math.cos(t * 0.11)}px)`;
     $('ambA').style.opacity = (glow * dark).toFixed(3);
     $('ambB').style.transform = `translate(${700 + 220 * Math.cos(t * 0.09)}px, ${380 + 80 * Math.sin(t * 0.12)}px)`;
@@ -210,7 +210,7 @@ body{font-family:"Inter Tight",system-ui,sans-serif;color:#f5f5f7;-webkit-font-s
     // 2 home: slams in on the hit
     if (cam('home', t, 0.06)) {
       fade($('hm1'), t, 5.0, 8.45, { dur: 0.7, rise: 0, blur: 26, scale: 1.12 });
-      fade($('hm2'), t, 6.1, 8.45, { dur: 1.0 });
+      fade($('hm2'), t, 6.0, 8.45, { dur: 1.3 });
     }
     // 3 problem: worries drift, blurred, then collapse to a point
     if (cam('problem', t, 0.03)) {
@@ -232,13 +232,13 @@ body{font-family:"Inter Tight",system-ui,sans-serif;color:#f5f5f7;-webkit-font-s
     }
     // 4 turn
     if (cam('turn', t, 0.035)) {
-      const up = expo(prog(t, 17.3, 18.0));
+      const up = expo(prog(t, C.flour - 0.6, C.flour + 0.2));
       $('tnA').style.transform = `translateY(${-130 * up}px) scale(${1 - 0.28 * up})`;
       $('tnB').style.transform = `translateY(${-170 * up}px) scale(${1 - 0.3 * up})`;
       fade($('tn1'), t, 15.05, 20.05, { dur: 0.8, scale: 1.06, rise: 0, blur: 22 });
       fade($('tn2'), t, 15.7, 20.05, { dur: 1.0 });
       ['fw0', 'fw1', 'fw2'].forEach((id, i) => {
-        const at = [17.7, 18.55, 19.4][i];
+        const at = [C.flour, C.water, C.salt][i];
         const g = Math.exp(-Math.max(0, t - at) * 4) * (t >= at ? 1 : 0);
         fade($(id), t, at - 0.05, 20.05, { dur: 0.6, rise: 30, extra: ` drop-shadow(0 0 ${(40 * g).toFixed(1)}px rgba(240,205,180,${(0.9 * g).toFixed(2)}))` });
       });
@@ -246,10 +246,12 @@ body{font-family:"Inter Tight",system-ui,sans-serif;color:#f5f5f7;-webkit-font-s
     // 5 options: three glass cards, each lights up in turn
     if (cam('options', t, 0.03)) {
       fade($('op0'), t, 20.35, 27.95, { dur: 1.0 });
-      [21.0, 23.4, 25.8].forEach((at, i) => {
+      const lights = [C.dine, C.learn, C.take];
+      lights.forEach((at, i) => {
         const el = $('cd' + i);
         fade(el, t, 20.6 + i * 0.14, 27.95, { dur: 1.1, rise: 60 });
-        const lit = expo(prog(t, at - 0.15, at + 0.5)) * (1 - 0.55 * prog(t, at + 2.1, at + 2.6) * (i < 2 ? 1 : 0));
+        const nx = lights[i + 1];
+        const lit = expo(prog(t, at - 0.15, at + 0.6)) * (1 - 0.55 * (nx ? inq(prog(t, nx - 0.1, nx + 0.6)) : 0));
         el.querySelector('.glow').style.opacity = lit.toFixed(3);
         el.style.transform += ` translateY(${(-14 * lit).toFixed(1)}px)`;
         el.querySelector('svg').style.stroke = lit > 0.5 ? '#E2AE90' : 'rgba(255,255,255,.85)';
@@ -259,7 +261,7 @@ body{font-family:"Inter Tight",system-ui,sans-serif;color:#f5f5f7;-webkit-font-s
     // 6 journey: the line draws and ticks off each step
     if (cam('journey', t, 0.03)) {
       fade($('jn0'), t, 28.35, 34.8, { dur: 1.0 });
-      const ticks = [28.9, 30.3, 31.7, 33.1], xs = [0, 413.3, 826.7, 1240];
+      const ticks = [C.j0, C.j1, C.j2, C.j3], xs = [0, 413.3, 826.7, 1240];
       let w = 0;
       if (t >= ticks[0]) {
         for (let i = 0; i < 3; i++) if (t >= ticks[i]) w = lerp(xs[i], xs[i + 1], expo(prog(t, ticks[i] + 0.1, ticks[i + 1])) ** 1);
@@ -290,8 +292,8 @@ body{font-family:"Inter Tight",system-ui,sans-serif;color:#f5f5f7;-webkit-font-s
     }
     // 8 promise
     if (cam('promise', t, 0.05)) {
-      fade($('pr1'), t, 41.6, 46.25, { dur: 0.75, blur: 22 });
-      fade($('pr2'), t, 44.0, 46.25, { dur: 1.1, blur: 22 });
+      fade($('pr1'), t, 41.6, 46.25, { dur: 1.1, blur: 22 });
+      fade($('pr2'), t, C.unfold - 0.1, 46.25, { dur: 1.3, blur: 22 });
     }
     // 9 brand: emblem draws on, wordmark wipes in, light sweep, CTA
     if (cam('brand', t, 0.025)) {

@@ -1,9 +1,12 @@
 """Voice-over for the Three by Eva story film.
 
 Kokoro TTS (kokoro-onnx), a blend of a warm voice (af_heart) with a slightly
-breathy one (af_bella), at 0.86 speed with longer pauses between phrases.
-Each line is placed at its cue from timeline.js, then the whole track goes
-through: high-pass -> warmth -> presence -> de-ess -> gentle compression.
+breathy one (af_bella), at 0.88 speed. Each line is a whole thought spoken in
+one breath (one synthesis call), so the intonation carries through commas and
+full stops instead of restarting. Lines get soft fades and keep their natural
+decay, and the track gets a small room so nothing ends bone-dry. Each line is
+placed at its cue from timeline.js, then the whole track goes through:
+high-pass -> warmth -> presence -> de-ess -> gentle compression -> room.
 
   python3 voiceover.py <kokoro-model-dir> [out.wav]
 
@@ -23,23 +26,31 @@ out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "build" / "voic
 out.parent.mkdir(parents=True, exist_ok=True)
 
 SR_TTS, SR = 24000, 48000
-SPEED, PAUSE = 0.86, 0.32          # pause added between sentences inside a line
+SPEED = 0.88
 k = Kokoro(str(model_dir / "model.onnx"), str(model_dir / "voices.npz"))
 voice = 0.62 * k.get_voice_style("af_heart") + 0.38 * k.get_voice_style("af_bella")
 
 
 def say(text):
-    parts = [p for p in re.split(r"(?<=[.!?])\s+", text) if p]
-    out_ = []
-    for i, p in enumerate(parts):
-        s, sr = k.create(p, voice=voice, speed=SPEED, lang="en-us")
-        assert sr == SR_TTS
-        idx = np.where(np.abs(s) > 0.008)[0]
-        s = s[max(idx[0] - 200, 0): idx[-1] + 1800] if len(idx) else s
-        out_.append(s)
-        if i < len(parts) - 1:
-            out_.append(np.zeros(int(PAUSE * SR_TTS), dtype=np.float32))
-    return resample_poly(np.concatenate(out_), 2, 1).astype(np.float32)
+    s, sr = k.create(text, voice=voice, speed=SPEED, lang="en-us")  # one breath: no stitching
+    assert sr == SR_TTS
+    idx = np.where(np.abs(s) > 0.002)[0]
+    s = s[max(idx[0] - 480, 0): idx[-1] + int(0.35 * SR_TTS)] if len(idx) else s
+    s = resample_poly(s, 2, 1).astype(np.float32)
+    fi, fo = int(0.025 * SR), int(0.22 * SR)  # raised-cosine fades: no clicks, no chopped tails
+    s[:fi] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, fi))
+    s[-fo:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo))
+    return s
+
+
+def room(x, sec=0.9, wet=0.10):
+    """Small synthetic room: decaying filtered noise, convolved."""
+    from scipy.signal import fftconvolve
+    rng = np.random.default_rng(7); n = int(sec * SR)
+    ir = rng.standard_normal(n) * np.exp(-np.arange(n) / (SR * sec / 6.5))
+    ir = sosfilt(butter(2, [300, 6000], "bandpass", fs=SR, output="sos"), ir); ir /= np.sqrt(np.sum(ir ** 2))
+    y = fftconvolve(x, ir)[: len(x)]
+    return x + wet * y / (np.max(np.abs(y)) + 1e-9) * np.max(np.abs(x))
 
 
 # --- processing chain -------------------------------------------------------
@@ -81,7 +92,7 @@ def chain(x):
     env = envelope(x, 0.005, 0.12)
     thr = 10 ** (-20 / 20)
     g = np.where(env > thr, (thr / np.maximum(env, 1e-9)) ** (1 - 1 / 2.5), 1.0)
-    x = x * g
+    x = room(x * g)
     return (x / np.max(np.abs(x)) * 10 ** (-3 / 20)).astype(np.float32)
 
 

@@ -3,26 +3,27 @@
   python3 mix.py
 
 Reads build/score.wav and build/voiceover.wav (both from timeline.js timing),
-ducks the music about 11 dB under the voice (30 ms attack, 300 ms release),
+ducks the music about 9 dB under the voice with a slow, breathing gain
+(150 ms in, 900 ms out, smoothed so it never pumps between words),
 and writes two masters at -14 LUFS integrated with peaks kept under -1 dBFS:
 
   build/story-mix.wav         voice + music
   build/story-music-only.wav  music alone
 
 Then prints the loudness and true-ish peak of each, plus the level inside
-every drop so you can see the silences survived the mix.
+each breath (the quiet gap before a hit: reverb tail and swell only).
 """
 import json, re, pathlib
 import numpy as np
 import soundfile as sf
 import pyloudnorm as pyln
-from scipy.signal import resample_poly
+from scipy.signal import resample_poly, lfilter
 
 HERE = pathlib.Path(__file__).parent
 BUILD = HERE / "build"
 T = json.loads(re.sub(r"^[\s\S]*?window\.TIMELINE\s*=\s*", "", (HERE / "timeline.js").read_text()).strip().rstrip(";"))
 SR = 48000
-DUCK_DB = 11.0
+DUCK_DB = 9.0
 TARGET = -14.0
 CEIL_DB = -1.0
 
@@ -72,9 +73,12 @@ n = min(len(music), len(voice))
 music, voice = music[:n], voice[:n]
 
 # Sidechain: how much the voice is speaking, 0..1, smoothed with the attack/release asked for.
-env = envelope(voice, 0.030, 0.300)
-active = np.clip(env / (0.5 * env.max()) * 4, 0, 1)  # near full duck as soon as the voice is clearly present
-gain = 10 ** (-DUCK_DB * active / 20)
+env = envelope(voice, 0.150, 0.900)
+active = np.clip(env / (0.08 * env.max()), 0, 1) ** 0.7  # a slow, held duck over each whole line
+duck_db = DUCK_DB * active
+a = np.exp(-1 / (0.12 * SR))  # extra one-pole smoothing on the gain curve itself
+duck_db = lfilter([1 - a], [1, -a], duck_db)
+gain = 10 ** (-duck_db / 20)
 ducked = music * gain[:, None]
 
 meter = pyln.Meter(SR)
@@ -89,8 +93,8 @@ sf.write(BUILD / "story-music-only.wav", solo.astype(np.float32), SR, subtype="P
 
 for name, x in [("story-mix.wav", mix), ("story-music-only.wav", solo)]:
     print(f"{name:24s} {meter.integrated_loudness(x):6.2f} LUFS   peak {true_peak_db(x):6.2f} dBTP")
-print(f"duck: {DUCK_DB} dB under voice, 30 ms attack / 300 ms release")
+print(f"duck: {DUCK_DB} dB under voice, 150 ms in / 900 ms out, smoothed")
 for d in T["drops"]:
-    a, b = int(d["start"] * SR) + 240, int(d["hit"] * SR) - 24
+    a, b = int((d["start"] + 0.2) * SR), int(d["hit"] * SR) - 24
     lvl = 20 * np.log10(np.abs(mix[a:b]).max() + 1e-12)
-    print(f"drop {d['start']:5.2f}-{d['hit']:5.2f}s  peak {lvl:7.1f} dBFS")
+    print(f"breath {d['start']:5.2f}-{d['hit']:5.2f}s  peak {lvl:7.1f} dBFS (reverb tail + swell)")
