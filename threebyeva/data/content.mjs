@@ -7,7 +7,10 @@ export const site = {
   name: "Three by Eva",
   origin: "https://threebyeva.com",
   // Where WooCommerce (cart, checkout, my-account) and Amelia booking live.
-  commerceOrigin: "https://threebyeva.com",
+  // WordPress (WooCommerce checkout, accounts, Amelia bookings) lives on its own subdomain;
+  // the static front end is served from the main domain. With WP_URL set, the dashboard's
+  // "WooCommerce address" setting overrides this.
+  commerceOrigin: "https://shop.threebyeva.com",
   // "soon"  -> mirrors the live store today ("Launching soon across MENA"):
   //            purchase buttons become a pre-filled WhatsApp order.
   // "live"  -> buttons add straight to the WooCommerce cart.
@@ -274,6 +277,13 @@ export const masterclass = {
       ],
     },
   ],
+  // Past editions, shown as a gallery. alt describes the photograph.
+  past: [
+    { title: "The Art of Knafeh", image: "knafeh-hero", alt: "Kataifi, cheese and syrup, layered in cast iron" },
+    { title: "Pavlova & Jam", image: "eva-pavlova", alt: "Eva and a pavlova crowned with summer fruit" },
+    { title: "Homemade Ma’moul", image: "mamoul-class-hero", alt: "Nuts, dates, spices and the wooden moulds" },
+    { title: "Around the island", image: "trio-laughing-kitchen", alt: "Eva, Lilian and Emilie mid-class" },
+  ],
   kids: {
     intro: "The Kids Classes open the door to a playful and inspiring world of movement, creativity, and discovery. Guided by our experienced coaches, each session is designed to spark curiosity and build confidence in a fun, supportive environment.",
     book: "/the-masterclass-edition/#book-your-kids-class",
@@ -334,3 +344,11 @@ export const hiddenProducts = [6654, 6656];
 
 // Shareable boxes (real catalogue items) featured in "Gather around the table".
 export const gatheringProducts = [5913, 5855, 5853, 5851, 5847, 6648];
+
+// Opening-screen slides. Each has a wide photo, a phone photo and focal points.
+export const hero = [
+  { image: "villa-golden", mobile: "villa-golden", focus: "50% 58%", focusM: "12% 60%", alt: "The golden dining room of the Three by Eva villa, with the neon three sign on the wall", caption: "The villa", detail: "Jumeirah, Dubai" },
+  { image: "mamoul-ingredients", mobile: "macro-nuts", focus: "50% 62%", focusM: "50% 50%", alt: "A table laid with nuts, dates, spices and wooden ma’moul moulds", caption: "Ma’moul", detail: "the masterclass table" },
+  { image: "family-kitchen", mobile: "bread-still-life", focus: "50% 45%", focusM: "50% 55%", alt: "Eva with her daughters Emilie and Lilian at the stone kitchen island", caption: "The three", detail: "in the kitchen" },
+  { image: "knafeh-hero", mobile: "macro-kataifi", focus: "50% 50%", focusM: "50% 50%", alt: "Knafeh in a cast-iron pan beside a bowl of pistachios", caption: "Knafeh", detail: "from the masterclass" },
+];

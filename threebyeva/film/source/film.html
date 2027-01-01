@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three by Eva — Let the story unfold</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Instrument+Sans:wght@400;500&family=Homemade+Apple&display=block">
+<style>
+  :root {
+    --parchment: #F5F0E7; --cream: #E9E1D4; --olive: #68704D; --olive-deep: #343C2B;
+    --terracotta: #AD7055; --terracotta-light: #D9A487; --charcoal: #302F2A;
+    --serif: "Bodoni Moda", Didot, serif; --sans: "Instrument Sans", Arial, sans-serif; --hand: "Homemade Apple", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--olive-deep); }
+  .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+  .bg-olive { background: var(--olive-deep); color: var(--parchment); }
+  .bg-parch { background: var(--parchment); color: var(--charcoal); }
+  .photo { position: absolute; inset: 0; overflow: hidden; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; will-change: transform; }
+  .shade-strong::after { content: ""; position: absolute; inset: 0; background: linear-gradient(8deg, rgba(24,26,19,.92) 0%, rgba(24,26,19,.62) 30%, rgba(24,26,19,.18) 52%, rgba(24,26,19,0) 66%); }
+  .shade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(8deg, rgba(24,26,19,.78) 0%, rgba(24,26,19,.32) 34%, rgba(24,26,19,0) 60%); }
+  .serif { font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 96; letter-spacing: -.03em; line-height: .98; }
+  .serif em { font-style: italic; }
+  .sans { font-family: var(--sans); font-weight: 500; letter-spacing: .28em; text-transform: uppercase; font-size: 22px; }
+  .hand { font-family: var(--hand); font-weight: 400; }
+  .line { display: block; overflow: hidden; padding: .06em 0 .14em; }
+  .line > span { display: inline-block; will-change: transform, opacity; }
+  .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .bl { position: absolute; left: 140px; bottom: 120px; color: var(--parchment); }
+  .t-xl { font-size: 190px; } .t-l { font-size: 150px; } .t-m { font-size: 104px; } .t-s { font-size: 72px; }
+  .terra { color: var(--terracotta); } .terra-l { color: var(--terracotta-light); }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay; z-index: 50;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49; background: radial-gradient(120% 90% at 50% 50%, transparent 62%, rgba(20,22,16,.28)); }
+  /* Flour, water, salt */
+  .fws { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 70px; }
+  .fws .w { font-size: 200px; }
+  .dot { display: inline-block; width: .16em; height: .16em; border-radius: 50%; background: var(--terracotta); margin-left: .04em; vertical-align: .02em; }
+  /* Framed photographs */
+  .frame { position: absolute; top: 50%; left: 50%; width: 560px; height: 840px; transform: translate(-50%, -50%); overflow: hidden; box-shadow: 0 50px 90px -40px rgba(20,22,16,.55); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+  .label { position: absolute; left: 140px; bottom: 110px; font-size: 60px; transform: rotate(-3deg); transform-origin: left bottom; }
+  .label.on-photo { color: var(--parchment); text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+  .aside { display: inline-block; font-family: var(--hand); font-size: 54px; color: var(--terracotta-light); transform-origin: left center; opacity: 0; white-space: nowrap; }
+  .aside-below { display: block; margin: 26px 0 0 6px; }
+  .count { position: absolute; right: 140px; bottom: 120px; font-family: var(--sans); font-size: 20px; letter-spacing: .3em; }
+  /* Grandmother */
+  .split-text { position: absolute; left: 150px; top: 50%; transform: translateY(-50%); width: 1000px; }
+  .split-frame { position: absolute; right: 220px; top: 50%; width: 560px; height: 840px; transform: translateY(-50%); overflow: hidden; }
+  .split-frame img { width: 100%; height: 100%; object-fit: cover; }
+  /* End card */
+  .logo { width: 620px; aspect-ratio: 340 / 145; background: var(--charcoal); -webkit-mask: url(img/logo-three.png) center / contain no-repeat; mask: url(img/logo-three.png) center / contain no-repeat; }
+  .women { width: 300px; aspect-ratio: 248 / 96; background: var(--olive); opacity: .5; -webkit-mask: url(img/logo-three-women.png) center / contain no-repeat; mask: url(img/logo-three-women.png) center / contain no-repeat; }
+  .end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+  .url { font-family: var(--sans); font-size: 22px; letter-spacing: .32em; text-transform: uppercase; color: var(--olive); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene bg-olive" id="s1"><div class="center"><div class="serif t-l"><span class="line"><span>Every story</span></span></div></div></section>
+
+  <section class="scene bg-olive" id="s2"><div class="center"><div>
+    <div class="sans" style="color:var(--cream);margin-bottom:34px"><span class="line"><span>begins with</span></span></div>
+    <div class="serif t-l"><span class="line"><span><em class="terra-l">three</em> things.</span></span></div>
+  </div></div></section>
+
+  <section class="scene bg-parch" id="s3"><div class="fws serif">
+    <span class="w line"><span>Flour<i class="dot"></i></span></span>
+    <span class="w line"><span>Water<i class="dot"></i></span></span>
+    <span class="w line"><span>Salt<i class="dot"></i></span></span>
+  </div></section>
+
+  <section class="scene" id="s4"><div class="photo shade"><img src="img/sourdough-loaves-table.webp" alt=""></div>
+    <div class="bl serif t-l"><span class="line"><span>And <em>time.</em></span></span></div></section>
+
+  <section class="scene" id="s5"><div class="photo shade-strong"><img src="img/family-kitchen.webp" alt="" style="object-position:50% 40%"></div>
+    <div class="bl"><div class="serif t-l"><span class="line"><span>Three women.</span></span></div>
+      <div class="hand terra-l" style="font-size:44px;margin-top:22px"><span class="line"><span class="nm">Eva</span> <span class="nm">· Lilian</span> <span class="nm">· Emilie</span></span></div></div></section>
+
+  <section class="scene" id="s6"><div class="photo shade"><img src="img/villa-golden.webp" alt="" style="object-position:50% 55%"></div>
+    <div class="bl serif t-l"><span class="line"><span>One <em>table.</em></span></span></div></section>
+
+  <section class="scene" id="s7">
+    <div class="cut" data-kind="full"><div class="photo"><img src="img/mamoul-ingredients.webp" alt=""></div><div class="label hand on-photo">Ma’moul</div></div>
+    <div class="cut bg-parch" data-kind="frame"><div class="frame"><img src="img/kaak-tray.webp" alt=""></div><div class="label hand terra">Ka’ak</div></div>
+    <div class="cut" data-kind="full"><div class="photo"><img src="img/knafeh-hero.webp" alt=""></div><div class="label hand on-photo">Knafeh</div></div>
+    <div class="cut bg-olive" data-kind="frame"><div class="frame"><img src="img/dish-feta-brulee.webp" alt=""></div><div class="label hand terra-l">Feta brûlée</div></div>
+    <div class="cut" data-kind="full" data-dur="2"><div class="photo"><img src="img/maqloubeh-hands.webp" alt="" style="object-position:50% 40%"></div><div class="label hand on-photo">Maqloubeh</div></div>
+    <div class="cut" data-kind="full"><div class="photo"><img src="img/vine-leaves-flip.webp" alt="" style="object-position:50% 40%"></div><div class="label hand on-photo">Vine leaves</div></div>
+  </section>
+
+  <section class="scene bg-parch" id="s8">
+    <div class="split-text"><div class="serif" style="font-size:92px"><span class="line"><span>Recipes passed down</span></span><span class="line"><span><em class="terra">from our grandmother’s</em></span></span><span class="line"><span><em class="terra">kitchen.</em></span></span></div></div>
+    <div class="split-frame"><img src="img/eva-mamoul.webp" alt=""></div>
+  </section>
+
+  <section class="scene" id="s9"><div class="photo shade-strong"><img src="img/pavlova-kitchen.webp" alt="" style="object-position:50% 45%"></div>
+    <div class="bl"><div class="sans" style="color:var(--cream);margin-bottom:26px"><span class="line"><span>The Masterclass Edition</span></span></div>
+      <div class="serif t-l"><span class="line"><span>Taught at <em>our table.</em></span></span></div>
+      <span class="aside aside-below" data-at="42.1">a little mess included</span></div></section>
+
+  <section class="scene" id="s10"><div class="photo shade-strong"><img src="img/trio-laughing-kitchen.webp" alt="" style="object-position:50% 45%"></div>
+    <div class="bl"><div class="serif t-l"><span class="line"><span>Made to be <em>shared.</em></span></span></div>
+      <span class="aside aside-below" data-at="48.3">(mostly)</span></div></section>
+
+  <section class="scene bg-olive" id="s11"><div class="center"><div class="serif t-l">
+    <span class="line"><span>There’s always room</span></span><span class="line"><span>at our <em class="terra-l">table.</em></span></span>
+    <span class="aside" data-at="54.2" style="display:block;margin:30px auto 0;transform-origin:center">…maybe not for leftovers.</span></div></div></section>
+
+  <section class="scene bg-parch" id="s12"><div class="end">
+    <div class="logo"></div>
+    <div class="serif t-s"><span class="line"><span><em>Let the story unfold.</em></span></span></div>
+    <div class="url"><span class="line"><span>threebyeva.com</span></span></div>
+    <div class="women" style="margin-top:30px"></div>
+  </div></section>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+
+<script>
+// ---- Deterministic timeline: render(t) draws the frame at t seconds. ----
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, x) => a + (b - a) * x;
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const expo = (x) => { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+
+// Scenes: [id, start, end, fadeIn, fadeOut]
+const SCENES = [
+  ["s1", 0.0, 3.1, 0.0, 0.5], ["s2", 3.0, 6.5, 0.4, 0.5], ["s3", 6.4, 11.5, 0.5, 0.6],
+  ["s4", 11.3, 15.3, 0.7, 0.6], ["s5", 15.1, 21.1, 0.6, 0.6], ["s6", 20.9, 26.0, 0.7, 0.0],
+  ["s7", 26.0, 33.0, 0.0, 0.0], ["s8", 33.0, 39.2, 0.0, 0.6], ["s9", 39.0, 45.2, 0.7, 0.6],
+  ["s10", 45.0, 51.2, 0.7, 0.7], ["s11", 51.0, 56.2, 0.8, 0.7], ["s12", 56.0, 60.0, 0.8, 0.0],
+];
+const EL = Object.fromEntries(SCENES.map(([id]) => [id, document.getElementById(id)]));
+
+// Line reveal: each .line > span rises from below with a soft fade.
+function lines(scene, t, at, { stagger = 0.16, dur = 1.1, out = null, outDur = 0.5 } = {}) {
+  $$(".line > span", scene).forEach((s, i) => {
+    const p = expo(prog(t, at + i * stagger, at + i * stagger + dur));
+    const o = out == null ? 1 : 1 - easeInOut(prog(t, out, out + outDur));
+    s.style.transform = `translate3d(0, ${(1 - p) * 110}%, 0)`;
+    s.style.opacity = String(Math.min(p * 1.4, 1) * o);
+  });
+}
+const kenBurns = (img, t, a, b, s0, s1, x0 = 0, x1 = 0, y0 = 0, y1 = 0) => {
+  const p = easeInOut(prog(t, a, b) * 0.85 + 0.075);
+  img.style.transform = `translate3d(${lerp(x0, x1, p)}%, ${lerp(y0, y1, p)}%, 0) scale(${lerp(s0, s1, p)})`;
+};
+
+let render = function (t) {
+  for (const [id, a, b, fi, fo] of SCENES) {
+    const el = EL[id];
+    let o = 0;
+    if (t >= a && t <= b) o = Math.min(fi ? prog(t, a, a + fi) : 1, fo ? 1 - prog(t, b - fo, b) : 1);
+    el.style.opacity = String(easeInOut(o));
+    el.style.zIndex = String(SCENES.findIndex((s) => s[0] === id) + 1);
+    el.style.visibility = o > 0 ? "visible" : "hidden";
+  }
+
+  // 1. Every story
+  lines(EL.s1, t, 0.35, { dur: 1.3 });
+  // 2. begins with three things
+  lines(EL.s2, t, 3.35, { stagger: 0.45, dur: 1.2 });
+  // 3. Flour. Water. Salt.
+  const words = $$(".line > span", EL.s3);
+  [6.8, 8.1, 9.4].forEach((at, i) => {
+    const p = expo(prog(t, at, at + 1.0));
+    const dim = i < 2 ? 1 - 0.62 * easeInOut(prog(t, [8.1, 9.4][i], [8.1, 9.4][i] + 0.6)) : 1;
+    const back = easeInOut(prog(t, 10.4, 11.0));
+    words[i].style.transform = `translate3d(0, ${(1 - p) * 110}%, 0)`;
+    words[i].style.opacity = String(Math.min(p * 1.4, 1) * lerp(dim, 1, back));
+  });
+  // 4. And time.
+  kenBurns($("img", EL.s4), t, 11.3, 15.3, 1.16, 1.02, 0, -1.5, 1, 0);
+  lines(EL.s4, t, 12.0, { dur: 1.3 });
+  // 5. Three women.
+  kenBurns($("img", EL.s5), t, 15.1, 21.1, 1.02, 1.1, 0, 0, 0, -1);
+  lines(EL.s5, t, 15.8, { dur: 1.3 });
+  $$(".nm", EL.s5).forEach((n, i) => { n.style.opacity = String(easeOut(prog(t, 17.0 + i * 0.55, 17.6 + i * 0.55))); });
+  // 6. One table.
+  kenBurns($("img", EL.s6), t, 20.9, 26.0, 1.14, 1.0, 1.5, 0, 0, 0);
+  lines(EL.s6, t, 21.7, { dur: 1.3 });
+  // 7. Montage: seven one-second cuts
+  let cursor = 26;
+  $$(".cut", EL.s7).forEach((c) => {
+    const len = Number(c.dataset.dur || 1), a = cursor; cursor += len;
+    const on = t >= a && t < a + len;
+    c.style.position = "absolute"; c.style.inset = "0";
+    c.style.visibility = on ? "visible" : "hidden";
+    const img = $("img", c), lab = $(".label", c);
+    const p = prog(t, a, a + len);
+    img.style.transform = `scale(${lerp(c.dataset.kind === "full" ? 1.09 : 1.06, 1.0, easeOut(p))})`;
+    lab.style.opacity = String(easeOut(prog(t, a + 0.12, a + 0.45)));
+    lab.style.transform = `rotate(-3deg) translate3d(0, ${(1 - easeOut(prog(t, a + 0.12, a + 0.5))) * 24}px, 0)`;
+  });
+  // 8. Grandmother's kitchen
+  lines(EL.s8, t, 33.45, { stagger: 0.22, dur: 1.2 });
+  const f8 = $(".split-frame", EL.s8), p8 = expo(prog(t, 33.2, 34.6));
+  f8.style.clipPath = `inset(${(1 - p8) * 100}% 0 0 0)`;
+  $("img", f8).style.transform = `scale(${lerp(1.15, 1.0, easeInOut(prog(t, 33.2, 39.2)))})`;
+  // 9. Taught at our table
+  kenBurns($("img", EL.s9), t, 39.0, 45.2, 1.02, 1.1, 0, -1, 0, 0);
+  lines(EL.s9, t, 39.7, { stagger: 0.3, dur: 1.2 });
+  // 10. Made to be shared
+  kenBurns($("img", EL.s10), t, 45.0, 51.2, 1.12, 1.0, -1, 0, 0, 0);
+  lines(EL.s10, t, 45.7, { dur: 1.3 });
+  // 11. There's always room at our table
+  lines(EL.s11, t, 51.6, { stagger: 0.5, dur: 1.4 });
+  // 12. End card
+  const logo = $(".logo", EL.s12), pl = easeInOut(prog(t, 56.4, 58.0));
+  logo.style.clipPath = `inset(0 ${(1 - pl) * 100}% 0 0)`;
+  lines(EL.s12, t, 57.9, { stagger: 0.5, dur: 1.1 });
+  $(".women", EL.s12).style.opacity = String(0.5 * easeOut(prog(t, 58.6, 59.4)));
+};
+
+// Handwritten asides pop in on cue, slightly crooked, like a note in the margin.
+const ASIDES = $$(".aside[data-at]");
+const baseRender = render;
+render = function (t) {
+  baseRender(t);
+  ASIDES.forEach((a) => {
+    const at = Number(a.dataset.at), p = prog(t, at, at + 0.55);
+    const settle = easeOut(p), pop = Math.sin(Math.min(p, 1) * Math.PI) * 0.06;
+    a.style.opacity = String(settle);
+    a.style.transform = `rotate(${-4 - (1 - settle) * 4}deg) scale(${0.92 + settle * 0.08 + pop})`;
+  });
+};
+window.render = render;
+window.ready = document.fonts.ready.then(() => Promise.all(Array.from(document.images).map((i) => (i.complete ? 1 : new Promise((r) => (i.onload = i.onerror = r)))))).then(() => true);
+render(0);
+</script>
+</body>
+</html>

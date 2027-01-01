@@ -3,12 +3,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import * as C from "./data/content.mjs";
+import { loadContent, loadCatalog } from "./tools/wp-source.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "site");
 const IMG = JSON.parse(fs.readFileSync(path.join(ROOT, "data/images.json"), "utf8"));
-const RAW = JSON.parse(fs.readFileSync(path.join(ROOT, "data/catalog.json"), "utf8"));
+// Content: the WordPress dashboard when WP_URL is set, otherwise the bundled files.
+const C = await loadContent();
+const { catalog: RAW, source: CATALOG_SOURCE } = await loadCatalog(ROOT);
+const REMOTE_META = Object.assign({}, ...RAW.map((p) => p.imageMeta || {}));
 const { site, contact, locations } = C;
 const ASSET_V = Date.now().toString(36);
 
@@ -17,7 +20,7 @@ const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").r
 const fmt = (n) => new Intl.NumberFormat("en-AE", { maximumFractionDigits: 2 }).format(n);
 const aed = (n) => `${fmt(n)}<small>AED</small>`;
 const abs = (p) => site.origin + p;
-const commerce = (p) => site.commerceOrigin + p;
+const commerce = (p) => (/^https?:\/\//.test(p || "") ? p : site.commerceOrigin + (p || "/"));
 const wa = (num, text) => `https://wa.me/${num}${text ? "?text=" + encodeURIComponent(text) : ""}`;
 const tel = (p) => "tel:" + p.replace(/[^+\d]/g, "");
 const SMALL = new Set(["x", "and", "&", "of", "with"]);
@@ -28,16 +31,25 @@ const ARROW = `<svg class="arrow" viewBox="0 0 24 12" aria-hidden="true"><path d
 const lines = (arr, d = 0) => arr.map((l, i) => `<span class="line"><span style="--i:${i}">${l}</span></span>`).join("");
 const revealLines = (arr, tag = "h2", cls = "h2", d = 0) => `<${tag} class="${cls}" data-reveal="lines" style="--d:${d}s">${lines(arr)}</${tag}>`;
 
-/** Responsive <img> from an editorial key. */
-function img(key, { alt = "", sizes = "100vw", eager = false, cls = "", focus = "" } = {}) {
+/** A photo is either a local editorial key or a WordPress media object ({ remote, src, srcset, width, height, alt }). */
+function imgRef(key) {
+  if (key && typeof key === "object") {
+    return { src: key.src, largest: key.src, srcset: key.srcset || `${key.src} ${key.width || 1600}w`, w: key.width || 1600, h: key.height || 1000, alt: key.alt || "" };
+  }
   const m = IMG.editorial[key];
   if (!m) throw new Error("Unknown image " + key);
   const max = m.sizes[m.sizes.length - 1];
-  const srcset = m.sizes.map((w) => `/assets/img/${key}-${w}.webp ${w}w`).join(", ");
   const mid = m.sizes.find((w) => w >= 1280) || max;
-  return `<img src="/assets/img/${key}-${mid}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ""}${focus ? ` style="object-position:${focus}"` : ""} ${eager ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'}>`;
+  return { src: `/assets/img/${key}-${mid}.webp`, largest: `/assets/img/${key}-${max}.webp`, srcset: m.sizes.map((w) => `/assets/img/${key}-${w}.webp ${w}w`).join(", "), w: m.w, h: m.h, alt: "" };
 }
-const srcsetOf = (key) => IMG.editorial[key].sizes.map((w) => `/assets/img/${key}-${w}.webp ${w}w`).join(", ");
+const absImg = (key) => { const r = imgRef(key); return /^https?:/.test(r.src) ? r.src : abs(r.src); };
+
+/** Responsive <img> from an editorial key or a WordPress media object. */
+function img(key, { alt = "", sizes = "100vw", eager = false, cls = "", focus = "" } = {}) {
+  const r = imgRef(key);
+  return `<img src="${r.src}" srcset="${r.srcset}" sizes="${sizes}" width="${r.w}" height="${r.h}" alt="${esc(alt || r.alt)}"${cls ? ` class="${cls}"` : ""}${focus ? ` style="object-position:${focus}"` : ""} ${eager ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'}>`;
+}
+const srcsetOf = (key) => imgRef(key).srcset;
 const media = (key, opts = {}, { ratio = "", reveal = true, parallax = 0, cap = "", zoom = false } = {}) =>
   `<figure class="media ${ratio ? "media--" + ratio : ""}${zoom ? " zoom" : ""}" style="margin:0"${reveal ? ' data-reveal="media"' : ""}${parallax ? ` data-parallax="${parallax}"` : ""}>${img(key, opts)}</figure>${cap ? `<p class="caption">${cap}</p>` : ""}`;
 
@@ -45,7 +57,11 @@ const media = (key, opts = {}, { ratio = "", reveal = true, parallax = 0, cap = 
 const pimg = (url) => IMG.product[url.split("/uploads/")[1]];
 function productImg(url, { alt = "", sizes = "(max-width: 900px) 50vw, 25vw", eager = false } = {}) {
   const m = pimg(url);
-  if (!m) return "";
+  if (!m) {
+    // A product added in WooCommerce after the last image run: use WordPress's own sizes.
+    const meta = REMOTE_META[url] || {};
+    return `<img src="${url}"${meta.srcset ? ` srcset="${meta.srcset}" sizes="${sizes}"` : ""} width="800" height="1000" alt="${esc(alt)}" ${eager ? 'decoding="async"' : 'loading="lazy" decoding="async"'}>`;
+  }
   const srcset = m.sizes.map((w) => `/assets/img/${m.key}-${w}.webp ${w}w`).join(", ");
   return `<img src="/assets/img/${m.key}-${m.sizes[0]}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}" ${eager ? 'decoding="async"' : 'loading="lazy" decoding="async"'}>`;
 }
@@ -80,8 +96,8 @@ function catalogJson(list) {
       price: p.min, priceHtml: priceHtml(p), purchasable: p.purchasable && p.in_stock && !p.bundle,
       variations: p.variations.map((v) => ({ id: v.id, label: v.label, value: v.value, price: v.price, inStock: v.in_stock })),
       variesInPrice: p.varies, attrKey: p.attribute?.key || "", attrLabel: titleCase(p.attribute?.name || ""),
-      img: m ? `/assets/img/${m.key}-${m.sizes[m.sizes.length - 1]}.webp` : "",
-      srcset: m ? m.sizes.map((w) => `/assets/img/${m.key}-${w}.webp ${w}w`).join(", ") : "",
+      img: m ? `/assets/img/${m.key}-${m.sizes[m.sizes.length - 1]}.webp` : (p.images[0] || ""),
+      srcset: m ? m.sizes.map((w) => `/assets/img/${m.key}-${w}.webp ${w}w`).join(", ") : (REMOTE_META[p.images[0]]?.srcset || ""),
       alt: p.name, cta: ctaLabel(p),
     };
   }
@@ -197,7 +213,7 @@ function layout({ title, description = site.description, path: p, body, hero = f
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Instrument+Sans:wght@400;500;600&family=Homemade+Apple&display=swap">
 ${preload}
 <link rel="stylesheet" href="/assets/css/main.css?v=${ASSET_V}">
-<script>document.documentElement.classList.add('js');window.TBE=${JSON.stringify({ storeStatus: site.storeStatus, commerceOrigin: site.commerceOrigin, whatsapp: contact.general.whatsapp })};</script>
+<script>document.documentElement.classList.add('js');window.TBE=${JSON.stringify({ storeStatus: site.storeStatus, commerceOrigin: site.commerceOrigin, whatsapp: contact.general.whatsapp, liveStore: process.env.LIVE_STORE === "off" ? "" : site.commerceOrigin })};</script>
 ${jsonld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [ORG, ...jsonld] }).replace(/</g, "\\u003c")}</script>` : `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...ORG })}</script>`}
 ${analytics}
 <script defer src="/assets/js/main.js?v=${ASSET_V}"></script>
@@ -324,20 +340,15 @@ function enquiryForm({ kind, email, whatsapp, fields }) {
 
 // Hero art direction: each slide carries a desktop crop, a dedicated mobile
 // portrait image, and a focal point so the subject survives every viewport.
-const HERO = [
-  { key: "villa-golden", mobile: "villa-golden", focus: "50% 58%", focusM: "12% 60%", alt: "The golden dining room of the Three by Eva villa, with the neon three sign on the wall", caption: "<i>The villa</i> Jumeirah, Dubai" },
-  { key: "mamoul-ingredients", mobile: "macro-nuts", focus: "50% 62%", focusM: "50% 50%", alt: "A table laid with nuts, dates, spices and wooden ma’moul moulds", caption: "<i>Ma’moul</i> the masterclass table" },
-  { key: "family-kitchen", mobile: "bread-still-life", focus: "50% 45%", focusM: "50% 55%", alt: "Eva with her daughters Emilie and Lilian at the stone kitchen island", caption: "<i>The three</i> in the kitchen" },
-  { key: "knafeh-hero", mobile: "macro-kataifi", focus: "50% 50%", focusM: "50% 50%", alt: "Knafeh in a cast-iron pan beside a bowl of pistachios", caption: "<i>Knafeh</i> from the masterclass" },
-];
+const HERO = C.hero.map((h) => ({ ...h, caption: `<i>${esc(h.caption || "")}</i> ${esc(h.detail || "")}` }));
 const heroSlides = HERO.map((s, i) => `
     <div class="hero__slide${i === 0 ? " is-active" : ""}" style="--focus:${s.focus};--focus-m:${s.focusM}" data-caption="${esc(s.caption)}">
       <picture>
         <source media="(max-width: 700px) and (orientation: portrait)" srcset="${srcsetOf(s.mobile)}" sizes="100vw">
-        <img src="/assets/img/${s.key}-1920.webp" srcset="${srcsetOf(s.key)}" sizes="100vw" width="${IMG.editorial[s.key].w}" height="${IMG.editorial[s.key].h}" alt="${esc(s.alt)}" ${i === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'}>
+        <img src="${imgRef(s.image).largest}" srcset="${srcsetOf(s.image)}" sizes="100vw" width="${imgRef(s.image).w}" height="${imgRef(s.image).h}" alt="${esc(s.alt)}" ${i === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'}>
       </picture>
     </div>`).join("");
-const heroPreload = `<link rel="preload" as="image" type="image/webp" media="(min-width: 701px), (orientation: landscape)" imagesrcset="${srcsetOf(HERO[0].key)}" imagesizes="100vw" fetchpriority="high">
+const heroPreload = `<link rel="preload" as="image" type="image/webp" media="(min-width: 701px), (orientation: landscape)" imagesrcset="${srcsetOf(HERO[0].image)}" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" media="(max-width: 700px) and (orientation: portrait)" imagesrcset="${srcsetOf(HERO[0].mobile)}" imagesizes="100vw" fetchpriority="high">`;
 
 const gather = C.gatheringProducts.map((id) => byId[id]).filter(Boolean);
@@ -581,7 +592,7 @@ function entry(j, i) {
 }
 
 const restaurantLd = (l) => ({
-  "@type": "Restaurant", "@id": abs(`/restaurant/#${l.id}`), name: l.name, image: abs(`/assets/img/${l.image}-1280.webp`),
+  "@type": "Restaurant", "@id": abs(`/restaurant/#${l.id}`), name: l.name, image: absImg(l.image),
   url: abs(l.id === "jumeirah" ? "/restaurant/" : "/time-out-market/"), telephone: l.phone || contact.general.phones[0],
   servesCuisine: ["Jordanian", "Middle Eastern", "Levantine"], priceRange: "AED", menu: abs("/menu/"), acceptsReservations: true,
   address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.locality, addressCountry: "AE" },
@@ -634,7 +645,7 @@ ${C.founders.map((f, i) => `
     <div style="grid-column:9/span 4" class="stack" data-reveal="text"><h2 class="h2">Take your seat.</h2><p class="muted">Visit the villa in Jumeirah, find us at Time Out Market, or learn a family recipe at our table.</p><div class="actions"><a class="btn" href="/restaurant/#visit">Visit us ${ARROW}</a><a class="link" href="/the-masterclass-edition/">Masterclass</a></div></div>
   </div>
 </section>`,
-  jsonld: C.founders.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.role, worksFor: { "@id": abs("/#org") }, image: abs(`/assets/img/${f.image}-640.webp`) })),
+  jsonld: C.founders.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.role, worksFor: { "@id": abs("/#org") }, image: absImg(f.image) })),
 });
 
 /* ===================================================================== */
@@ -804,8 +815,8 @@ ${C.masterclass.classes.map((c, i) => `
   <div class="wrap">
     ${chapter("—", "From past editions")}
     <div class="editions">
-      ${[["knafeh-hero", "The Art of Knafeh", "Kataifi, cheese and syrup, layered in cast iron"], ["eva-pavlova", "Pavlova &amp; Jam", "Eva and a pavlova crowned with summer fruit"], ["mamoul-class-hero", "Homemade Ma’moul", "Nuts, dates, spices and the wooden moulds"], ["trio-laughing-kitchen", "Around the island", "Eva, Lilian and Emilie mid-class"]]
-        .map(([k, t, alt], i) => `<figure class="edition" data-reveal="text" style="--d:${i * .08}s"><div class="media zoom">${img(k, { alt, sizes: "(max-width: 900px) 80vw, 25vw" })}</div><figcaption><b>${t}</b></figcaption></figure>`).join("")}
+      ${C.masterclass.past.filter((e) => e.image)
+        .map((e, i) => `<figure class="edition" data-reveal="text" style="--d:${i * .08}s"><div class="media zoom">${img(e.image, { alt: e.alt, sizes: "(max-width: 900px) 80vw, 25vw" })}</div><figcaption><b>${esc(e.title)}</b></figcaption></figure>`).join("")}
     </div>
   </div>
 </section>
@@ -819,7 +830,7 @@ ${C.masterclass.classes.map((c, i) => `
     <ol class="kids" id="book-your-kids-class">${C.masterclass.kids.classes.map((k, i) => `<li data-reveal="text" style="--d:${i * .1}s"><a href="${commerce(C.masterclass.kids.book)}" data-track="kids_class_book" data-label="${esc(k.title)}"><span class="kids__ages">${k.ages}</span><h3>${k.title}</h3><p>${k.text}</p><span class="link">Book a seat ${ARROW}</span></a></li>`).join("")}</ol>
   </div>
 </section>`,
-  jsonld: C.masterclass.classes.map((c) => ({ "@type": "Course", name: `${c.title}: ${c.subtitle}`, description: c.lede, provider: { "@id": abs("/#org") }, url: abs(`/the-masterclass-edition/#${c.id}`), image: abs(`/assets/img/${c.image}-1280.webp`) })),
+  jsonld: C.masterclass.classes.map((c) => ({ "@type": "Course", name: `${c.title}: ${c.subtitle}`, description: c.lede, provider: { "@id": abs("/#org") }, url: abs(`/the-masterclass-edition/#${c.id}`), image: absImg(c.image) })),
 });
 
 /* ===================================================================== */
@@ -968,6 +979,62 @@ write("/_redirects", [
   "/the-masterclass-edition/the-art-of-knafeh/      /the-masterclass-edition/  302",
   "/the-masterclass-edition/the-art-of-pavlova-amp-jam/ /the-masterclass-edition/  302",
 ].join("\n") + "\n");
+// Hostinger runs LiteSpeed, which reads Apache .htaccess rules.
+const shopHost = site.commerceOrigin.replace(/\/+$/, "");
+const frontHost = new URL(site.origin).host.replace(/^www\./, "").replace(/\./g, "\\.");
+write("/.htaccess", `# Generated by build.mjs: do not edit by hand.
+# Static front end on Hostinger (LiteSpeed / Apache).
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# One address: HTTPS, no www.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\\. [NC]
+RewriteCond %{HTTP_HOST} ^(?:www\\.)?(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,NE,R=301]
+
+# WordPress lives on ${shopHost}: checkout, accounts, bookings, the dashboard and legal pages.
+RewriteRule ^(cart|checkout|my-account|customer-dashboard|wc-api)(/.*)?$ ${shopHost}/$1$2 [L,NE,R=302]
+RewriteRule ^(wp-admin|wp-login\\.php|wp-json)(.*)$ ${shopHost}/$1$2 [L,NE,R=302]
+RewriteRule ^(cookie-policy|legal-notices)/?$ ${shopHost}/$1/ [L,R=301]
+RewriteRule ^the-masterclass-edition/(maqloubeh|sourdough-101|vine-leaves|masterclass-booked)/?$ ${shopHost}/the-masterclass-edition/$1/ [L,R=302]
+
+# Retired pages.
+RewriteRule ^blog/?$ /press/ [L,R=301]
+RewriteRule ^coming-soon/?$ / [L,R=301]
+RewriteRule ^the-masterclass-edition/(homemade-mamoul|the-art-of-knafeh|the-art-of-pavlova-amp-jam)/?$ /the-masterclass-edition/ [L,R=302]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000"
+# HTML always revalidates so edits show at once; CSS/JS carry a ?v= version so they can be cached for a year.
+<FilesMatch "\\.html$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+<FilesMatch "\\.(css|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\\.(webp|png|jpe?g|svg|ico|woff2)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml text/plain
+</IfModule>
+<IfModule mod_mime.c>
+AddType image/webp .webp
+AddType application/manifest+json .webmanifest
+</IfModule>
+`);
 write("/site.webmanifest", JSON.stringify({ name: site.name, short_name: "Three", start_url: "/", display: "standalone", background_color: "#F5F0E7", theme_color: "#343C2B", icons: [{ src: "/assets/img/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/assets/img/icon-512.png", sizes: "512x512", type: "image/png" }] }, null, 1));
 
 /* ---------- assets ------------------------------------------------------- */
@@ -976,4 +1043,4 @@ fs.mkdirSync(path.join(OUT, "assets/js"), { recursive: true });
 fs.copyFileSync(path.join(ROOT, "src/css/main.css"), path.join(OUT, "assets/css/main.css"));
 fs.copyFileSync(path.join(ROOT, "src/js/main.js"), path.join(OUT, "assets/js/main.js"));
 
-console.log(`Built ${pages.length} pages (${products.length} products) into ${path.relative(process.cwd(), OUT) || "."}`);
+console.log(`Built ${pages.length} pages (${products.length} products) into ${path.relative(process.cwd(), OUT) || "."}\n  content: ${C.source}\n  products: ${CATALOG_SOURCE}`);
