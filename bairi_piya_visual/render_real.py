@@ -5,7 +5,8 @@ rendering: fBm textures (skin, wood, clouds, smoke), perspective water that
 reflects and breaks up the sky, real-ish flames, lashes, iris fibres, henna on
 skin, volumetric colour powder, bloom, highlight roll-off and camera push-ins.
 
-Usage: python3 render_real.py <audio.m4a> <out.mp4> [fps]
+Usage: python3 render_real.py <audio.m4a> <out.mp4> [fps] [motion-blur sub-frames]
+e.g. 60 fps with 4 sub-frames of camera-style motion blur: ... out.mp4 60 4
 """
 import math
 import subprocess
@@ -22,6 +23,8 @@ from render import W, H, smooth, glow_sprite, draw_text, lyric_at, add, over
 FPS = int(sys.argv[3]) if len(sys.argv) > 3 else 240
 DUR = 30.0
 NF = int(FPS * DUR)
+SUB = int(sys.argv[4]) if len(sys.argv) > 4 else 1   # sub-frames blended per frame
+SHUTTER = 0.7                                        # fraction of the frame interval the shutter is open
 XX, YY = R.XX, R.YY
 rng = np.random.default_rng(21)
 
@@ -942,9 +945,9 @@ def scene_holi(t, lt, e):
     # glass bangles
     for i in range(n_bg):
         x = bgl[i, 0] * W
-        y = (lt * (220 + 180 * bgl[i, 1]) + bgl[i, 2] * 2300) % 2400 - 250
+        y = (lt * (130 + 110 * bgl[i, 1]) + bgl[i, 2] * 2300) % 2400 - 250
         R0 = 75 + 45 * bgl[i, 3]
-        tilt = lt * (0.8 + 1.6 * bgl[i, 4]) + bgl[i, 5] * 6
+        tilt = lt * (0.5 + 0.9 * bgl[i, 4]) + bgl[i, 5] * 6
         sq = 0.22 + 0.78 * abs(math.cos(tilt))
         rot = tilt * 0.6
         sl, xx_, yy_ = box(x, y, R0 + 14, R0 + 14)
@@ -1082,17 +1085,17 @@ def scene_dusk(t, lt, e):
     mist(f, t, DHZ, (255, 160, 110), 0.3, 60)
     for i in range(n_pt):
         age = t - 22 + pt[i, 0] * 8
-        y = -40 + age * (140 + 160 * pt[i, 1])
+        y = -40 + age * (110 + 110 * pt[i, 1])
         if age < 0 or y > H + 40:
             continue
         x = pt[i, 2] * W + 60 * math.sin(age * 1.3 + pt[i, 3] * 6)
-        ang = pt[i, 4] * 6 + age * (pt[i, 5] - 0.5) * 6
+        ang = pt[i, 4] * 6 + age * (pt[i, 5] - 0.5) * 3
         sz = 10 + 12 * pt[i, 5]
         r = int(sz * 1.2) + 2
         sl2, xx_, yy_ = box(x, y, r, r)
         c, s_ = math.cos(ang), math.sin(ang)
         uu, vv = xx_ * c + yy_ * s_, -xx_ * s_ + yy_ * c
-        flip = abs(math.cos(age * 4 + i))
+        flip = abs(math.cos(age * 2.2 + i))
         dd = (uu / sz) ** 2 + (vv / (sz * 0.45 * (0.3 + 0.7 * flip))) ** 2
         mk = np.clip((1 - dd) * 3, 0, 1)
         col = PT_COL[i % 4] * (0.7 + 0.3 * flip) * (0.85 + 0.15 * np.clip(-uu / sz, -1, 1))[..., None]
@@ -1129,6 +1132,10 @@ def scene_frame(t, e):
         fr = pf * (1 - a) + fr * a
         z = z * a + (1 + pzm) * (1 - a)
     return fr, gc, z
+
+
+def scene_frame_colour(t):
+    return None, max((s for s in SCENES if s[0] <= t), key=lambda s: s[0])[2]
 
 
 def tonemap(f):
@@ -1179,9 +1186,8 @@ def init(env):
     ENV = env
 
 
-def render(fi):
-    t = fi / FPS
-    e = float(ENV[fi])
+def picture(t):
+    e = float(ENV[min(max(int(t * FPS), 0), NF - 1)])
     f, gc, z = scene_frame(t, e)
     if t < 0.4:
         f *= smooth(t / 0.4)
@@ -1198,6 +1204,21 @@ def render(fi):
         f = np.asarray(img, np.float32).copy()
     else:
         f = tonemap(f)
+    return f, gc
+
+
+def render(fi):
+    t = fi / FPS
+    if SUB > 1:
+        acc = None
+        for k in range(SUB):
+            tk = max(t + ((k + 0.5) / SUB - 0.5) * SHUTTER / FPS, 0.0)
+            fk, gc = picture(tk)
+            acc = fk if acc is None else acc + fk
+        f = acc / SUB
+        _, gc = scene_frame_colour(t)
+    else:
+        f, gc = picture(t)
     txt, st, nx = lyric_at(t)
     if txt and t < R.T_OUTRO:
         a_in = smooth((t - st) / 0.25)
