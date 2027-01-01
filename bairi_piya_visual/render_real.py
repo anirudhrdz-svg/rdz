@@ -7,6 +7,7 @@ skin, volumetric colour powder, bloom, highlight roll-off and camera push-ins.
 
 Usage: python3 render_real.py <audio.m4a> <out.mp4> [fps] [motion-blur sub-frames]
 e.g. 60 fps with 4 sub-frames of camera-style motion blur: ... out.mp4 60 4
+Cinematic look (film grade, halation, anamorphic flares, letterbox, subtitles): ... out.mp4 24 4 cine
 """
 import math
 import subprocess
@@ -24,7 +25,9 @@ FPS = int(sys.argv[3]) if len(sys.argv) > 3 else 240
 DUR = 30.0
 NF = int(FPS * DUR)
 SUB = int(sys.argv[4]) if len(sys.argv) > 4 else 1   # sub-frames blended per frame
-SHUTTER = 0.7                                        # fraction of the frame interval the shutter is open
+CINE = len(sys.argv) > 5 and sys.argv[5] == "cine"
+SHUTTER = 0.5 if CINE else 0.7                       # fraction of the frame interval the shutter is open (0.5 = 180 deg)
+BAR = 130                                            # letterbox bar height in cine mode
 XX, YY = R.XX, R.YY
 rng = np.random.default_rng(21)
 
@@ -1153,6 +1156,40 @@ def bloom(f):
     return f + np.stack([np.asarray(i) for i in img], -1) * 0.9
 
 
+def bloom_cine(f):
+    """Bloom + warm halation + horizontal anamorphic streaks."""
+    sm = np.clip(f - 160, 0, None).reshape(H // 8, 8, W // 8, 8, 3).mean((1, 3))
+    hot = np.clip(f - 215, 0, None).reshape(H // 8, 8, W // 8, 8, 3).mean((1, 3)).mean(-1)
+    b = gaussian_filter(sm, (2, 2, 0)) * 0.45
+    b += gaussian_filter(sm, (8, 8, 0)) * np.array([0.75, 0.38, 0.22], np.float32)          # halation
+    streak = gaussian_filter(hot, (0.5, 28)) * 2.2
+    b += streak[..., None] * np.array([0.40, 0.62, 1.0], np.float32)                            # anamorphic
+    img = [Image.fromarray(b[..., c].astype(np.float32), "F").resize((W, H), Image.BILINEAR) for c in range(3)]
+    return f + np.stack([np.asarray(i) for i in img], -1)
+
+
+LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
+
+
+def grade(f):
+    """Film grade: desaturate a touch, S-curve, teal shadows / warm highlights, lifted blacks."""
+    x = np.clip(f / 255.0, 0, 1)
+    lum = (x @ LUMA)[..., None]
+    x = lum + (x - lum) * 0.86
+    x = np.clip(x, 0, 1)
+    x = 0.55 * x + 0.45 * (x * x * (3 - 2 * x))
+    lum = (x @ LUMA)[..., None]
+    x += (1 - lum) ** 2 * np.array([-0.025, 0.012, 0.04], np.float32)
+    x += lum ** 2 * np.array([0.045, 0.012, -0.04], np.float32)
+    x = np.array([0.022, 0.03, 0.036], np.float32) + x * 0.955
+    return x * 255.0
+
+
+VIG_C = (1 - 0.6 * np.clip(((XX - W / 2) / (W * 0.78)) ** 2 + ((YY - H / 2) / (H * 0.66)) ** 2, 0, 1) ** 1.3
+         )[..., None].astype(np.float32)
+SERIF = "/usr/share/fonts/truetype/freefont/FreeSerif.ttf"
+
+
 VIG = (1 - 0.4 * np.clip(((XX - W / 2) / (W * 0.8)) ** 2 + ((YY - H / 2) / (H * 0.72)) ** 2, 0, 1)
        )[..., None].astype(np.float32)
 GRAIN = np.random.default_rng(0).normal(0, 2.2, (H + 64, W + 64, 1)).astype(np.float32)
@@ -1189,11 +1226,26 @@ def init(env):
 def picture(t):
     e = float(ENV[min(max(int(t * FPS), 0), NF - 1)])
     f, gc, z = scene_frame(t, e)
-    if t < 0.4:
-        f *= smooth(t / 0.4)
+    if t < (1.0 if CINE else 0.4):
+        f *= smooth(t / (1.0 if CINE else 0.4))
+    if CINE and t > 29.2:
+        f *= 1 - smooth((t - 29.2) / 0.8)
     if t >= R.T_OUTRO:
         f *= 1 - 0.75 * smooth((t - R.T_OUTRO) / 0.8)
     f += math.exp(-((t - 13.95) / 0.2) ** 2) * np.array([255, 215, 180], np.float32)
+    if CINE:
+        f *= 0.93                                           # a touch under-exposed, moodier
+        f = bloom_cine(f)
+        f *= VIG_C
+        # camera: push-in + slow lateral drift + subtle gate weave
+        z = max(z, 1.0) + 0.035
+        ox = 16 * math.sin(t * 0.33) + 0.7 * math.sin(t * 7.3) + 0.4 * math.sin(t * 12.7)
+        oy = 8 * math.sin(t * 0.21 + 1) + 0.6 * math.sin(t * 6.1 + 2) + 0.3 * math.sin(t * 15.1)
+        img = Image.fromarray(np.clip(grade(tonemap(f)), 0, 255).astype(np.uint8))
+        cw, ch = W / z, H / z
+        x0, y0 = (W - cw) / 2 + ox, (H - ch) / 2 + oy
+        img = img.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+        return np.asarray(img, np.float32).copy(), gc
     f = bloom(f)
     f *= VIG
     # camera push-in
@@ -1219,6 +1271,8 @@ def render(fi):
         _, gc = scene_frame_colour(t)
     else:
         f, gc = picture(t)
+    if CINE:
+        return finish_cine(f, t, fi)
     txt, st, nx = lyric_at(t)
     if txt and t < R.T_OUTRO:
         a_in = smooth((t - st) / 0.25)
@@ -1235,6 +1289,29 @@ def render(fi):
         draw_text(f, "where every glance speaks", 1010, a2, 58, (240, 200, 180), (200, 80, 60), 0, R.FONT_LIGHT)
     gy0, gx0 = (fi * 37) % 64, (fi * 53) % 64
     f += GRAIN[gy0:gy0 + H, gx0:gx0 + W]
+    return np.clip(f, 0, 255).astype(np.uint8).tobytes()
+
+
+def finish_cine(f, t, fi):
+    txt, st, nx = lyric_at(t)
+    if txt and t < R.T_OUTRO:
+        a = smooth((t - st) / 0.3) * (1 - smooth((t - (nx - 0.15)) / 0.15))
+        size = 96 if txt == "Bairi Piya" else 74
+        if a > 0:
+            sharp, _ = R.text_layers(txt, size, R.FONT_LIGHT)
+            over(f, sharp, W // 2 + 2, 1524, (0, 0, 0), 0.55 * a)
+        draw_text(f, txt, 1520, a, size, (242, 234, 218), (30, 22, 16), 0, R.FONT_LIGHT)
+    if t >= R.T_OUTRO:
+        a = smooth((t - R.T_OUTRO - 0.3) / 0.9) * (1 - smooth((t - 29.3) / 0.6))
+        draw_text(f, "B A I R I     P I Y A", 900, a, 92, (240, 230, 212), (60, 30, 20), 0, SERIF)
+        a2 = smooth((t - R.T_OUTRO - 1.0) / 0.8) * (1 - smooth((t - 29.3) / 0.6))
+        draw_text(f, "where every glance speaks", 1010, a2, 44, (210, 195, 175), (30, 20, 15), 0, R.FONT_LIGHT)
+    # luminance-dependent film grain
+    lum = f.mean(-1, keepdims=True) / 255.0
+    gy0, gx0 = (fi * 37) % 64, (fi * 53) % 64
+    f += GRAIN[gy0:gy0 + H, gx0:gx0 + W] * (0.8 + 2.6 * lum * (1 - lum))
+    f[:BAR] = 0
+    f[H - BAR:] = 0
     return np.clip(f, 0, 255).astype(np.uint8).tobytes()
 
 
